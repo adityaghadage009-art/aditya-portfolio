@@ -209,7 +209,7 @@ document.fonts && document.fonts.ready.then(() => syncNav());
 /* ---------- phone visitors: one friendly suggestion per visit ---------- */
 (() => {
   let seen = false; try { seen = sessionStorage.getItem('bigscreen') === '1'; } catch (e) {}
-  if (seen || !matchMedia('(max-width: 900px) and (pointer: coarse)').matches) return;
+  return;   // site is fully responsive now; the big-screen suggestion is retired
   setTimeout(() => {
     const el = document.createElement('div'); el.className = 'bigscreen'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'bsT');
     el.innerHTML = `<div class="sheet"><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
