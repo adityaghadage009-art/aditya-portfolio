@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversational Banking — Aditya Ghadage</title>
+<meta name="description" content="A conversational banking assistant concept for UAE banks, by Aditya Ghadage.">
+<link rel="icon" href="assets/face.svg">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--ink:#1d1714;--paper:#f3efe8;--card:#fffdf8}
+html,body{background:var(--paper)}
+body{color:var(--ink);font-family:var(--sans)}
+.cs{max-width:1180px;margin:0 auto;padding:110px 28px 80px;background:radial-gradient(circle,rgba(160,128,80,.18) 1px,transparent 1.5px) 0 0/22px 22px}
+.kick,.num{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#8b8177}
+.hero h1{margin-top:22px;font:400 clamp(44px,7vw,92px)/1.02 var(--serif);letter-spacing:-.02em}
+h1 em,h2 em{font-style:normal;background:linear-gradient(transparent 60%,rgba(227,162,26,.42) 60% 92%,transparent 92%)}
+.lede{max-width:640px;margin-top:22px;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:#3b3530}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:40px 0 8px;border-top:1px solid rgba(31,26,22,.16)}
+.facts div{padding:16px 18px 18px 0}
+.facts dt{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8b8177}
+.facts dd{margin-top:8px;font-size:15px;line-height:1.45}
+.blk{position:relative;margin-top:110px}
+.blk.tint{padding:56px 44px;margin-left:-44px;margin-right:-44px;border-radius:18px;background:#ebe4d8}
+h2{margin-top:14px;max-width:820px;font:400 clamp(32px,4.4vw,56px)/1.08 var(--serif);letter-spacing:-.015em}
+.wide{max-width:760px;margin-top:20px;font-size:18px;line-height:1.65;color:#3b3530}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:26px}
+.cols p,.txt p{font-size:17px;line-height:1.65;color:#3b3530}
+.txt p+p{margin-top:14px}
+.q{margin-top:40px;padding:26px 30px;border-left:4px solid var(--mustard);background:var(--card);font:400 clamp(20px,2.2vw,28px)/1.35 var(--serif);border-radius:0 10px 10px 0}
+.rules{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;counter-reset:r;list-style:none;padding:0}
+.rules li{position:relative;padding:18px 20px 18px 58px;background:var(--card);border-radius:10px;font-size:16px;line-height:1.55;box-shadow:inset 0 0 0 1px rgba(31,26,22,.08)}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:600 13px/26px var(--sans);text-align:center}
+.phones{display:flex;gap:22px;margin-top:34px;overflow-x:auto;padding:26px 36px 10px 36px;margin-left:-36px;margin-right:-36px;scrollbar-width:thin}
+.ph{position:relative;flex:0 0 auto;width:236px;margin:0}
+.ph img{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 1px 2px rgba(0,0,0,.12),0 24px 40px -24px rgba(30,20,60,.55)}
+.ph figcaption{margin-top:12px;font-size:13.5px;line-height:1.4;color:#5a524b}
+.note{position:absolute;z-index:2;top:-14px;max-width:150px;padding:10px 12px;background:#f7e7b4;font:400 19px/1.1 Hand,var(--serif);color:var(--ink);box-shadow:0 8px 16px -8px rgba(40,30,20,.45);rotate:var(--t)}
+.note.nr{right:-30px}.note.nl{left:-30px}
+.split{display:block}
+.split .phones{margin-top:24px}
+.split .txt{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:36px;max-width:1000px}.split .txt p+p{margin-top:0}
+.script{margin-top:34px;display:grid;gap:12px;max-width:980px}
+.ln{display:grid;grid-template-columns:110px 1fr 1fr;gap:20px;align-items:start;padding:16px 18px;background:var(--card);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(31,26,22,.07)}
+.who{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 8px;border-radius:999px;justify-self:start}
+.who.u{background:#dcd4f5;color:#3b2f7a}.who.a{background:#1d1714;color:#fff}
+.say{font:400 17px/1.45 var(--serif)}
+.why{font-size:14.5px;line-height:1.55;color:#5a524b;padding-left:16px;border-left:2px dashed rgba(31,26,22,.18)}
+.callout{margin-top:30px;max-width:820px;padding:20px 24px;background:#1d1714;color:#f3efe8;border-radius:12px;font-size:16px;line-height:1.6}
+.callout b{color:var(--mustard)}
+.copy,.learn{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.learn{grid-template-columns:repeat(3,1fr)}
+.copy div,.learn div{padding:20px;background:var(--card);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(31,26,22,.07)}
+.copy b,.learn b{font:400 20px/1.25 var(--serif)}
+.copy p,.learn p{margin-top:10px;font-size:15px;line-height:1.55;color:#4a433d}
+.ticks{margin-top:16px;max-width:760px;list-style:none;padding:0}
+.ticks li{position:relative;padding:10px 0 10px 28px;border-bottom:1px dashed rgba(31,26,22,.18);font-size:16px}
+.ticks li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:10px;border-radius:50%;background:var(--mustard)}
+.srcs{margin-top:90px;padding-top:20px;border-top:1px solid rgba(31,26,22,.14);font-size:13px;line-height:1.6;color:#8b8177}
+.back{position:fixed;left:18px;top:18px;z-index:55;display:flex;align-items:center;height:46px;min-width:46px;border-radius:999px;overflow:hidden;background:rgba(255,253,248,.85);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(31,26,22,.14);backdrop-filter:blur(10px);font:600 14px/1 var(--sans);white-space:nowrap}
+.back svg{flex:none;width:46px;height:20px}
+.back span{max-width:0;opacity:0;transition:max-width .5s var(--ease),opacity .3s,padding .5s}
+.back:hover span,.back:focus-visible span{max-width:90px;opacity:1;padding-right:18px}
+@media (max-width:900px){
+  .cs{padding:88px 18px 60px}
+  .facts{grid-template-columns:1fr 1fr}
+  .cols,.rules,.copy,.learn,.split{grid-template-columns:1fr}
+  .blk{margin-top:80px}.blk.tint{padding:40px 18px;margin-left:-18px;margin-right:-18px;border-radius:0}
+  .ph{width:200px}.note{font-size:16px;max-width:120px}.note.nr{right:-8px}.note.nl{left:-8px}
+  .ln{grid-template-columns:1fr;gap:10px}.why{padding-left:12px}
+  .split .txt{margin-top:10px;grid-template-columns:1fr;gap:14px}.phones{padding:26px 18px 10px;margin-left:-18px;margin-right:-18px}
+}
+</style>
+</head>
+<body data-nofooter>
+<canvas id="dots" aria-hidden="true" style="display:none"></canvas>
+<div class="curtain"></div>
+<div class="cur"><span>VIEW</span></div><div class="cur-dot"></div>
+<a class="back" href="work.html" data-go aria-label="Back to all work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span>All work</span></a>
+<main class="page cs">
+<header class="hero">
+  <p class="kick">UI/UX Case Study · Conversational banking · UAE</p>
+  <h1>Banking you can <em>just ask</em> for.</h1>
+  <p class="lede">A mobile banking concept where the home screen is a conversation. Customers type or say what they need, and the assistant does it with them, one clear step at a time, with a proper confirmation every time money moves.</p>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>UI/UX Designer: flows, conversation copy, UI and prototype</dd></div>
+    <div><dt>Context</dt><dd>Concept built for client pitches to banks in the region</dd></div>
+    <div><dt>Flows</dt><dd>Balance, transactions, payments, card recommendation, bill pay, card blocking, SME onboarding</dd></div>
+    <div><dt>Outcome</dt><dd>Pitched to several banks; helped win multiple projects</dd></div>
+  </dl>
+  <div class="phones"><figure class="ph"><img src="assets/case-assist/account_summary_00.webp" width="786" height="1702" alt="Home: a greeting, three suggestions and one input" loading="lazy" decoding="async"><figcaption>Home: a greeting, three suggestions and one input</figcaption></figure><figure class="ph"><img src="assets/case-assist/payment_through_contacts_06.webp" width="786" height="1702" alt="Two Sarahs: the assistant asks instead of guessing" loading="lazy" decoding="async"><figcaption>Two Sarahs: the assistant asks instead of guessing</figcaption></figure><figure class="ph"><img src="assets/case-assist/credit_card_23.webp" width="786" height="1702" alt="Two cards, side by side, with a way to compare" loading="lazy" decoding="async"><figcaption>Two cards, side by side, with a way to compare</figcaption></figure></div>
+</header>
+
+<section class="blk">
+  <p class="num">01 · The problem</p>
+  <h2>People don't struggle to bank. They struggle to <em>find</em> where to do it.</h2>
+  <div class="cols">
+    <p>UAE customers already live in their banking apps: in a 2025 Arthur D. Little survey of 24 UAE banks, 72% of customers called the mobile app their main banking channel. In Capco's survey of over 1,200 UAE banking users, 73% said they were comfortable with AI guiding day-to-day money decisions.</p>
+    <p>But most banking apps are still built as menus. To send money to a friend, you need to know it lives under Payments, then Transfers, then Beneficiaries, and that a new person needs to be added first. And the chatbots meant to fix this mostly answer FAQs, then get stuck the moment a request gets slightly complicated.</p>
+  </div>
+  <blockquote class="q">How might we let people bank by simply saying what they need, without losing the clarity and control they expect when money moves?</blockquote>
+</section>
+
+<section class="blk tint">
+  <p class="num">02 · The bet</p>
+  <h2>Talk freely. Confirm formally.</h2>
+  <p class="wide">The whole concept rests on one split. The conversation can be loose and human, because that's where people explain what they want. But the moment money moves, the chat hands over to structured UI: a card to check, a PIN or biometrics, a swipe. Chat for asking, interface for agreeing.</p>
+  <ol class="rules">
+    <li><b>Show, don't just say.</b> Answers come back as real UI, a balance card or a transaction list, not paragraphs.</li>
+    <li><b>Always an exit.</b> Cancel payment, Skip this for now and Show all cards sit on every step. Nobody gets stuck in the chat.</li>
+    <li><b>Ask, don't assume.</b> When something is unclear, the assistant asks one short question instead of guessing.</li>
+    <li><b>The menus never disappear.</b> The full account overview is one tap away for anyone who'd rather browse.</li>
+  </ol>
+</section>
+
+<section class="blk">
+  <p class="num">03 · Home</p>
+  <h2>A greeting, not a menu.</h2>
+  <div class="split">
+    <div class="phones"><figure class="ph"><span class="note nl" style="--t:-4deg">start here, not in a menu</span><img src="assets/case-assist/account_summary_00.webp" width="786" height="1702" alt="" loading="lazy" decoding="async"></figure><figure class="ph"><img src="assets/case-assist/account_summary_01.webp" width="786" height="1702" alt="Classic overview, one tap away" loading="lazy" decoding="async"><figcaption>Classic overview, one tap away</figcaption></figure><figure class="ph"><img src="assets/case-assist/account_summary_02.webp" width="786" height="1702" alt="Past chats saved by topic" loading="lazy" decoding="async"><figcaption>Past chats saved by topic</figcaption></figure></div>
+    <div class="txt">
+      <p>The home screen asks one question, <i>"What would you like to do this morning?"</i>, and offers three common tasks underneath. An empty chat box makes people guess what the assistant can do. Three suggestions teach it by example.</p>
+      <p>Past conversations are saved by topic (Payment Plan Options, Monthly Budget), so a half-finished task can be picked up later instead of starting again.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blk">
+  <p class="num">04 · Flow · Sending money</p>
+  <h2>"Send 500 dirhams to Sarah."</h2>
+  <p class="wide">The most common request, and the riskiest one to get wrong. Here is the full conversation, with why each line is written the way it is.</p>
+  <div class="phones"><figure class="ph"><span class="note nr" style="--t:-3deg">never guess who gets the money</span><img src="assets/case-assist/payment_through_contacts_06.webp" width="786" height="1702" alt="1. Which Sarah?" loading="lazy" decoding="async"><figcaption>1. Which Sarah?</figcaption></figure><figure class="ph"><img src="assets/case-assist/payment_through_contacts_08.webp" width="786" height="1702" alt="2. Not saved yet, three ways forward" loading="lazy" decoding="async"><figcaption>2. Not saved yet, three ways forward</figcaption></figure><figure class="ph"><img src="assets/case-assist/payment_through_contacts_11.webp" width="786" height="1702" alt="3. Looking her up on Aani" loading="lazy" decoding="async"><figcaption>3. Looking her up on Aani</figcaption></figure><figure class="ph"><img src="assets/case-assist/payment_through_contacts_12.webp" width="786" height="1702" alt="4. Double-check the details" loading="lazy" decoding="async"><figcaption>4. Double-check the details</figcaption></figure></div>
+  <div class="script">
+    <div class="ln"><span class="who u">Customer</span><p class="say">Send 500 dirhams to Sarah</p><p class="why">One sentence carries the amount, the currency and a name. The system has to resolve all three.</p></div>
+    <div class="ln"><span class="who a">Assistant</span><p class="say">I've got <b>two Sarahs</b> on your contact lists. Which one do I send to?</p><p class="why">Two matches means a 50% chance of paying the wrong person. Asking costs one tap. Each option is labelled by where it came from: Saved beneficiary or From contacts.</p></div>
+    <div class="ln"><span class="who a">Assistant</span><p class="say"><b>Sarah Wilson</b> is not on your beneficiary list yet. I can set her up in seconds. Want me to?</p><p class="why">States the blocker plainly, then offers to fix it. No error message, no dead end.</p></div>
+    <div class="ln"><span class="who u">Customer</span><p class="say">No, pay through Aani instead using her contact number</p><p class="why">Aani, the UAE central bank's instant payment platform, works with just a mobile number. The assistant offers it as a chip, so the customer never has to know it exists.</p></div>
+    <div class="ln"><span class="who a">Assistant</span><p class="say">Here's what I found. Just double-check for me before we go ahead.</p><p class="why">"For me" makes the check a shared step, not a test. The card shows bank, account type, masked account and transfer network.</p></div>
+  </div>
+  <div class="phones"><figure class="ph"><img src="assets/case-assist/payment_through_contacts_16.webp" width="786" height="1702" alt="5. One summary card, with Edit" loading="lazy" decoding="async"><figcaption>5. One summary card, with Edit</figcaption></figure><figure class="ph"><span class="note nr" style="--t:3deg">a tiny line that feels like a signature</span><img src="assets/case-assist/payment_through_contacts_18.webp" width="786" height="1702" alt="6. Confirmed. Consent logged." loading="lazy" decoding="async"><figcaption>6. Confirmed. Consent logged.</figcaption></figure><figure class="ph"><img src="assets/case-assist/payment_through_contacts_20.webp" width="786" height="1702" alt="7. Receipt with reference, share and Report" loading="lazy" decoding="async"><figcaption>7. Receipt with reference, share and Report</figcaption></figure></div>
+  <div class="callout"><b>Why three steps before money moves?</b> Review the card, enter a PIN or use biometrics, then swipe. On paper it looks slower than a single button. In a chat, it's what makes people trust the assistant with their money, because each step is something they can see and undo.</div>
+</section>
+
+<section class="blk tint">
+  <p class="num">05 · Flow · Choosing a credit card</p>
+  <h2>Four questions instead of fifteen cards.</h2>
+  <p class="wide">Most bank apps show a wall of cards and a comparison table. Here the assistant asks four short questions and recommends two.</p>
+  <div class="phones"><figure class="ph"><img src="assets/case-assist/credit_card_06.webp" width="786" height="1702" alt="What matters to you?" loading="lazy" decoding="async"><figcaption>What matters to you?</figcaption></figure><figure class="ph"><img src="assets/case-assist/credit_card_07.webp" width="786" height="1702" alt="Answer in your own words" loading="lazy" decoding="async"><figcaption>Answer in your own words</figcaption></figure><figure class="ph"><span class="note nr" style="--t:-3deg">reassure where people hesitate</span><img src="assets/case-assist/credit_card_18.webp" width="786" height="1702" alt="The income question" loading="lazy" decoding="async"><figcaption>The income question</figcaption></figure><figure class="ph"><img src="assets/case-assist/credit_card_23.webp" width="786" height="1702" alt="Two options, not one" loading="lazy" decoding="async"><figcaption>Two options, not one</figcaption></figure></div>
+  <div class="script">
+    <div class="ln"><span class="who a">Assistant</span><p class="say">To match you with the right card, pick an option below or just tell me what you're looking for.</p><p class="why">Chips for speed, free text for nuance. Both work.</p></div>
+    <div class="ln"><span class="who u">Customer</span><p class="say">Mostly shopping and food, that's where a good chunk goes. Flights and hotels second, then streaming subscriptions.</p><p class="why">Real people answer like this. The assistant has to accept it, not force a chip.</p></div>
+    <div class="ln"><span class="who a">Assistant</span><p class="say">A rough estimate is totally fine. We can verify it later through your bank statements.</p><p class="why">Yearly income is where people stall or abandon. One line of reassurance, right at that question, removes the pressure to be exact.</p></div>
+    <div class="ln"><span class="who u">Customer</span><p class="say">Can you explain why you have recommended this card?</p><p class="why">The customer can attach a card to the message and ask why.</p></div>
+    <div class="ln"><span class="who a">Assistant</span><p class="say">Based on your spending style, this card fits you best. You'll get strong cash back on shopping and dining, a credit limit that matches your income, plus smart spend tracking.</p><p class="why">The reason points back to the customer's own answers. A recommendation you can question feels earned, not sold.</p></div>
+  </div>
+  <div class="phones"><figure class="ph"><img src="assets/case-assist/credit_card_27.webp" width="786" height="1702" alt="Attach a card, ask why" loading="lazy" decoding="async"><figcaption>Attach a card, ask why</figcaption></figure><figure class="ph"><img src="assets/case-assist/credit_card_30.webp" width="786" height="1702" alt="A reason tied to their answers" loading="lazy" decoding="async"><figcaption>A reason tied to their answers</figcaption></figure><figure class="ph"><img src="assets/case-assist/credit_card_42.webp" width="786" height="1702" alt="Same flow, by voice" loading="lazy" decoding="async"><figcaption>Same flow, by voice</figcaption></figure></div>
+</section>
+
+<section class="blk">
+  <p class="num">06 · Flow · Card bill and blocking</p>
+  <h2>Pay in three taps. Undo in one.</h2>
+  <div class="split">
+    <div class="phones"><figure class="ph"><img src="assets/case-assist/credit_card_billing_06.webp" width="786" height="1702" alt="Bill, due date and minimum" loading="lazy" decoding="async"><figcaption>Bill, due date and minimum</figcaption></figure><figure class="ph"><img src="assets/case-assist/credit_card_billing_09.webp" width="786" height="1702" alt="Full, minimum or other amount" loading="lazy" decoding="async"><figcaption>Full, minimum or other amount</figcaption></figure><figure class="ph"><img src="assets/case-assist/credit_card_billing_11.webp" width="786" height="1702" alt="Paid, with a reference ID" loading="lazy" decoding="async"><figcaption>Paid, with a reference ID</figcaption></figure><figure class="ph"><span class="note nr" style="--t:3deg">people block in a panic, then find the card</span><img src="assets/case-assist/credit_card_billing_2_08.webp" width="786" height="1702" alt="Blocked, with Unblock right there" loading="lazy" decoding="async"><figcaption>Blocked, with Unblock right there</figcaption></figure></div>
+    <div class="txt">
+      <p>"Show my credit card billing" returns the card, the amount due, the minimum and the due date, with Pay now as the obvious next step. The payment card offers full, minimum or another amount, the same PIN and swipe, and a receipt.</p>
+      <p>Blocking a card asks which one, confirms with a PIN, and shows the card locked, with <b>Unblock on the same screen</b>. People often block a card in a panic and find it an hour later. Undo should be as easy as the action.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blk tint">
+  <p class="num">07 · Voice</p>
+  <h2>Voice changes how you ask, not how safely you pay.</h2>
+  <div class="phones"><figure class="ph"><img src="assets/case-assist/account_summary_14.webp" width="786" height="1702" alt=""What's my balance?"" loading="lazy" decoding="async"><figcaption>"What's my balance?"</figcaption></figure><figure class="ph"><img src="assets/case-assist/account_summary_15.webp" width="786" height="1702" alt="The answer, spoken and shown" loading="lazy" decoding="async"><figcaption>The answer, spoken and shown</figcaption></figure><figure class="ph"><img src="assets/case-assist/payment_through_contacts_26.webp" width="786" height="1702" alt="Same two-Sarah question" loading="lazy" decoding="async"><figcaption>Same two-Sarah question</figcaption></figure><figure class="ph"><img src="assets/case-assist/payment_through_contacts_29.webp" width="786" height="1702" alt="Answered by voice" loading="lazy" decoding="async"><figcaption>Answered by voice</figcaption></figure></div>
+  <p class="wide">Every flow works by voice. The screen shows the spoken words in large type with a live waveform, and the same cards and confirmations appear. Nothing that moves money is ever voice-only.</p>
+</section>
+
+<section class="blk">
+  <p class="num">08 · Writing the assistant</p>
+  <h2>Half the design is the words.</h2>
+  <div class="copy">
+    <div><b>Short, then specific.</b><p>"Understood." then exactly what happens next: "Checking for Sarah Wilson in Aani using her contact info."</p></div>
+    <div><b>Say what's happening.</b><p>"Understanding intent…", "Typing…", "Searching…". Waiting is fine when you can see why.</p></div>
+    <div><b>Never blame the user.</b><p>"Sarah Wilson is not on your beneficiary list yet" instead of an error code.</p></div>
+    <div><b>Offer the next step.</b><p>Every answer ends with one or two likely next actions as chips.</p></div>
+  </div>
+</section>
+
+<section class="blk tint">
+  <p class="num">09 · Outcome</p>
+  <h2>From concept to projects.</h2>
+  <p class="wide">The concept was used in pitches to banks in the region and helped the team win multiple projects. What made it land in the room was seeing real, risky tasks (paying someone new, picking a credit card) handled calmly in a conversation, not just answering FAQs.</p>
+  <p class="wide">If it ships, these are the numbers that would show whether it works:</p>
+  <ul class="ticks">
+    <li>Share of everyday tasks finished in the assistant without switching to the menus</li>
+    <li>Time to pay a new recipient, compared with the current app</li>
+    <li>Drop-off at the confirmation step (high means the summary isn't clear enough)</li>
+    <li>Contact-centre calls about simple tasks like balance or card blocking</li>
+  </ul>
+</section>
+
+<section class="blk">
+  <p class="num">10 · What I learned</p>
+  <div class="learn">
+    <div><b>Design the awkward moments first.</b><p>Two Sarahs, an unsaved payee, an income answer that doesn't fit. The happy path is easy. The edge cases are what make an assistant feel trustworthy.</p></div>
+    <div><b>Conversation for asking, UI for agreeing.</b><p>Every money flow ends in a structured card because people need to see exactly what will happen before they say yes.</p></div>
+    <div><b>Next time, test the words earlier.</b><p>Small lines like "a rough estimate is totally fine" carry as much weight as any component. I'd put the script in front of real customers before polishing pixels.</p></div>
+  </div>
+</section>
+
+<footer class="srcs"><p>Sources: Arthur D. Little UAE banking survey, May 2025 (via WAM) · Capco, Bank of the Future: UAE retail banking survey · Central Bank of the UAE, Aani launch, Oct 2023. Brand names and people shown in the screens are fictional.</p></footer>
+</main>
+<script src="base.js"></script>
+<script>addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('.back').click(); });</script>
+</body>
+</html>

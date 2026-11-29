@@ -160,6 +160,7 @@ main.page{background:transparent!important}
 
 <script>
 const P=[
+ {t:"Conversational Banking Assistant",c:"ux",v:"assist",nv:1,h:"case-assist.html",tags:["Conversation Design","UI Design","Banking UX","Voice"]},
  {t:"Creo UX Case Study",c:"ux",v:"creo-ux",h:"case-creo-ux.html",tags:["User Research","Competitor Analysis","Behavioural Design","UX Ideation"]},
  {t:"Kantara - The Legend Movie Brand Identity",c:"visual",v:"kantara",h:"case-kantara.html",tags:["Campaign Strategy","Visual Storytelling","Cultural Branding","Illustration Design"]},
  {t:"Creo UI Case Study",c:"ux",v:"creo-ui",h:"case-creo-ui.html",tags:["Interface Design","Interaction Design","Design Systems.","Gamification"]},
@@ -176,7 +177,7 @@ grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return
 grid.innerHTML=P.map((p,i)=>`
  <a class="card rv" href="${p.h||'#'}" data-c="${p.c}" ${p.h?'data-label="VIEW CASE STUDY"':'data-label="COMING SOON" aria-disabled="true"'}>
   <div class="frame">
-   ${p.v?`<img class="poster" src="assets/posters/${p.v}.webp" alt="" loading="lazy" decoding="async"><video data-src="assets/${p.v}.mp4" muted loop playsinline preload="none" poster="assets/posters/${p.v}.webp"></video>`:`<div class="ph"><span>${p.t.split(/ - | Brand/)[0]}</span><small>COVER COMING</small></div>`}
+   ${p.v?`<img class="poster" src="assets/posters/${p.v}.webp" alt="" loading="lazy" decoding="async">${p.nv?"":`<video data-src="assets/${p.v}.mp4" muted loop playsinline preload="none" poster="assets/posters/${p.v}.webp"></video>`}`:`<div class="ph"><span>${p.t.split(/ - | Brand/)[0]}</span><small>COVER COMING</small></div>`}
    <div class="glare"></div>
    <div class="ovl"><div class="tags">${p.tags.map(x=>`<span>${x.replace(/\.$/,'')}</span>`).join('')}</div></div>
   </div>
