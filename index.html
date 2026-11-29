@@ -934,6 +934,47 @@ body.lblock{overflow:hidden}
   .pcard,#cards .pin{--u:calc(1.2*min(calc(min(100vw,2200px)/1728),calc(100svh/1230)))!important}
   .board{top:calc(200*var(--u))!important;height:calc(1000*var(--u))!important}
 }
+
+/* ===== PHONE PASS: Recent projects + My 9 to 5s ===== */
+@media (max-width:900px){
+  .projects{height:auto!important;margin-top:40px!important;padding:96px 0 40px!important}
+  .projects h2{margin-bottom:30px!important}
+  #cards{margin:0 14px!important;padding:44px 12px 30px!important;gap:46px!important;border-width:16px!important}
+  .pcard{--u:calc((100vw - 84px) / 479)!important;transform:none!important;rotate:none}
+  .pcard .paper{box-shadow:0 1px 1px rgba(40,30,20,.1),0 10px 18px -10px rgba(40,30,20,.35)!important}
+  .pcard .d{-webkit-line-clamp:2!important;white-space:normal!important}
+
+  .nine{height:auto!important;overflow:visible!important;padding:96px 0 28px!important;margin-top:40px!important}
+  .nine .stage{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;height:auto!important;
+    overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .nine .stage::-webkit-scrollbar{display:none}
+  .nine .stage h2{position:sticky!important;left:0;width:100vw;box-sizing:border-box;margin-bottom:6px!important}
+  .nine .rail9{position:relative;width:1210px;height:640px}
+  .nine #nineSvg,.nine .nl{position:absolute!important;inset:auto!important;left:0!important;top:-10px!important;width:1210px!important;height:655px!important}
+  .nine .snap9{position:absolute;top:0;width:2px;height:2px;scroll-snap-align:center;scroll-snap-stop:always}
+  .nine9nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:4px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8b8177}
+  .nine9nav button{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;transition:background .3s,color .3s}
+  .nine9nav button i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.35;transition:opacity .3s,transform .3s}
+  .nine9nav button.on{background:#fffdf8;color:#1d1714;box-shadow:inset 0 0 0 1px rgba(31,26,22,.12)}
+  .nine9nav button.on i{opacity:1;background:var(--mustard);transform:scale(1.15)}
+}
+@media (min-width:901px){.nine9nav{display:none}.nine .snap9{display:none}}
+
+@media (max-width:900px){
+  .nine .rail9{width:1071px!important;height:570px!important}
+  .nine #nineSvg,.nine .nl{width:1071px!important;height:580px!important;top:-6px!important}
+  .nine > h2{position:static!important;width:auto!important;margin:0 0 14px!important}
+  .nine9nav{margin:0 0 10px!important}
+  .nine{padding-bottom:10px!important}
+}
+
+@media (min-width:600px) and (max-width:900px){
+  .pcard{--u:calc((100vw - 150px) / 2 / 479)!important}
+  .nine .rail9{width:1120px!important;height:600px!important}
+  .nine #nineSvg,.nine .nl{width:1120px!important;height:606px!important}
+  .nine9nav{display:none!important}
+  .nine .stage{scroll-snap-type:none!important}
+}
 </style>
 </head>
 <body>
@@ -1519,6 +1560,22 @@ render(0);(function L(n){if(on){acc+=Math.min(50,n-lt);render(acc/1000);}lt=n;re
 /* hover: the card you point at comes forward with a "view" tab; the rest step back */
 document.querySelectorAll('.pcard .paper').forEach(p => { const t = document.createElement('span'); t.className = 'ptab'; t.setAttribute('aria-hidden', 'true'); t.innerHTML = 'View case study <i>→</i>'; p.appendChild(t);
   const c = p.closest('.pcard'); c.addEventListener('mouseenter', () => document.querySelectorAll('.pcard').forEach(o => o.classList.toggle('dim', o !== c))); c.addEventListener('mouseleave', () => document.querySelectorAll('.pcard').forEach(o => o.classList.remove('dim'))); });
+
+/* phone: the two receipts become a snap carousel with named tabs */
+(() => { if (innerWidth > 900) return;
+  const sec = document.getElementById('nine'), st = sec.querySelector('.stage');
+  const rail = document.createElement('div'); rail.className = 'rail9';
+  [...st.children].filter(e => e.tagName.toLowerCase() === 'svg').forEach(e => rail.appendChild(e));
+  [340, 732].forEach(x => { const a = document.createElement('i'); a.className = 'snap9'; a.style.left = x + 'px'; rail.appendChild(a); });
+  st.appendChild(rail);
+  const nav = document.createElement('div'); nav.className = 'nine9nav';
+  nav.innerHTML = '<button type="button" class="on"><i></i>Nagarro</button><button type="button"><i></i>Rabbixel</button>';
+  const h = sec.querySelector('h2'); if (h && h.parentNode === st) st.parentNode.insertBefore(h, st); st.parentNode.insertBefore(nav, st);
+  const B = [...nav.children], X = [340, 732], go = k => st.scrollTo({ left: X[k] - st.clientWidth / 2, behavior: 'smooth' });
+  B.forEach((b, k) => b.addEventListener('click', () => go(k)));
+  st.addEventListener('scroll', () => { const k = st.scrollLeft + st.clientWidth / 2 > 536 ? 1 : 0; B.forEach((b, i) => b.classList.toggle('on', i === k)); }, { passive: true });
+  requestAnimationFrame(() => { st.scrollLeft = innerWidth >= 600 ? 1120 * 865 / 1728 - st.clientWidth / 2 : X[0] - st.clientWidth / 2; dispatchEvent(new Event('resize')); });
+})();
 </script>
 </body>
 </html>
