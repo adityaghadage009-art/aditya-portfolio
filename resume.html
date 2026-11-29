@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume — Aditya Ghadage</title>
+<meta name="description" content="Resume of Aditya Ghadage, UX/UI and visual designer.">
+<link rel="icon" href="assets/face.svg">
+<link rel="preload" as="image" href="assets/resume/page-1.webp">
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{background:#efe9df}
+body{min-height:100svh}
+/* top bar: back on the left, actions on the right */
+.rbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,4vw,40px);
+  background:rgba(239,233,223,.78);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 -1px 0 rgba(31,26,22,.08)}
+.rbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;font:600 14px/1 var(--sans);color:#1d1714;
+  background:#fffdf8;box-shadow:inset 0 0 0 1px rgba(31,26,22,.14);transition:background .3s var(--ease),color .3s,transform .35s var(--spring);white-space:nowrap}
+.rbtn svg{width:18px;height:18px;flex:none}
+.rbtn:hover{background:#1d1714;color:#fffdf8}
+.rbtn:active{transform:scale(.96)}
+.rbtn.dark{background:#1d1714;color:#fffdf8;box-shadow:none}
+.rbtn.dark:hover{background:#000}
+.rbtn:focus-visible{outline:2px solid var(--mustard);outline-offset:3px}
+.rtitle{font:400 clamp(18px,2vw,22px)/1 var(--serif);color:#1d1714;letter-spacing:-.01em}
+.racts{display:flex;gap:10px}
+/* the pages, like sheets on a desk */
+.rdoc{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vw,36px);padding:clamp(20px,4vw,48px) clamp(10px,3vw,24px) 40px}
+.rdoc img{display:block;width:min(860px,100%);height:auto;background:#fff;border-radius:4px;
+  box-shadow:0 1px 2px rgba(40,30,20,.08),0 30px 60px -36px rgba(40,30,20,.45);opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform 1s var(--ease)}
+.rdoc img.ok{opacity:1;transform:none}
+.rfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 16px 56px}
+@media (max-width:600px){.rtitle{display:none}.rbtn{height:42px;padding:0 15px}.rbtn .t-long{display:none}}
+@media (prefers-reduced-motion:reduce){.rdoc img{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body data-nofooter>
+<canvas id="dots" aria-hidden="true" style="display:none"></canvas>
+<div class="curtain"></div>
+<div class="cur"><span>VIEW</span></div><div class="cur-dot"></div>
+<header class="rbar">
+  <a class="rbtn" id="rback" href="index.html" data-go><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Back</a>
+  <span class="rtitle">Aditya Ghadage · Resume</span>
+  <div class="racts">
+    <a class="rbtn dark" href="assets/Aditya-Ghadage-Resume.pdf" download="Aditya-Ghadage-Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download <span class="t-long">PDF</span></a>
+  </div>
+</header>
+<main class="rdoc" aria-label="Resume, 2 pages">
+  <img src="assets/resume/page-1.webp" width="1654" height="2339" alt="Resume page 1 of 2, Aditya Ghadage">
+  <img src="assets/resume/page-2.webp" width="1654" height="2339" alt="Resume page 2 of 2" loading="lazy">
+</main>
+<div class="rfoot">
+  <a class="rbtn dark" href="assets/Aditya-Ghadage-Resume.pdf" download="Aditya-Ghadage-Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download PDF</a>
+  <a class="rbtn" href="mailto:adityaghadage009@gmail.com">Email me</a>
+  <a class="rbtn" href="index.html" data-go>Back to portfolio</a>
+</div>
+<script src="base.js"></script>
+<script>
+document.querySelectorAll('.rdoc img').forEach(i => { const ok = () => i.classList.add('ok'); i.complete ? ok() : i.addEventListener('load', ok); });
+// back returns to wherever the visitor came from on this site
+const ref = document.referrer; if (ref && new URL(ref).origin === location.origin) document.getElementById('rback').href = ref;
+</script>
+</body>
+</html>

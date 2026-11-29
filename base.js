@@ -158,7 +158,7 @@ document.fonts && document.fonts.ready.then(() => syncNav());
   const K = [
     { k: 'mail', name: 'Say hi', c: '#e2a523', ic: '#231e1a', href: 'mailto:adityaghadage009@gmail.com', hi: 1, note: 'WhatsApp<br>or email me', pos: 'below' },
     { k: 'in', name: 'LinkedIn', c: '#6f6b34', href: 'https://www.linkedin.com/in/aditya-ghadage', ext: 1, note: 'let’s connect here', pos: 'above' },
-    { k: 'cv', name: 'Resume', c: '#f4ece0', ic: '#231e1a', href: 'assets/Aditya-Ghadage-Resume.pdf', ext: 1, note: 'my resume,<br>all in two pages', pos: 'below' },
+    { k: 'cv', name: 'Resume', c: '#f4ece0', ic: '#231e1a', href: 'resume.html', note: 'my resume,<br>all in two pages', pos: 'below' },
     { k: 'up', name: 'Back to top', c: '#2f2924', href: '#top', note: 'take me back up', pos: 'above' }
   ];
   const f = document.createElement('footer'); f.className = 'foot'; f.id = 'contact';
