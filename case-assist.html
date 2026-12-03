@@ -218,8 +218,8 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
 /* ===== 4. three columns ===== */
 .cols3{display:grid;grid-template-columns:repeat(3,1fr);min-height:640px}
 .cols3>div{display:flex;flex-direction:column;align-items:center;text-align:center;padding:80px 34px 60px;position:relative}
-.cols3>div:nth-child(2){background:rgba(13,16,48,.35);box-shadow:inset 1px 0 rgba(255,255,255,.12)}
-.cols3>div:nth-child(3){background:rgba(7,8,26,.72);box-shadow:inset 1px 0 rgba(255,255,255,.08)}
+.cols3>div:nth-child(2){box-shadow:none!important;background:linear-gradient(180deg,rgba(13,16,48,0),rgba(13,16,48,.35) 220px);box-shadow:inset 1px 0 rgba(255,255,255,.12)}
+.cols3>div:nth-child(3){box-shadow:none!important;background:linear-gradient(180deg,rgba(7,8,26,0),rgba(7,8,26,.72) 260px);box-shadow:inset 1px 0 rgba(255,255,255,.08)}
 .cols3>div:nth-child(1){padding-top:80px}.cols3>div:nth-child(2){padding-top:150px}.cols3>div:nth-child(3){padding-top:220px}
 .ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -469,7 +469,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
 
 
 /* section blends */
-.blend::before{content:"";position:absolute;left:0;right:0;top:0;height:360px;background:linear-gradient(180deg,var(--pc) 0%,color-mix(in srgb,var(--pc) 55%,#4b43b3) 26%,color-mix(in srgb,#4b43b3 38%,transparent) 55%,transparent 100%);pointer-events:none;z-index:0}
+
 .blend>*{position:relative;z-index:1}
 /* friction -> fix */
 .fx2{margin-top:60px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:48px;align-items:center}
@@ -518,6 +518,96 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   .lp{--w:270px}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}.float{animation:none}}
+
+/* ===== refinement pass ===== */
+.board{--me:#07081a}.board.light{--me:#ebe9f7}.board.violet{--me:#13174a}
+.blend::before{content:"";position:absolute;left:0;right:0;top:0;height:440px;background:linear-gradient(180deg,color-mix(in oklab,var(--pc) 100%,var(--me)) 0%,color-mix(in oklab,var(--pc) 97.2%,var(--me)) 10%,color-mix(in oklab,var(--pc) 89.6%,var(--me)) 20%,color-mix(in oklab,var(--pc) 78.4%,var(--me)) 30%,color-mix(in oklab,var(--pc) 64.8%,var(--me)) 40%,color-mix(in oklab,var(--pc) 50.0%,var(--me)) 50%,color-mix(in oklab,var(--pc) 35.2%,var(--me)) 60%,color-mix(in oklab,var(--pc) 21.6%,var(--me)) 70%,color-mix(in oklab,var(--pc) 10.4%,var(--me)) 80%,color-mix(in oklab,var(--pc) 2.8%,var(--me)) 90%,color-mix(in oklab,var(--pc) 0%,var(--me)) 100%);pointer-events:none;z-index:0}
+.board.blend{padding-top:210px!important}
+.board{padding-top:130px;padding-bottom:130px}
+/* intro stack */
+.hst{position:relative;z-index:2;text-align:center;padding:0 24px;display:flex;flex-direction:column;align-items:center}
+.hl1{font-weight:400;font-size:clamp(30px,3.6vw,52px);line-height:1.16;letter-spacing:-.03em;color:rgba(255,255,255,.62)}
+.hl1.hl3{color:#fff;font-weight:500;margin-top:6px}
+.hl1 .wd2{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(10px);transition:opacity .6s,filter .6s,transform .6s var(--ease)}
+.hl1 .wd2.on{opacity:1;filter:none;transform:none}
+.hwm{position:relative;margin-top:clamp(18px,3vh,36px);opacity:0;transform:scale(.94);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.hwm.on{opacity:1;transform:none}
+.hwm h1{font-weight:500;font-size:clamp(96px,13vw,200px);letter-spacing:-.06em;line-height:.95;color:#fff;text-shadow:0 0 40px rgba(205,190,255,.7),0 0 120px rgba(138,120,234,.55)}
+.hwm .gem{position:absolute;right:-.36em;top:.05em;width:clamp(26px,3vw,44px);height:clamp(38px,4.4vw,64px);font-size:clamp(96px,13vw,200px)}
+.hsub{margin-top:22px;font-size:17px;color:rgba(255,255,255,.7);opacity:0;transition:opacity .8s}
+.hsub.on{opacity:1}
+#intro .cue{font-size:13px;color:rgba(255,255,255,.6)}
+/* usual-app mockups */
+.wf .s{padding:0!important;filter:none!important;background:#f4f5f8!important;position:relative}
+.ux{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;transform:scale(var(--k,.559));font-family:-apple-system,"SF Pro Text",Figtree,sans-serif;color:#1f2633;background:#f4f5f8}
+.u-sb{display:flex;justify-content:space-between;padding:16px 28px 8px;font-size:15px}
+.u-nav{display:flex;align-items:center;gap:10px;padding:10px 18px 14px;border-bottom:1px solid #e3e6ec;background:#fff}
+.u-nav b{flex:1;font-size:19px;font-weight:600}.u-bk{font-size:30px;line-height:1;color:#2f5d9e}.u-ic{color:#8a93a3;font-size:20px}
+.u-step{margin:12px 18px 4px;padding:8px 12px;border-radius:8px;background:#e9eef7;color:#2f5d9e;font-size:13px;font-weight:600}
+.u-li{display:flex;align-items:center;gap:12px;margin:0 14px;padding:13px 4px;border-bottom:1px solid #e6e8ee}
+.u-li i{width:34px;height:34px;border-radius:9px;background:#e1e6ef;flex:none}
+.u-li div{flex:1}.u-li b{display:block;font-size:15.5px;font-weight:500}.u-li small{display:block;margin-top:2px;font-size:12.5px;color:#8a93a3}
+.u-li span{color:#b3bac6;font-size:22px}
+.u-tab{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:12px 6px 30px;background:#fff;border-top:1px solid #e3e6ec;font-size:11.5px;color:#8a93a3}.u-tab .on{color:#2f5d9e;font-weight:600}
+.u-prog{display:flex;gap:6px;margin:14px 18px}.u-prog i{flex:1;height:4px;border-radius:3px;background:#dfe3ea}.u-prog i.on{background:#2f5d9e}
+.u-f{margin:10px 18px}.u-f label{display:block;font-size:12.5px;color:#6b7383;margin-bottom:6px}
+.u-f div{height:46px;border-radius:10px;background:#fff;border:1px solid #d6dbe4;display:flex;align-items:center;padding:0 14px;font-size:15px}.u-f div.ph{color:#9aa2b1}
+.u-otp{margin:14px 18px}.u-otp label{display:block;font-size:12.5px;color:#6b7383;margin-bottom:8px}.u-otp div{display:flex;gap:8px}
+.u-otp i{width:44px;height:50px;border-radius:10px;background:#fff;border:1px solid #d6dbe4;display:grid;place-items:center;font-style:normal;font-size:20px}
+.u-note{margin:10px 18px;padding:10px 12px;border-radius:10px;background:#fff6e5;color:#8a5a00;font-size:12.5px}
+.u-btn{margin:16px 18px;height:50px;border-radius:12px;background:#2f5d9e;color:#fff;display:grid;place-items:center;font-size:16px;font-weight:600}.u-btn.dis{background:#c3cad6}
+.u-dim{position:absolute;inset:0;background:rgba(20,26,40,.45)}
+.u-modal{position:absolute;left:28px;right:28px;top:250px;padding:26px 22px 8px;border-radius:18px;background:#fff;text-align:center}
+.u-x{width:46px;height:46px;margin:0 auto 12px;border-radius:50%;background:#fde6e6;color:#c0262d;display:grid;place-items:center;font-size:24px;font-weight:700}
+.u-modal b{font-size:19px}.u-modal p{margin-top:8px;font-size:14px;line-height:1.45;color:#5d6575}.u-modal .u-btn{margin:18px 0 14px}
+.u-srch{margin:12px 14px 6px;height:42px;border-radius:10px;background:#e8ebf1;display:flex;align-items:center;padding:0 14px;color:#8a93a3;font-size:14.5px}
+.u-chips{display:flex;gap:8px;padding:12px 14px;overflow:hidden}.u-chips span{flex:none;padding:8px 13px;border-radius:99px;background:#fff;border:1px solid #d6dbe4;font-size:13px}.u-chips .on{background:#2f5d9e;color:#fff;border-color:#2f5d9e}
+.u-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 14px}
+.u-card{padding:10px;border-radius:12px;background:#fff;border:1px solid #e1e5ec}.u-card i{display:block;height:64px;border-radius:8px;margin-bottom:8px}.u-card b{display:block;font-size:14px}.u-card small{font-size:12px;color:#8a93a3}
+.u-cmp{position:absolute;left:14px;right:14px;bottom:28px;padding:14px;border-radius:12px;background:#1f2633;color:#fff;font-size:13.5px;text-align:center}
+.u-ban{margin:14px;padding:14px;border-radius:12px;background:#fdecec;border:1px solid #f4c5c5}.u-ban b{color:#b42318;font-size:15px}.u-ban p{margin-top:6px;font-size:13px;line-height:1.45;color:#6b3a3a}
+.u-tg{display:flex;justify-content:space-between;align-items:center;margin:0 14px;padding:13px 4px;border-bottom:1px solid #e6e8ee;font-size:15px}.u-tg i{width:44px;height:26px;border-radius:99px;background:#d6dbe4;position:relative}.u-tg i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.fxs .wf,.fxs .dev{--w:250px}.fxs .wf{--k:.6}
+.fxs figcaption{max-width:280px;font-size:17px;line-height:1.5;color:rgba(255,255,255,.88);min-height:5em}
+.fx2{grid-template-columns:360px minmax(0,1fr)}
+.fxl s{font-size:15px;color:#ffc4c4}.fxl b{font-size:21px}.fxl li{opacity:.6}
+/* readable type + contrast */
+.dm{color:rgba(255,255,255,.5)}.light .dm{color:rgba(20,22,58,.48)}
+.body{font-size:18px;line-height:1.6;color:rgba(255,255,255,.78);max-width:460px}.light .body{color:rgba(20,22,58,.75)}
+.lede2{font-size:21px;color:rgba(255,255,255,.78)}.light .lede2{color:rgba(20,22,58,.75)}
+.twocol p{font-size:18px;color:rgba(20,22,58,.82)}.twocol p+p{color:rgba(20,22,58,.6)}.twocol h4{font-size:13px}
+.meta{font-size:15px}.meta span{color:rgba(20,22,58,.58)}
+.quote .tags .tag{font-size:14px}
+.cast .nm{font-size:24px}.cast .nm small{font-size:14.5px;color:rgba(20,22,58,.62)}.cast dt{font-size:12px;color:rgba(20,22,58,.58)}.cast dd{font-size:16.5px;color:rgba(20,22,58,.85)}
+.fine2{font-size:14.5px;color:rgba(20,22,58,.62)}
+.cols3 p{font-size:17px;color:rgba(255,255,255,.82)}.cols3 .k{font-size:19px}
+.race .who{font-size:15px;color:rgba(255,255,255,.65)}.race .st{font-size:14.5px;color:rgba(255,255,255,.45)}.race .rn{font-size:14px;color:rgba(255,255,255,.55)}
+.lesson .q small{font-size:13px;color:rgba(255,255,255,.55)}.lesson .q p{font-size:24px}.lesson .q cite{font-size:14px;color:rgba(255,255,255,.55)}.lesson .a p{font-size:17px;color:rgba(255,255,255,.9)}.lesson .a b{font-size:12px}
+.tree .n{font-size:14px;color:rgba(255,255,255,.88)}
+.proc span{font-size:17px;color:rgba(255,255,255,.62)}
+.scriptx .ln{font-size:17px}.scriptx .ln b{font-size:12px;color:rgba(255,255,255,.55)}.scriptx .ln .nt{font-size:15px}.scriptx .ph{font-size:14px;color:rgba(255,255,255,.55)}.scriptx .dg li{font-size:16px;color:rgba(255,255,255,.85)}.scriptx .dg h4{font-size:22px}
+.beam p{font-size:16px;color:rgba(255,255,255,.8)}.beam h4{font-size:28px}
+.sc{font-size:14px;height:34px;padding:0 15px;color:rgba(255,255,255,.75)}.light .sc{color:rgba(20,22,58,.7)}
+.tag{font-size:14.5px;height:34px;padding:0 16px}
+.fcard{font-size:15px}.fcard small{font-size:12.5px}
+.ba span{font-size:16px;padding:12px 18px}.ba span em{font-size:12px}
+.flowx h4{font-size:22px}
+.steps2 li{opacity:.55}.steps2 li b{font-size:18px}.steps2 li span{font-size:16.5px;opacity:.85}.steps2 li::before{font-size:13px}
+.decs div{font-size:16px}.decs small{font-size:12px}
+.typ li span{font-size:13.5px;color:rgba(255,255,255,.6)}.dsc>small{font-size:14px;color:rgba(255,255,255,.6)}.gsr div{font-size:14px;color:rgba(255,255,255,.8)}
+.edges3 b{font-size:22px}.edges3 p{font-size:16.5px;color:rgba(255,255,255,.75)}
+.words4 s{font-size:16.5px;color:rgba(255,255,255,.62);text-decoration-thickness:1.5px}.words4 b{font-size:21px}
+.res h4{font-size:clamp(30px,3vw,42px)}.res p{font-size:17px;color:rgba(20,22,58,.78)}.res small{font-size:14px;color:rgba(20,22,58,.6)}
+.impt .h{font-size:14px;color:rgba(20,22,58,.6)}.impt .r span{font-size:17px;color:rgba(20,22,58,.8)}.impt .r b{font-size:24px}.impt .r em{font-size:17px;color:rgba(20,22,58,.6)}
+.measure2 div{font-size:17px}.measure2 small{font-size:12px;color:rgba(20,22,58,.58)}
+.learn3 span{font-size:14px;color:rgba(255,255,255,.55)}.learn3 b{font-size:26px}.learn3 p{font-size:17px;color:rgba(255,255,255,.78)}
+.srcs{font-size:14px;color:rgba(255,255,255,.55)}
+.cluster .cap{font-size:14px}
+@media (max-width:760px){
+  .fxs .wf,.fxs .dev{--w:160px}.fxs .wf{--k:.379}.fxs figcaption{font-size:15px;max-width:170px}
+  .board.blend{padding-top:220px!important}.blend::before{height:380px}
+  .body,.lede2{font-size:17px}.lesson .q p{font-size:21px}.words4 b{font-size:18px}
+}
 </style>
 </head>
 <body data-nofooter>
@@ -545,10 +635,13 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   <div class="st">
     <div class="amb"></div><div class="shade tex"></div>
     <div class="brand">Aditya Ghadage <span style="opacity:.4">/</span> <span class="gem" data-gem style="width:11px;height:16px"></span><b>maya</b></div>
-    <div class="ph1" data-i="0"><p>When you need to pay someone,</p></div>
-    <div class="ph1" data-i="1"><p>you shouldn't need a map.</p></div>
-    <div class="ph1" data-i="2"><p>Just say it.</p></div>
-    <div class="wm"><h1>maya</h1><span class="gem" data-gem></span><p>A banking app you can talk to · UI/UX case study</p></div>
+    <div class="hst">
+      <p class="hl1"><span>When you need to pay someone,</span></p>
+      <p class="hl1"><span>you shouldn't need a map.</span></p>
+      <p class="hl1 hl3"><span>Just say it.</span></p>
+      <div class="hwm"><h1>maya</h1><span class="gem" data-gem></span></div>
+      <p class="hsub">A banking app you can talk to · UI/UX case study by Aditya Ghadage</p>
+    </div>
     <span class="cue">Scroll</span>
   </div>
 </section>
@@ -922,17 +1015,19 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* split words */
 const split=el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="wd2">${w}</span>`).join(' ')};
-document.querySelectorAll('.ph1 p,.sr').forEach(split);
+document.querySelectorAll('.sr').forEach(split);
 
 /* intro */
-const intro=document.getElementById('intro'),phs=[...intro.querySelectorAll('.ph1')],wm=intro.querySelector('.wm'),cue=intro.querySelector('.cue');
+const intro=document.getElementById('intro'),cue=intro.querySelector('.cue');
 const prog=document.querySelector('.prog');
 function secP(el){const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
 const zz=t=>new Promise(r=>setTimeout(r,t));
-async function playIntro(){if(RM){phs.forEach(p=>p.classList.add('out'));wm.classList.add('on');return}
-  await zz(700);
-  for(const ph of phs){const ws=[...ph.querySelectorAll('.wd2')];for(const w of ws){w.classList.add('on');await zz(85)}await zz(650);ph.classList.add('out');await zz(380)}
-  wm.classList.add('on');await zz(900);cue.style.opacity=1}
+const hls=[...intro.querySelectorAll('.hl1 span')];hls.forEach(split);
+async function playIntro(){const all=[...intro.querySelectorAll('.hl1 .wd2')];
+  if(RM){all.forEach(w=>w.classList.add('on'));intro.querySelector('.hwm').classList.add('on');intro.querySelector('.hsub').classList.add('on');cue.style.opacity=1;return}
+  await zz(800);
+  for(const sp of hls){for(const w of sp.querySelectorAll('.wd2')){w.classList.add('on');await zz(120)}await zz(520)}
+  intro.querySelector('.hwm').classList.add('on');await zz(600);intro.querySelector('.hsub').classList.add('on');await zz(500);cue.style.opacity=1}
 cue.style.opacity=0;playIntro();
 
 
@@ -1081,17 +1176,27 @@ document.querySelectorAll('.lp').forEach(lp=>{build(lp);if(lp.dataset.cap)lp.cap
 
 /* friction -> fix */
 (()=>{const L=[...document.querySelectorAll('.fxl li')];if(!L.length)return;const box=document.getElementById('fxs'),w=document.getElementById('fxw'),im=document.getElementById('fxi'),a=document.getElementById('fxa'),bb=document.getElementById('fxb');
-const R='<div class="r"><i></i><em></em></div>';
+const SB='<div class="u-sb"><b>9:41</b><span>●●● ▮</span></div>';
+const NAV=(t,back=1)=>`<div class="u-nav">${back?'<span class="u-bk">‹</span>':''}<b>${t}</b><span class="u-ic">⋯</span></div>`;
+const LI=(t,sub='')=>`<div class="u-li"><i></i><div><b>${t}</b>${sub?`<small>${sub}</small>`:''}</div><span>›</span></div>`;
+const FLD=(l,v,ph=0)=>`<div class="u-f"><label>${l}</label><div class="${ph?'ph':''}">${v}</div></div>`;
+const TAB='<div class="u-tab"><span class="on">Home</span><span>Accounts</span><span>Pay</span><span>Cards</span><span>More</span></div>';
 const F=[
- {w:'<div class="h"></div>'+R.repeat(8),a:'Pay, Transfers, Beneficiaries, Add new… about 11 steps to pay someone new.',i:'home_hero',b:'Maya opens with a question and three ideas. You just say what you need.'},
- {w:'<div class="h"></div><div class="l" style="width:40%"></div><div class="f"></div><div class="l" style="width:30%"></div><div class="f"></div><div class="l" style="width:50%"></div><div class="f"></div><div class="l" style="width:35%"></div><div class="f"></div><div class="btn2"></div>',a:'Register a beneficiary first: bank, IBAN, nickname, a code, sometimes a wait.',i:'payment_through_contacts_08',b:'Not saved? Maya offers Aani, which only needs a mobile number.'},
- {w:'<div class="h"></div><div class="l" style="width:70%"></div><div class="l" style="width:55%"></div><div class="f"></div><div class="err">ERROR 4012:<br>Beneficiary not found</div><div class="btn2"></div>',a:'An error code and nowhere to go. People give up or call the bank.',i:'payment_through_contacts_11',b:'Maya says what\'s happening in plain words, and always offers a next step.'},
- {w:'<div class="h"></div><div class="pr"><i></i>Sarah J.</div><div class="pr"><i></i>Sarah W.</div><div class="pr"><i></i>Sara K.</div><div class="pr"><i></i>Sarah M.</div><div class="pr"><i></i>Sahar A.</div><div class="pr"><i></i>Sarah Al…</div>',a:'Scroll a long payee list and hope you tapped the right Sarah.',i:'payment_through_contacts_06',b:'Two Sarahs? Maya shows both, labelled, and asks which one.'},
- {w:'<div class="h"></div><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="l" style="width:80%;margin-top:10px"></div><div class="l" style="width:60%"></div>',a:'Fifteen cards and a fee table. You compare them alone.',i:'credit_card_23',b:'Four short questions, then one match with a reason you can follow.'},
- {w:'<div class="h"></div><div class="l" style="width:90%"></div><div class="l" style="width:70%"></div><div class="md">Card blocked.<div class="ph">Call 800-XXXX to unblock</div></div>',a:'Blocking is buried in settings. Unblocking often means a phone call.',i:'credit_card_billing_2_08',b:'Blocked in one message. Found it? Unblock is one tap on the same screen.'}];
+ {w:SB+NAV('Payments',0)+'<div class="u-step">Step 3 of 11 · Pay someone new</div>'+LI('Transfers','Own, local, international')+LI('Beneficiaries','Manage saved payees')+LI('Bill payments','Utilities, telecom')+LI('Standing orders')+LI('Remittance')+LI('Cardless cash')+LI('Request money')+LI('Scheduled payments')+TAB,
+  a:'Pay › Transfers › Beneficiaries › Add new… about 11 steps before you can send anything.',i:'home_hero',b:'Maya opens with a question and three ideas. You just say what you need.'},
+ {w:SB+NAV('Add beneficiary')+'<div class="u-prog"><i class="on"></i><i class="on"></i><i></i><i></i></div>'+FLD('Beneficiary bank','Select bank ▾',1)+FLD('IBAN','AE07 0331 2345 6789 0123 456')+FLD('Nickname','e.g. Sarah rent',1)+FLD('Purpose of payment','Select purpose ▾',1)+'<div class="u-otp"><label>Enter the 6-digit OTP sent to •••• 6543</label><div><i>4</i><i>7</i><i></i><i></i><i></i><i></i></div></div><div class="u-note">New beneficiaries are active after 30 minutes.</div><div class="u-btn dis">Continue</div>',
+  a:'Register her first: bank, IBAN, nickname, purpose code, OTP, then wait 30 minutes.',i:'payment_through_contacts_08',b:'Not saved? Maya offers Aani, which only needs her mobile number.'},
+ {w:SB+NAV('Transfer')+FLD('From','Savings •••• 4782')+FLD('To','Sarah W. · AE07 •••• 456')+FLD('Amount','AED 500.00')+'<div class="u-dim"></div><div class="u-modal"><div class="u-x">!</div><b>Transaction failed</b><p>Error code TRX-4012. The request could not be processed. Please try again later or contact customer service.</p><div class="u-btn">OK</div></div>',
+  a:'An error code and a dead end. People give up, or call the bank.',i:'payment_through_contacts_11',b:'Maya says what\'s happening in plain words, and always offers a next step.'},
+ {w:SB+NAV('Select beneficiary')+'<div class="u-srch">⌕  Search beneficiaries</div>'+LI('Sarah J','AE12 •••• 1932 · Global Finance')+LI('Sarah W','AE07 •••• 0456 · First Bank')+LI('Sara K','AE33 •••• 8821 · Emirates Trust')+LI('Sarah M','AE91 •••• 4410 · Gulf Bank')+LI('Sahar A','AE58 •••• 2278 · Union Bank')+LI('Sarah Al Ali','AE20 •••• 9901 · Coastal Bank')+LI('Sameer R','AE44 •••• 1185 · First Bank'),
+  a:'Three Sarahs and masked IBANs. Pick one and hope it\'s the right person.',i:'payment_through_contacts_06',b:'Two Sarahs? Maya shows both, clearly labelled, and asks which one.'},
+ {w:SB+NAV('Credit cards')+'<div class="u-chips"><span class="on">All 15</span><span>Cashback</span><span>Travel</span><span>Premium</span></div><div class="u-grid">'+[['Titanium','AED 0'],['Platinum','AED 300'],['Signature','AED 700'],['Infinite','AED 1,500'],['Cashback+','AED 300'],['Skywards','AED 500'],['World Elite','AED 1,800'],['Smart','AED 0']].map(([n,f],i)=>`<div class="u-card"><i style="background:${['#c9ced8','#a9b2c4','#2f3a52','#151b2b','#b7c4d6','#7f8ea8','#1f2536','#d7dbe3'][i]}"></i><b>${n}</b><small>Fee ${f}</small></div>`).join('')+'</div><div class="u-cmp">Compare 0/3 · Fees & charges table ›</div>',
+  a:'Fifteen cards, eight filters and a fee table. You compare them alone.',i:'credit_card_23',b:'Four short questions, then one match with a reason you can follow.'},
+ {w:SB+NAV('Card controls')+'<div class="u-ban"><b>Card permanently blocked</b><p>For your security this card cannot be unblocked in the app. To reactivate, call 800 XXXX (24/7).</p></div>'+['Online payments','International use','ATM withdrawals','Contactless','Temporary freeze'].map(t=>`<div class="u-tg"><span>${t}</span><i></i></div>`).join('')+LI('Report lost or stolen')+LI('Replace card','Fee AED 50 · 5–7 days'),
+  a:'Blocking is buried in card controls, and unblocking means a phone call.',i:'credit_card_billing_2_08',b:'Blocked in one message. Found the card? Unblock is one tap away.'}];
 F.forEach(f=>{const p=new Image();p.src='assets/case-assist/'+f.i+'.webp'});
 let k=0,T;function set(n,anim=true){k=n;L.forEach((l,j)=>{l.classList.remove('on');if(j===n){void l.offsetWidth;l.classList.add('on')}});
- const fill=()=>{const f=F[n];w.innerHTML=f.w;im.src='assets/case-assist/'+f.i+'.webp';a.textContent=f.a;bb.textContent=f.b;box.classList.remove('sw')};
+ const fill=()=>{const f=F[n];w.innerHTML='<div class="ux">'+f.w+'</div>';im.src='assets/case-assist/'+f.i+'.webp';a.textContent=f.a;bb.textContent=f.b;box.classList.remove('sw')};
  if(anim){box.classList.add('sw');setTimeout(fill,250)}else fill()}
 let vis=false;new IntersectionObserver(e=>e.forEach(x=>vis=x.isIntersecting)).observe(box);
 function loop(){clearInterval(T);T=setInterval(()=>{if(vis)set((k+1)%F.length)},4600)}
