@@ -608,6 +608,93 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   .board.blend{padding-top:220px!important}.blend::before{height:380px}
   .body,.lede2{font-size:17px}.lesson .q p{font-size:21px}.words4 b{font-size:18px}
 }
+
+/* ===== v9: clean edges, problem/solution, bigger type ===== */
+.board.dark{background:#07081a}.board.light{background:#ebe9f7}.board.violet{background:#13174a}
+.board.tex{background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.3px);background-size:6px 6px}
+.board.light.tex{background-image:radial-gradient(rgba(20,22,58,.05) 1px,transparent 1.3px)}
+.board.board::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;mix-blend-mode:normal;background:var(--glow);-webkit-mask:linear-gradient(180deg,transparent 0,#000 26%,#000 74%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 26%,#000 74%,transparent 100%)}
+.board.dark{--glow:radial-gradient(55% 45% at 50% 50%,rgba(89,82,193,.2),transparent 72%)}
+.board.light{--glow:radial-gradient(60% 50% at 50% 50%,rgba(255,255,255,.85),transparent 72%)}
+.board.violet{--glow:radial-gradient(55% 50% at 30% 50%,rgba(138,120,234,.7),transparent 72%),radial-gradient(45% 45% at 85% 55%,rgba(89,82,193,.5),transparent 70%)}
+.blend::before{height:320px!important;background:var(--bl)!important}
+.board.blend{padding-top:330px!important}
+.board>*{position:relative;z-index:1}
+.cols3>div:nth-child(2),.cols3>div:nth-child(3){background:rgba(255,255,255,.035)!important}
+/* opening problem / solution */
+.pvx{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pvx>div{padding:40px;border-radius:28px}
+.pvx small{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.pvx small::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.pvx h3{margin-top:20px;font-weight:500;font-size:clamp(28px,2.6vw,38px);line-height:1.15;letter-spacing:-.025em}
+.pvx ul{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.pvx li{font-size:19px;line-height:1.4;padding:14px 18px;border-radius:14px}
+.pvx-p{background:#fff;box-shadow:0 30px 60px -40px rgba(31,47,103,.4);color:#1a1c3d}
+.pvx-p small{color:#c13a3a}.pvx-p li{background:#fbeeee;color:#3d1f24}.pvx-p li b{color:#b42318}
+.pvx-s{background:linear-gradient(150deg,#7a69e4,#4a43b5 60%,#262a7a);color:#fff;box-shadow:0 30px 60px -36px rgba(74,67,181,.8)}
+.pvx-s small{color:#a8f5cd}.pvx-s li{background:rgba(255,255,255,.12);color:#fff}.pvx-s li b{color:#c8fbe0}
+.role{margin-top:26px;font-size:18px;color:rgba(20,22,58,.72)}
+/* flow problem / solution */
+.pv{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pv>div{padding:28px 30px;border-radius:24px}
+.pv small{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.pv small::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pv p{margin-top:12px;font-size:21px;line-height:1.45;font-weight:400}
+.pv-p{background:rgba(255,255,255,.96);color:#1a1c3d}.pv-p small{color:#c13a3a}
+.pv-s{background:linear-gradient(150deg,#7a69e4,#4a43b5 65%,#2d2f86);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}.pv-s small{color:#a8f5cd}
+.pv-s q{display:inline-block;margin-top:16px;padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.14);font-size:17px;quotes:none}
+.light .pv-p{box-shadow:0 20px 50px -34px rgba(31,47,103,.45)}
+/* impact */
+.kpi{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi>div{padding:30px 28px;border-radius:24px;background:#fff;box-shadow:0 30px 60px -40px rgba(31,47,103,.4)}
+.kpi small{font-size:15px;font-weight:600;color:#4a43b5}
+.ba2{margin-top:18px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ba2 s{font-size:40px;font-weight:300;letter-spacing:-.03em;color:#9a97b6;text-decoration-color:#c13a3a;text-decoration-thickness:3px}
+.ba2 span{font-size:26px;color:#9a97b6}
+.ba2 b{font-size:64px;font-weight:500;letter-spacing:-.045em;line-height:1;background:linear-gradient(180deg,#2a2a7a,#6a5cdc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi p{margin-top:12px;font-size:18px;line-height:1.45;color:#2d2f4d}
+/* fix pill clash */
+/* bigger readable type */
+.body{font-size:20px;color:rgba(255,255,255,.85)}.light .body{color:rgba(20,22,58,.82)}
+.lede2{font-size:23px;color:rgba(255,255,255,.85)}.light .lede2{color:rgba(20,22,58,.8)}
+.dm{color:rgba(255,255,255,.6)}.light .dm{color:rgba(20,22,58,.55)}
+.chp i{width:42px;height:42px;font-size:15px}.chp b{height:42px;padding:0 22px;font-size:16px}
+.sc{font-size:15.5px;height:38px;padding:0 17px;color:rgba(255,255,255,.88)}.light .sc{color:rgba(20,22,58,.85)}
+.tag{font-size:16px;height:38px;padding:0 18px}
+.meta{font-size:17px}.cast .nm{font-size:26px}.cast .nm small{font-size:16px}.cast dt{font-size:13px}.cast dd{font-size:18px}
+.fine2{font-size:16px;color:rgba(20,22,58,.7)}
+.cols3 .k{font-size:22px;font-weight:600}.cols3 h3{font-size:clamp(34px,3.2vw,46px)}.cols3 p{font-size:19px;color:#fff;opacity:.85}
+.race .who{font-size:16px;color:rgba(255,255,255,.75)}.race .st{font-size:15.5px;color:rgba(255,255,255,.55)}.race .rn{font-size:15px;color:rgba(255,255,255,.65)}.race .say{font-size:clamp(26px,2.6vw,36px)}
+.lesson .q small{font-size:14px;color:rgba(255,255,255,.65)}.lesson .q p{font-size:26px}.lesson .q cite{font-size:15px;color:rgba(255,255,255,.65)}.lesson .a p{font-size:18.5px}.lesson .a b{font-size:13px}
+.tree .n{font-size:15.5px;height:36px;padding:0 15px}
+.proc span{font-size:19px;color:rgba(255,255,255,.72)}
+.scriptx .ln{font-size:18.5px}.scriptx .ln b{font-size:13px;color:rgba(255,255,255,.65)}.scriptx .ln .nt{font-size:16px}.scriptx .dg li{font-size:17.5px}.scriptx .ph{font-size:15px}
+.beam{width:min(440px,100%);gap:64px;padding:60px 0 40px}
+.beam::before{background:linear-gradient(180deg,rgba(138,120,234,0),rgba(138,120,234,.32) 25%,rgba(89,82,193,.32) 75%,rgba(89,82,193,0))}
+.beam svg{width:30px;height:30px;padding:14px;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.beam h4{font-size:32px;margin-top:16px}.beam p{font-size:19px;color:rgba(255,255,255,.88)}
+.beamside .sc{font-size:16px}
+.fcard{font-size:16px}
+.flowx h4{font-size:26px}
+.steps2 li{opacity:.6}.steps2 li b{font-size:20px}.steps2 li span{font-size:18px;opacity:.9}.steps2 li::before{font-size:14px}
+.decs div{font-size:17.5px}.decs small{font-size:13px}
+.dsc>small{font-size:15px}.typ li span{font-size:15px}.gsr div{font-size:15px}
+.edges3 b{font-size:24px}.edges3 p{font-size:18px;color:rgba(255,255,255,.82)}
+.words4 s{font-size:18px;color:rgba(255,255,255,.7)}.words4 b{font-size:23px}
+.impt .h{font-size:15px}.impt .r span{font-size:18.5px}.impt .r b{font-size:26px}.impt .r em{font-size:18.5px}
+.measure2 div{font-size:18.5px}.measure2 small{font-size:13px}
+.learn3 b{font-size:28px}.learn3 p{font-size:18.5px;color:rgba(255,255,255,.85)}
+.fxl s{font-size:16px;color:#ffcfcf}.fxl b{font-size:23px}.fxl li{opacity:.65}
+.fxs figcaption{font-size:18.5px;max-width:300px;color:#fff}
+.srcs{font-size:15px}
+.hl1{color:rgba(255,255,255,.78)}.hsub{font-size:19px;color:rgba(255,255,255,.82)}
+@media (max-width:900px){.kpi{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+ .pvx,.pv,.kpi{grid-template-columns:1fr}.pvx>div{padding:28px}.pvx li{font-size:17px}.pv p{font-size:18.5px}
+ .board.blend{padding-top:230px!important}.blend::before{height:220px!important}
+ .ba2 b{font-size:52px}
+ .body{font-size:18px}.lede2{font-size:19px}.beam p{font-size:17px}
+}
 </style>
 </head>
 <body data-nofooter>
@@ -646,12 +733,15 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   </div>
 </section>
 <!-- 2. PRODUCT / APP -->
-<section class="blend board light" style="--pc:#07081a">
+<section class="blend board light" style="--bl:linear-gradient(180deg,#07081a 0.0%,#0a0b1e 8.3%,#12132a 16.7%,#1f213d 25.0%,#313357 33.3%,#474975 41.7%,#606297 50.0%,#8082ae 58.3%,#a0a1c5 66.7%,#bdbdd9 75.0%,#d5d4e9 83.3%,#e5e3f3 91.7%,#ebe9f7 100.0%);">
   <div class="wx">
-    <div class="twocol">
-      <div class="rv"><h4>The problem</h4><p>Banking apps have every feature, hidden behind menus. To pay a friend you hunt through Payments, Beneficiaries, forms and codes.</p><p>People already bank on their phones. They just can't ask.</p></div>
-      <div class="rv dl1"><h4>The idea</h4><p>Maya is an assistant inside the bank's app. You say what you need. She does it, and shows one clear card before any money moves.</p><p>I designed the flows, the conversations, the screens and the motion prototype.</p></div>
+    <div class="pvx">
+      <div class="pvx-p rv"><small>The problem</small><h3>Banking apps hide simple tasks behind menus.</h3>
+        <ul><li><b>11 steps</b> to pay someone new</li><li><b>Forms and codes</b> before you can pay</li><li><b>Error codes</b> and dead ends</li></ul></div>
+      <div class="pvx-s rv dl1"><small>The solution</small><h3>Maya lets you just ask, and confirms before money moves.</h3>
+        <ul><li><b>Say it</b> in one sentence</li><li><b>Maya asks</b> when anything is unclear</li><li><b>One clear card</b> to check and approve</li></ul></div>
     </div>
+    <p class="role rv">My role: UI/UX Designer. I designed the flows, wrote the conversations, built the screens and the motion prototype.</p>
   </div>
 </section>
 <!-- 3. MEET MAYA -->
@@ -675,7 +765,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   </div>
 </section>
 <!-- 4. THREE COLUMNS -->
-<section class="blend board violet tex" style="--pc:#ebe9f7;padding:0">
+<section class="blend board violet tex" style="--bl:linear-gradient(180deg,#ebe9f7 0.0%,#e5e4f4 8.3%,#d6d5ec 16.7%,#bec0df 25.0%,#a2a6cf 33.3%,#8388bd 41.7%,#6469a9 50.0%,#4e5491 58.3%,#3a407a 66.7%,#2a3067 75.0%,#1d2357 83.3%,#161a4e 91.7%,#13174a 100.0%);padding:0">
   <div class="cols3">
     <div><div class="ic rv"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><span class="k rv">72%</span><h3 class="rv">Banking on the phone <span style="opacity:.6">is normal.</span></h3><p class="rv">72% of UAE customers say the app is already their main way to bank.</p></div>
     <div><div class="ic rv"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div><span class="k rv">73%</span><h3 class="rv">Help from AI? <span style="opacity:.6">Welcome.</span></h3><p class="rv">73% are comfortable letting AI help with everyday money decisions.</p></div>
@@ -684,7 +774,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   <div class="wx" style="padding-bottom:26px;font-size:11px;color:rgba(255,255,255,.4)">Sources: Arthur D. Little, UAE banking survey 2025 · Capco UAE retail banking survey · 11 steps is a typical example, not a measurement.</div>
 </section>
 <!-- PROBLEM RACE -->
-<section class="blend board dark tex" style="--pc:#13174a">
+<section class="blend board dark tex" style="--bl:linear-gradient(180deg,#13174a 0.0%,#14174b 8.3%,#15194d 16.7%,#181b51 25.0%,#1c1d56 33.3%,#20205b 41.7%,#242461 50.0%,#1c1c4e 58.3%,#15163d 66.7%,#0f102f 75.0%,#0b0c24 83.3%,#08091c 91.7%,#07081a 100.0%);">
   <div class="wx">
     <span class="chp rv"><i>02</i><b>The problem</b></span>
     <h2 class="disp d2 rv" style="margin-top:34px"><span class="dm" style="display:block;font-size:.6em">Banking apps make you</span><span class="gr">hunt for the menu.</span></h2>
@@ -737,7 +827,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   </div>
 </section>
 <!-- FIXES -->
-<section class="blend board violet tex" style="--pc:#07081a">
+<section class="blend board violet tex" style="--bl:linear-gradient(180deg,#07081a 0.0%,#08091c 8.3%,#0b0c24 16.7%,#0f102f 25.0%,#15163d 33.3%,#1c1c4e 41.7%,#242461 50.0%,#20205b 58.3%,#1c1d56 66.7%,#181b51 75.0%,#15194d 83.3%,#14174b 91.7%,#13174a 100.0%);">
   <div class="wx">
     <div class="fhead"><h2 class="disp d2 rv"><span style="display:block;font-size:.6em;color:rgba(255,255,255,.55)">Where people get stuck,</span><span class="gr">and how Maya fixes it.</span></h2><p class="body rv" style="color:rgba(255,255,255,.72)">Six moments where menu-based banking apps make people do the work. Each one became a design decision in Maya.</p></div>
     <div class="fx2 rv">
@@ -758,7 +848,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   </div>
 </section>
 <!-- 9. LIGHT FLOAT STAGE -->
-<section class="blend board light tex" style="--pc:#13174a">
+<section class="blend board light tex" style="--bl:linear-gradient(180deg,#13174a 0.0%,#161a4e 8.3%,#1d2357 16.7%,#2a3067 25.0%,#3a407a 33.3%,#4e5491 41.7%,#6469a9 50.0%,#8388bd 58.3%,#a2a6cf 66.7%,#bec0df 75.0%,#d6d5ec 83.3%,#e5e4f4 91.7%,#ebe9f7 100.0%);">
   <div class="wx">
     <div class="stage" id="stage1">
       <div class="center"><div class="lp" data-play="hero" data-title="Good morning"></div></div>
@@ -772,7 +862,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   </div>
 </section>
 <!-- 6. USER FLOW -->
-<section class="blend board dark tex" style="--pc:#ebe9f7">
+<section class="blend board dark tex" style="--bl:linear-gradient(180deg,#ebe9f7 0.0%,#e5e3f3 8.3%,#d5d4e9 16.7%,#bdbdd9 25.0%,#a0a1c5 33.3%,#8082ae 41.7%,#606297 50.0%,#474975 58.3%,#313357 66.7%,#1f213d 75.0%,#12132a 83.3%,#0a0b1e 91.7%,#07081a 100.0%);">
   <div class="wx">
     <span class="chp rv"><i>05</i><b>Process</b></span>
     <h2 class="disp d3 rv" style="margin-top:34px"><span class="dm">User</span><br>Flow</h2>
@@ -867,7 +957,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   </div>
 </section>
 <!-- HOME -->
-<section class="blend board light tex" style="--pc:#07081a">
+<section class="blend board light tex" style="--bl:linear-gradient(180deg,#07081a 0.0%,#0a0b1e 8.3%,#12132a 16.7%,#1f213d 25.0%,#313357 33.3%,#474975 41.7%,#606297 50.0%,#8082ae 58.3%,#a0a1c5 66.7%,#bdbdd9 75.0%,#d5d4e9 83.3%,#e5e3f3 91.7%,#ebe9f7 100.0%);">
   <div class="wx">
     <div style="text-align:center"><h2 class="disp d2 rv"><span class="dm" style="font-size:.6em;display:block">Everything starts</span><span class="gr">with a question</span></h2><p class="body rv" style="margin:20px auto 0">An empty chat makes people guess. Maya opens with a greeting and three ideas.</p></div>
     <div class="row3">
@@ -878,12 +968,12 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   </div>
 </section>
 <!-- A DAY WITH MAYA -->
-<section class="blend board dark" style="--pc:#ebe9f7;padding-bottom:20px"><div class="wx" style="text-align:center"><h2 class="disp d1 rv"><span class="dm" style="font-size:.5em;display:block">A day</span><span class="gr">with Maya</span></h2><p class="lede2 rv" style="margin:22px auto 0">Four moments, three people. Each starts with what goes wrong today, then shows how Maya handles it.</p></div></section>
+<section class="blend board dark" style="--bl:linear-gradient(180deg,#ebe9f7 0.0%,#e5e3f3 8.3%,#d5d4e9 16.7%,#bdbdd9 25.0%,#a0a1c5 33.3%,#8082ae 41.7%,#606297 50.0%,#474975 58.3%,#313357 66.7%,#1f213d 75.0%,#12132a 83.3%,#0a0b1e 91.7%,#07081a 100.0%);padding-bottom:20px"><div class="wx" style="text-align:center"><h2 class="disp d1 rv"><span class="dm" style="font-size:.5em;display:block">A day</span><span class="gr">with Maya</span></h2><p class="lede2 rv" style="margin:22px auto 0">Four moments, three people. Each starts with what goes wrong today, then shows how Maya handles it.</p></div></section>
 <section class="board dark tex">
   <div class="wx">
     <p class="when2 rv"><span class="sc">8:40 am · <b>Saif, at his desk</b></span></p>
     <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Pay anyone.</span><span class="gr">Even unsaved.</span></h2><p class="body rv">Saif owes Sarah AED 500 for concert tickets. She isn't saved in his bank app yet.</p></div>
-    <div class="ba rv"><span><em>Today</em>Register her first: bank details, IBAN, a code, sometimes a wait</span><span class="ok"><em>With Maya</em>"Send 500 dirhams to Sarah."</span></div>
+    <div class="pv rv"><div class="pv-p"><small>Problem</small><p>Register her first: bank, IBAN, a code, sometimes a 30-minute wait.</p></div><div class="pv-s"><small>Solution</small><p>Say it once. Maya finds Sarah, offers Aani, and asks you to check one card.</p><q>"Send 500 dirhams to Sarah."</q></div></div>
     <div class="flowx">
       <div class="glass stx rv"><h4>How it works</h4><ol class="steps2" id="cap-send"><li><b>Say it in one sentence</b><span>Amount, currency and name are enough.</span></li><li><b>Two Sarahs, so Maya asks</b><span>She never guesses who gets your money.</span></li><li><b>Not saved? Pay with Aani</b><span>Aani is the UAE's instant payment system. It only needs a mobile number.</span></li><li><b>Check one card</b><span>Who, how much and from which account, in one place.</span></li><li><b>Face ID, then done</b><span>A receipt with a reference number, right in the chat.</span></li></ol><div class="decs"><div><small>Why ask</small>Paying the wrong Sarah can't be undone. One extra tap is worth it.</div><div><small>Why a card</small>A sentence is easy to misread. A card with the details isn't.</div></div></div>
       <div class="phx"><div class="lp" data-play="send" data-cap="cap-send" data-title="Payment to Sarah" style="--w:290px"></div><span class="sc">Live prototype · synced with the steps</span></div>
@@ -891,11 +981,11 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     <div class="cluster"><div class="it"><span class="sc">1. Screen / <b>Which Sarah?</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_06.webp" alt="Which Sarah?" loading="lazy"></div></div><div class="it"><span class="sc">2. Screen / <b>Not saved yet</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_08.webp" alt="Not saved yet" loading="lazy"></div></div><div class="it"><span class="sc">3. Screen / <b>Here's what I found</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_12.webp" alt="Here's what I found" loading="lazy"></div></div><div class="it"><span class="sc">4. Screen / <b>Final check</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_16.webp" alt="Final check" loading="lazy"></div></div><div class="it"><span class="sc">5. Screen / <b>Receipt</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_20.webp" alt="Receipt" loading="lazy"></div></div></div>
   </div>
 </section>
-<section class="blend board violet tex" style="--pc:#07081a">
+<section class="blend board violet tex" style="--bl:linear-gradient(180deg,#07081a 0.0%,#08091c 8.3%,#0b0c24 16.7%,#0f102f 25.0%,#15163d 33.3%,#1c1c4e 41.7%,#242461 50.0%,#20205b 58.3%,#1c1d56 66.7%,#181b51 75.0%,#15194d 83.3%,#14174b 91.7%,#13174a 100.0%);">
   <div class="wx">
     <p class="when2 rv"><span class="sc">1:15 pm · <b>Priya, on her lunch break</b></span></p>
     <div class="fhead"><h2 class="disp d2 rv"><span style="color:rgba(255,255,255,.5);display:block;font-size:.6em">Four questions.</span><span class="gr">One card.</span></h2><p class="body rv">Priya wants her first UAE credit card. She has twenty minutes and no idea where to start.</p></div>
-    <div class="ba rv"><span><em>Today</em>A wall of cards and a long fee table to compare alone</span><span class="ok"><em>With Maya</em>"Help me pick a credit card."</span></div>
+    <div class="pv rv"><div class="pv-p"><small>Problem</small><p>A wall of cards and a long fee table to compare alone.</p></div><div class="pv-s"><small>Solution</small><p>Maya asks four short questions and suggests one card, with a reason.</p><q>"Help me pick a credit card."</q></div></div>
     <div class="flowx">
       <div class="glass stx rv"><h4>How it works</h4><ol class="steps2" id="cap-card"><li><b>What matters most?</b><span>Tap a chip, or type in your own words.</span></li><li><b>Answer your way</b><span>"Mostly shopping and food" is a fine answer.</span></li><li><b>A rough guess is fine</b><span>Income is where people stop. Ranges and one kind line keep them going.</span></li><li><b>One match, with a reason</b><span>The reason points back to what she said.</span></li></ol><div class="decs"><div><small>Why ranges</small>Nobody knows their exact yearly income. Ranges take the pressure off.</div><div><small>Why one card</small>A clear pick with a reason beats a list to compare.</div></div></div>
       <div class="phx"><div class="lp" data-play="card" data-cap="cap-card" data-title="Credit card application" style="--w:290px"></div><span class="sc">Live prototype · synced with the steps</span></div>
@@ -903,11 +993,11 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     <div class="cluster"><div class="it"><span class="sc">6. Screen / <b>What matters</b></span><div class="dev"><img src="assets/case-assist/credit_card_06.webp" alt="What matters" loading="lazy"></div></div><div class="it"><span class="sc">7. Screen / <b>Rough is fine</b></span><div class="dev"><img src="assets/case-assist/credit_card_18.webp" alt="Rough is fine" loading="lazy"></div></div><div class="it"><span class="sc">8. Screen / <b>Matches</b></span><div class="dev"><img src="assets/case-assist/credit_card_23.webp" alt="Matches" loading="lazy"></div></div><div class="it"><span class="sc">9. Screen / <b>Ask why</b></span><div class="dev"><img src="assets/case-assist/credit_card_27.webp" alt="Ask why" loading="lazy"></div></div><div class="it"><span class="sc">10. Screen / <b>The reason</b></span><div class="dev"><img src="assets/case-assist/credit_card_30.webp" alt="The reason" loading="lazy"></div></div></div>
   </div>
 </section>
-<section class="blend board dark tex" style="--pc:#13174a">
+<section class="blend board dark tex" style="--bl:linear-gradient(180deg,#13174a 0.0%,#14174b 8.3%,#15194d 16.7%,#181b51 25.0%,#1c1d56 33.3%,#20205b 41.7%,#242461 50.0%,#1c1c4e 58.3%,#15163d 66.7%,#0f102f 75.0%,#0b0c24 83.3%,#08091c 91.7%,#07081a 100.0%);">
   <div class="wx">
     <p class="when2 rv"><span class="sc">4:00 pm · <b>Khalid, at his warehouse</b></span></p>
     <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Hands busy?</span><span class="gr">Just say it.</span></h2><p class="body rv">A supplier wants paying. Khalid's hands are full, and he needs to know his balance now.</p></div>
-    <div class="ba rv"><span><em>Today</em>Put the boxes down, unlock, log in, find the account, squint</span><span class="ok"><em>With Maya</em>"What's my balance?"</span></div>
+    <div class="pv rv"><div class="pv-p"><small>Problem</small><p>Put the boxes down, unlock, log in, find the account, squint.</p></div><div class="pv-s"><small>Solution</small><p>Just ask out loud. Large text confirms what you said, and the answer arrives as a card.</p><q>"What's my balance?"</q></div></div>
     <div class="flowx">
       <div class="glass stx rv"><h4>How it works</h4><ol class="steps2" id="cap-voice"><li><b>Tap and talk</b><span>Rings pulse to show Maya is listening.</span></li><li><b>See your own words</b><span>Large type makes a mishearing easy to catch.</span></li><li><b>Same cards as chat</b><span>Payments still need a check and a confirm. Voice never skips that.</span></li></ol><div class="decs"><div><small>Why show the words</small>Speech gets misheard. Seeing it lets Khalid fix it before Maya acts.</div><div><small>Why still confirm</small>Voice changes how you ask, not how safely you pay.</div></div></div>
       <div class="phx"><div class="lp" data-play="voice" data-cap="cap-voice" data-title="Account balance" style="--w:290px"></div><span class="sc">Live prototype · synced with the steps</span></div>
@@ -915,11 +1005,11 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     <div class="cluster"><div class="it"><span class="sc">11. Screen / <b>Balance</b></span><div class="dev"><img src="assets/case-assist/account_summary_14.webp" alt="Balance" loading="lazy"></div></div><div class="it"><span class="sc">12. Screen / <b>Two Sarahs, by voice</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_26.webp" alt="Two Sarahs, by voice" loading="lazy"></div></div><div class="it"><span class="sc">13. Screen / <b>Change of plan</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_29.webp" alt="Change of plan" loading="lazy"></div></div></div>
   </div>
 </section>
-<section class="blend board light tex" style="--pc:#07081a">
+<section class="blend board light tex" style="--bl:linear-gradient(180deg,#07081a 0.0%,#0a0b1e 8.3%,#12132a 16.7%,#1f213d 25.0%,#313357 33.3%,#474975 41.7%,#606297 50.0%,#8082ae 58.3%,#a0a1c5 66.7%,#bdbdd9 75.0%,#d5d4e9 83.3%,#e5e3f3 91.7%,#ebe9f7 100.0%);">
   <div class="wx">
     <p class="when2 rv"><span class="sc">7:45 pm · <b>Saif, at the mall</b></span></p>
     <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Lost it?</span><span class="gr">Blocked.</span></h2><p class="body rv">Saif pays his card bill. Ten minutes later, he can't find the card.</p></div>
-    <div class="ba rv"><span><em>Today</em>Block is buried in settings, and unblocking often means a phone call</span><span class="ok"><em>With Maya</em>"I lost my card, block it."</span></div>
+    <div class="pv rv"><div class="pv-p"><small>Problem</small><p>Blocking is buried in settings, and unblocking often means a phone call.</p></div><div class="pv-s"><small>Solution</small><p>One message blocks it. Found it? Unblock is one tap on the same screen.</p><q>"I lost my card, block it."</q></div></div>
     <div class="flowx">
       <div class="glass stx rv"><h4>How it works</h4><ol class="steps2" id="cap-bill"><li><b>Ask for the bill</b><span>Amount, due date and minimum, on one card.</span></li><li><b>Choose how much</b><span>Full, minimum or another amount.</span></li><li><b>Paid, with a receipt</b><span>And a reference number.</span></li><li><b>Lost it? Block it</b><span>One message locks the card.</span></li><li><b>Found it? Unblock</b><span>One tap, on the same screen.</span></li></ol><div class="decs"><div><small>Why easy undo</small>People block in a panic. If undo is hard, they hesitate to block at all.</div><div><small>Why no extra check</small>Blocking protects money, so it's instant. Paying moves money, so it gets a check.</div></div></div>
       <div class="phx"><div class="lp" data-play="bill" data-cap="cap-bill" data-title="Credit card bill" style="--w:290px"></div><span class="sc">Live prototype · synced with the steps</span></div>
@@ -928,7 +1018,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   </div>
 </section>
 <!-- EDGE -->
-<section class="blend board dark" style="--pc:#ebe9f7">
+<section class="blend board dark" style="--bl:linear-gradient(180deg,#ebe9f7 0.0%,#e5e3f3 8.3%,#d5d4e9 16.7%,#bdbdd9 25.0%,#a0a1c5 33.3%,#8082ae 41.7%,#606297 50.0%,#474975 58.3%,#313357 66.7%,#1f213d 75.0%,#12132a 83.3%,#0a0b1e 91.7%,#07081a 100.0%);">
   <div class="wx">
     <h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Right down to</span><span class="gr">the awkward moments.</span></h2>
     <p class="body rv" style="margin-top:20px">I designed these before the happy path. In a chat, the words are the interface, so every line was written like a button. They decide whether a chat feels smart or dangerous.</p>
@@ -947,13 +1037,16 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   </div>
 </section>
 <!-- 14. RESULTS -->
-<section class="blend board light tex" style="--pc:#07081a">
+<section class="blend board light tex" style="--bl:linear-gradient(180deg,#07081a 0.0%,#0a0b1e 8.3%,#12132a 16.7%,#1f213d 25.0%,#313357 33.3%,#474975 41.7%,#606297 50.0%,#8082ae 58.3%,#a0a1c5 66.7%,#bdbdd9 75.0%,#d5d4e9 83.3%,#e5e3f3 91.7%,#ebe9f7 100.0%);">
   <div class="wx">
     <div style="text-align:center"><span class="chp rv"><i>08</i><b>Results</b></span></div>
-    <div class="res">
-      <div class="rv"><h4><span class="dm">Real</span> <b>flows.</b></h4><div class="n gr">5</div><p>end-to-end journeys designed</p><small>home, payments, cards, bills, voice</small></div>
-      <div class="rv dl1"><h4><span class="dm">Real</span> <b>speed.</b></h4><div class="n gr">1+3</div><p>one sentence, three taps to pay</p><small>vs. about 11 menu steps</small></div>
-      <div class="rv dl2"><h4><span class="dm">Real</span> <b>outcome.</b></h4><div class="n gr" style="font-size:clamp(40px,4.4vw,64px);padding:10px 0">Projects won</div><p>multiple clients signed on the concept</p><small>pitched to banks in the region</small></div>
+    <h2 class="disp d1 rv" style="text-align:center;margin-top:34px"><span class="dm" style="display:block;font-size:.42em">The outcome</span><span class="gr">Projects won.</span></h2>
+    <p class="lede2 rv" style="text-align:center;margin:20px auto 0;max-width:30em">We pitched Maya to banks in the region. The concept helped the team win multiple client projects.</p>
+    <div class="kpi">
+      <div class="rv"><small>Pay someone new</small><div class="ba2"><s>11</s><span>→</span><b>4</b></div><p>steps. One sentence, then three taps.</p></div>
+      <div class="rv dl1"><small>Choose a credit card</small><div class="ba2"><s>15</s><span>→</span><b>1</b></div><p>card to consider, after four questions.</p></div>
+      <div class="rv dl2"><small>Unblock a found card</small><div class="ba2"><s>Call</s><span>→</span><b>1</b></div><p>tap to unblock, on the same screen.</p></div>
+      <div class="rv dl3"><small>Payments without a check</small><div class="ba2"><b>0</b></div><p>Every money step ends on a card you approve.</p></div>
     </div>
     <div class="glass impt rv">
       <div class="r h"><span>Task</span><span>With Maya</span><span>Typical app</span></div>
@@ -970,7 +1063,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     <p class="fine2 rv">Counts come from the prototype. The typical-app column is an example, not a benchmark. Maya hasn't launched to customers, so there's no live usage data yet.</p>
   </div>
 </section>
-<section class="blend board dark tex" style="--pc:#ebe9f7">
+<section class="blend board dark tex" style="--bl:linear-gradient(180deg,#ebe9f7 0.0%,#e5e3f3 8.3%,#d5d4e9 16.7%,#bdbdd9 25.0%,#a0a1c5 33.3%,#8082ae 41.7%,#606297 50.0%,#474975 58.3%,#313357 66.7%,#1f213d 75.0%,#12132a 83.3%,#0a0b1e 91.7%,#07081a 100.0%);">
   <div class="wx"><p class="big3 sr" id="closing">The answers were always inside the bank. Now you just ask, and Maya shows one clear card before any money moves. Then she gets out of the way, which was always the point.</p></div>
 </section>
 <!-- 15. LEARNINGS -->
