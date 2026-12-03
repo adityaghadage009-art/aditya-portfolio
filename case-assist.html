@@ -695,6 +695,66 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
  .ba2 b{font-size:52px}
  .body{font-size:18px}.lede2{font-size:19px}.beam p{font-size:17px}
 }
+
+/* stats v10 */
+.st3{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.st3>div{padding:36px 34px 38px;border-radius:28px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);display:flex;flex-direction:column}
+.st3i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.st3i svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.st3 b{margin-top:34px;font-weight:300;font-size:clamp(72px,7vw,104px);line-height:.9;letter-spacing:-.05em;background:linear-gradient(180deg,#fff,#cfc7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st3 h4{margin-top:14px;font-weight:500;font-size:24px;letter-spacing:-.015em}
+.st3 p{margin-top:12px;font-size:18px;line-height:1.5;color:rgba(255,255,255,.82)}
+.st3 .st3x{background:rgba(229,72,77,.12);box-shadow:inset 0 0 0 1px rgba(255,150,150,.32)}
+.st3 .st3x b{background:linear-gradient(180deg,#fff,#ffb4b4);-webkit-background-clip:text;background-clip:text}
+.st3s{margin-top:28px;text-align:center;font-size:15px;color:rgba(255,255,255,.66)}
+/* edge v10 */
+.ed3{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ed3 article{display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:#11142f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ed3v{height:300px;display:grid;place-items:center;padding:28px;background:radial-gradient(80% 80% at 50% 20%,#8a78ea,#4f48b8 60%,#2b2e86)}
+.ed3v img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:18px;box-shadow:0 24px 40px -24px rgba(10,10,40,.7)}
+.ed3t{padding:28px 30px 32px}
+.ed3k{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ffb4b4}
+.ed3k::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.ed3t h4{margin-top:14px;font-weight:500;font-size:26px;letter-spacing:-.02em}
+.ed3t p{margin-top:10px;font-size:18px;line-height:1.55;color:rgba(255,255,255,.82)}
+.wt{margin-top:44px;border-radius:28px;overflow:hidden;background:#11142f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.wth,.wtr{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center}
+.wth{padding:18px 34px;background:rgba(255,255,255,.05);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.wth span:last-child{color:#a8f5cd}
+.wtr{padding:26px 34px;border-top:1px solid rgba(255,255,255,.08)}
+.wtr s{font-size:18px;color:rgba(255,255,255,.62);text-decoration-color:#e5484d;text-decoration-thickness:2px;padding-right:24px}
+.wtr p{font-size:23px;line-height:1.35;color:#fff;font-weight:400;padding-left:28px;border-left:1px solid rgba(255,255,255,.1)}
+.wr4{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.wr4 div{padding:24px 26px;border-radius:22px;background:rgba(126,240,181,.07);box-shadow:inset 0 0 0 1px rgba(126,240,181,.22)}
+.wr4 b{display:block;font-size:19px;font-weight:600;color:#c8fbe0}
+.wr4 p{margin-top:6px;font-size:16.5px;line-height:1.45;color:rgba(255,255,255,.8)}
+@media (max-width:900px){.st3,.ed3{grid-template-columns:1fr}.wr4{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.wth{display:none}.wth,.wtr{grid-template-columns:1fr;gap:10px}.wtr{padding:22px}.wtr p{padding-left:0;border-left:0;font-size:20px}.wr4{grid-template-columns:1fr}.ed3v{height:240px}}
+
+/* audit fixes */
+.cast .nm{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+.lessons{grid-auto-rows:auto auto;gap:0 16px}
+.lesson{display:grid!important;grid-row:span 2;grid-template-rows:subgrid;margin-bottom:16px}
+#enter .tx{color:rgba(255,255,255,.55)}
+#enter .name p{font-size:18px;color:rgba(255,255,255,.78)}
+.proc b{color:rgba(255,255,255,.26)}
+.board{padding-top:110px;padding-bottom:110px}
+.board.blend{padding-top:300px!important}
+.blend::before{height:290px!important}
+.ed3v{height:300px;padding:28px;overflow:hidden}
+.ed3v img{max-height:244px;width:auto}
+.wt{margin-top:40px}
+.res,.twocol{display:none}
+@media (max-width:760px){.lesson{grid-row:auto;grid-template-rows:auto}.board.blend{padding-top:220px!important}.blend::before{height:210px!important}.ed3v img{max-height:184px}}
+
+@media (max-width:760px){
+ .proc{grid-template-columns:1fr!important;border-top:0}
+ .proc div{display:grid;grid-template-columns:64px 1fr;align-items:center;text-align:left;padding:16px 0;border-top:1px solid rgba(255,255,255,.08)}
+ .proc div::before{height:100%}
+ .proc b{font-size:48px!important}.proc span{margin-top:0;font-size:17px}.proc span br{display:none}
+ .treewrap{margin:0 -18px;padding:0 18px;-webkit-overflow-scrolling:touch}
+ .treewrap::after{content:"Swipe to see the full flow →";display:block;margin-top:8px;font-size:14px;color:rgba(255,255,255,.6)}
+}
 </style>
 </head>
 <body data-nofooter>
@@ -765,13 +825,16 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   </div>
 </section>
 <!-- 4. THREE COLUMNS -->
-<section class="blend board violet tex" style="--bl:linear-gradient(180deg,#ebe9f7 0.0%,#e5e4f4 8.3%,#d6d5ec 16.7%,#bec0df 25.0%,#a2a6cf 33.3%,#8388bd 41.7%,#6469a9 50.0%,#4e5491 58.3%,#3a407a 66.7%,#2a3067 75.0%,#1d2357 83.3%,#161a4e 91.7%,#13174a 100.0%);padding:0">
-  <div class="cols3">
-    <div><div class="ic rv"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><span class="k rv">72%</span><h3 class="rv">Banking on the phone <span style="opacity:.6">is normal.</span></h3><p class="rv">72% of UAE customers say the app is already their main way to bank.</p></div>
-    <div><div class="ic rv"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div><span class="k rv">73%</span><h3 class="rv">Help from AI? <span style="opacity:.6">Welcome.</span></h3><p class="rv">73% are comfortable letting AI help with everyday money decisions.</p></div>
-    <div><div class="ic rv"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><span class="k rv">11 steps</span><h3 class="rv" style="opacity:.5">Just asking? <span>Not yet.</span></h3><p class="rv">Paying someone new still means a menu path of about 11 steps.</p></div>
+<section class="blend board violet tex" style="--bl:linear-gradient(180deg,#ebe9f7 0.0%,#e5e4f4 8.3%,#d6d5ec 16.7%,#bec0df 25.0%,#a2a6cf 33.3%,#8388bd 41.7%,#6469a9 50.0%,#4e5491 58.3%,#3a407a 66.7%,#2a3067 75.0%,#1d2357 83.3%,#161a4e 91.7%,#13174a 100.0%)">
+  <div class="wx">
+    <h2 class="disp d2 rv" style="text-align:center"><span style="display:block;font-size:.6em;color:rgba(255,255,255,.62)">People are ready.</span><span class="gr">Their apps aren't.</span></h2>
+    <div class="st3">
+      <div class="rv"><span class="st3i"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><b>72%</b><h4>bank mainly on the app</h4><p>UAE customers say the mobile app is already their main way to bank.</p></div>
+      <div class="rv dl1"><span class="st3i"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><b>73%</b><h4>welcome help from AI</h4><p>They're comfortable letting AI help with everyday money decisions.</p></div>
+      <div class="st3x rv dl2"><span class="st3i"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span><b>11</b><h4>steps to pay someone new</h4><p>Yet a simple payment still means hunting through menus.</p></div>
+    </div>
+    <p class="st3s rv">Sources: Arthur D. Little, UAE banking survey 2025 · Capco, UAE retail banking survey. 11 steps is a typical menu path, not a measurement.</p>
   </div>
-  <div class="wx" style="padding-bottom:26px;font-size:11px;color:rgba(255,255,255,.4)">Sources: Arthur D. Little, UAE banking survey 2025 · Capco UAE retail banking survey · 11 steps is a typical example, not a measurement.</div>
 </section>
 <!-- PROBLEM RACE -->
 <section class="blend board dark tex" style="--bl:linear-gradient(180deg,#13174a 0.0%,#14174b 8.3%,#15194d 16.7%,#181b51 25.0%,#1c1d56 33.3%,#20205b 41.7%,#242461 50.0%,#1c1c4e 58.3%,#15163d 66.7%,#0f102f 75.0%,#0b0c24 83.3%,#08091c 91.7%,#07081a 100.0%);">
@@ -1022,18 +1085,25 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   <div class="wx">
     <h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Right down to</span><span class="gr">the awkward moments.</span></h2>
     <p class="body rv" style="margin-top:20px">I designed these before the happy path. In a chat, the words are the interface, so every line was written like a button. They decide whether a chat feels smart or dangerous.</p>
-    <div class="edges3">
-      <figure class="rv"><img src="assets/case-assist/crops/sarahs.webp" alt="Two Sarahs" loading="lazy"><figcaption><span class="sc">Ambiguity</span><b>Two people, one name</b><p>Both shown, each labelled. One tap to choose.</p></figcaption></figure>
-      <figure class="rv dl1"><img src="assets/case-assist/crops/income.webp" alt="Income ranges" loading="lazy"><figcaption><span class="sc">Hesitation</span><b>A question people avoid</b><p>Ranges, plus "a rough estimate is fine".</p></figcaption></figure>
-      <figure class="rv dl2"><img src="assets/case-assist/crops/blocked.webp" alt="Blocked card" loading="lazy"><figcaption><span class="sc">Panic</span><b>Block now, undo later</b><p>Blocking is instant. Unblock is one tap.</p></figcaption></figure>
+    <div class="ed3">
+      <article class="rv"><div class="ed3v"><img src="assets/case-assist/crops/sarahs.webp" alt="Maya shows two contacts named Sarah, each labelled" loading="lazy"></div><div class="ed3t"><span class="ed3k">Ambiguity</span><h4>Two people, one name</h4><p>Maya shows both Sarahs, each labelled, and asks which one. She never guesses who gets the money.</p></div></article>
+      <article class="rv dl1"><div class="ed3v"><img src="assets/case-assist/crops/income.webp" alt="Income question answered with ranges" loading="lazy"></div><div class="ed3t"><span class="ed3k">Hesitation</span><h4>A question people avoid</h4><p>Income comes as ranges, with "a rough estimate is fine". Less pressure, fewer people giving up.</p></div></article>
+      <article class="rv dl2"><div class="ed3v"><img src="assets/case-assist/crops/blocked.webp" alt="Blocked card with an Unblock button" loading="lazy"></div><div class="ed3t"><span class="ed3k">Panic</span><h4>Block now, undo later</h4><p>Blocking is instant. If the card turns up, Unblock is one tap on the same screen.</p></div></article>
     </div>
-    <div class="words4">
-      <div class="rv"><s>ERROR: Beneficiary not found</s><i>→</i><b>"Sarah Wilson isn't saved yet. Want me to add her?"</b></div>
-      <div class="rv"><s>Field required: Annual income</s><i>→</i><b>"A rough estimate is totally fine."</b></div>
-      <div class="rv"><s>Please wait…</s><i>→</i><b>"Checking Aani for Sarah's details…"</b></div>
-      <div class="rv"><s>Transaction successful</s><i>→</i><b>"Done. AED 500 sent to Sarah Wilson."</b></div>
+    <h3 class="disp d3 rv" style="margin-top:130px"><span class="dm" style="display:block;font-size:.62em">In a chat,</span><span class="gr">the words are the interface.</span></h3>
+    <div class="wt rv">
+      <div class="wth"><span>Typical bank app</span><span>Maya</span></div>
+      <div class="wtr"><s>ERROR: Beneficiary not found</s><p>"Sarah Wilson isn't saved yet. Want me to add her?"</p></div>
+      <div class="wtr"><s>Field required: Annual income</s><p>"A rough estimate is totally fine."</p></div>
+      <div class="wtr"><s>Please wait…</s><p>"Checking Aani for Sarah's details…"</p></div>
+      <div class="wtr"><s>Transaction successful</s><p>"Done. AED 500 sent to Sarah Wilson."</p></div>
     </div>
-    <div class="tone2 rv"><span class="sc"><b>Short version first</b></span><span class="sc"><b>Say what's happening</b></span><span class="sc"><b>Never blame the user</b></span><span class="sc"><b>Always offer a next step</b></span></div>
+    <div class="wr4">
+      <div class="rv"><b>Short version first</b><p>The answer, then the detail.</p></div>
+      <div class="rv dl1"><b>Say what's happening</b><p>Never a silent wait.</p></div>
+      <div class="rv dl2"><b>Never blame the user</b><p>No codes, no "invalid".</p></div>
+      <div class="rv dl3"><b>Always a next step</b><p>Every message offers a way forward.</p></div>
+    </div>
   </div>
 </section>
 <!-- 14. RESULTS -->
