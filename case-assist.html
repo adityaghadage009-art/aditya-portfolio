@@ -3,56 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Maya, a banking app you can talk to — Aditya Ghadage</title>
-<meta name="description" content="Maya: a banking app where you say what you need, and approve every payment on a clear card. UI/UX case study by Aditya Ghadage.">
+<title>Maya — Conversational banking · Aditya Ghadage</title>
+<meta name="description" content="Maya: a banking app you can talk to. UI/UX case study by Aditya Ghadage.">
 <link rel="icon" href="assets/face.svg">
 <link rel="stylesheet" href="base.css">
 <style>
-/* System
-   Surfaces: paper (page) · card (content) · sand (problems, artefacts) · ink (emphasis) · navy (product stage, solid)
-   Radius: 28 stage · 20 card · 12 inner · pill for tags only. No decorative shadows; only the phones cast one.
-   Type: 1.25 scale from 17px. */
-:root{--ink:#1d1714;--paper:#f3efe8;--card:#fbf8f3;--sand:#e9e2d5;--navy:#171b4d;--navy2:#20255f;--soft:#4f4842;--mute:#857a6f;--line:rgba(31,26,22,.1);--pen:#b8412b;
-  --t1:14px;--t2:17px;--t3:21px;--t4:26px;--t5:33px;--t6:41px;--t7:52px;--t8:65px;--r1:28px;--r2:20px;--r3:12px}
-html,body{background:var(--paper)}
-body{color:var(--ink);font-family:var(--sans)}
-::selection{background:#e9d8a8}
-.cs{max-width:1200px;margin:0 auto;padding:116px 32px 80px;overflow-x:clip}
-section{padding-top:clamp(110px,12vw,168px)}
-h1{font:400 clamp(50px,7vw,92px)/.98 var(--serif);letter-spacing:-.024em}
-h2{font:400 clamp(34px,4.4vw,var(--t7))/1.05 var(--serif);letter-spacing:-.017em;max-width:19ch}
-h3{font:400 var(--t4)/1.15 var(--serif)}
-p{max-width:62ch}
-.head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:end}
-.head p{font-size:var(--t3);line-height:1.5;color:var(--soft)}
-.lede{margin-top:22px;font-size:var(--t3);line-height:1.5;color:var(--soft);max-width:36em}
-.small{font-size:var(--t1);line-height:1.5;color:var(--mute)}
-.hand{font-family:Hand,var(--serif);color:var(--pen);font-size:23px;line-height:1.1}
-.lbl{font-size:var(--t1);font-weight:600}
-.tagp{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600}
-.tagp.bad{background:rgba(184,65,43,.1);color:var(--pen)}
-.tagp.good{background:rgba(255,255,255,.1);color:#cfe9db}
-.tagp.bad::before,.tagp.good::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.rv{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.rv.in{opacity:1;transform:none}
-.d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}.d3{transition-delay:.24s!important}
-.rail{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--ink);z-index:60}
-.back{position:fixed;left:18px;top:18px;z-index:55;display:flex;align-items:center;gap:8px;height:40px;padding:0 15px 0 11px;border-radius:999px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:500 var(--t1)/1 var(--sans)}
-.back svg{width:18px;height:18px}
-.chap{position:fixed;right:18px;top:18px;z-index:55;height:40px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font:500 var(--t1)/1 var(--sans);color:var(--soft);opacity:0;transition:opacity .3s}
-.chap.on{opacity:1}
-
-/* surfaces */
-.cd{background:var(--card);border:1px solid var(--line);border-radius:var(--r2)}
-.sand{background:var(--sand);border-radius:var(--r2)}
-.inkp{background:var(--ink);color:#f3efe8;border-radius:var(--r2)}
-.stage{position:relative;background:var(--navy);border-radius:var(--r1);color:#fff;overflow:hidden}
-.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 40%);pointer-events:none}
+:root{--b0:#07081a;--b1:#0d1030;--v1:#8a78ea;--v2:#5952c1;--v3:#1f2f67;--night:#1a2649;--mint:#7ef0b5;--lt:#eeedf8;--ink2:#14163a;
+  --dim:rgba(255,255,255,.32);--sans2:Figtree,system-ui,sans-serif}
+html,body{background:var(--b0)}
+body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
+.cur,.cur-dot{mix-blend-mode:difference}
+.wx{max-width:1200px;margin:0 auto;padding:0 32px;position:relative}
+.board{position:relative;overflow:hidden;padding:150px 0}
+.board.light{background:radial-gradient(90% 70% at 50% 0%,#ffffff 0%,var(--lt) 55%,#e3e0f6 100%);color:var(--ink2)}
+.board.dark{background:radial-gradient(70% 60% at 50% 0%,rgba(89,82,193,.28),transparent 70%),var(--b0)}
+.board.violet{background:radial-gradient(80% 90% at 20% 10%,#8a78ea 0%,#5952c1 35%,#1f2f67 75%,#0d1030 100%)}
+.tex::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.3px) 0 0/6px 6px;mix-blend-mode:overlay}
+.light.tex::after{background:radial-gradient(rgba(20,22,58,.06) 1px,transparent 1.3px) 0 0/6px 6px}
+/* type */
+.disp{font-weight:300;letter-spacing:-.045em;line-height:.95}
+.d1{font-size:clamp(64px,10vw,150px)}.d2{font-size:clamp(48px,7vw,104px)}.d3{font-size:clamp(36px,4.6vw,64px)}
+.dm{color:var(--dim)}.light .dm{color:rgba(20,22,58,.32)}
+.gr{font-weight:500;background:linear-gradient(180deg,#fff 10%,#c9c1ff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.light .gr{background:linear-gradient(180deg,#2a2a7a,#6a5cdc);-webkit-background-clip:text;background-clip:text}
+.mintg{font-weight:500;background:linear-gradient(180deg,#e8fff4,#7ef0b5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.body{font-size:16px;line-height:1.6;color:rgba(255,255,255,.6);max-width:420px}
+.light .body{color:rgba(20,22,58,.6)}
+.ctr{text-align:center;margin-left:auto;margin-right:auto}
+/* pills & chips */
+.chp{display:inline-flex;align-items:center;gap:10px;width:auto;max-width:none;background:none;box-shadow:none;padding:0}
+.chp i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:500 13px/1 var(--sans2);font-style:normal;background:rgba(255,255,255,.08);color:rgba(255,255,255,.6)}
+.chp b{height:36px;display:inline-flex;align-items:center;padding:0 18px;border-radius:99px;background:#fff;color:#0b0c20;font:600 14px/1 var(--sans2)}
+.light .chp i{background:rgba(20,22,58,.06);color:rgba(20,22,58,.5)}.light .chp b{background:var(--ink2);color:#fff}
+.sc{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;border-radius:99px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);backdrop-filter:blur(10px);font-size:12.5px;color:rgba(255,255,255,.55);white-space:nowrap}
+.sc b{font-weight:500;color:#fff}
+.light .sc{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(20,22,58,.08);color:rgba(20,22,58,.5)}.light .sc b{color:var(--ink2)}
+.tag{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:99px;font-size:13px;color:rgba(255,255,255,.75);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);white-space:nowrap}
+.tag.bad{color:#ffb4b4;background:rgba(229,72,77,.1);box-shadow:inset 0 0 0 1px rgba(229,72,77,.3)}
+.tag.good{color:#bff5da;background:rgba(126,240,181,.08);box-shadow:inset 0 0 0 1px rgba(126,240,181,.28)}
+.light .tag{color:rgba(20,22,58,.7);background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px rgba(20,22,58,.1)}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.rv.on{opacity:1;transform:none;filter:none}
+.dl1{transition-delay:.1s!important}.dl2{transition-delay:.2s!important}.dl3{transition-delay:.3s!important}.dl4{transition-delay:.4s!important}
+.sr .wd2{opacity:.16;transition:opacity .25s}.sr .wd2.lit{opacity:1}
+/* devices */
+.dev{--w:230px;width:var(--w);aspect-ratio:786/1702;border-radius:calc(var(--w)*.165);padding:calc(var(--w)*.028);background:linear-gradient(150deg,#3a3c4c,#0b0b12 40%,#1b1c26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 50px 90px -40px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.6);flex:none;position:relative}
+.dev img{display:block;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--w)*.138)}
+.light .dev{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 50px 80px -40px rgba(31,47,103,.55)}
+.lp{box-shadow:inset 0 0 0 2px #2a2a2a,0 50px 90px -40px rgba(0,0,0,.85)!important}
+.fcard{position:absolute;border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 60px -30px rgba(0,0,0,.6);backdrop-filter:blur(18px);color:#fff;font-size:13px;line-height:1.35}
+.light .fcard{background:rgba(255,255,255,.62);color:var(--ink2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 30px 60px -30px rgba(31,47,103,.45)}
+.fcard small{display:block;font-size:11px;opacity:.6;margin-bottom:4px}
+.fcard b{font-weight:600}
+.fcard.ntf{display:flex;gap:12px;align-items:center;border-radius:20px}
+.appi{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;background:linear-gradient(160deg,#8a78ea,#3a3aa8 60%,#1c215f);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.appi svg{width:15px;height:22px;filter:drop-shadow(0 0 4px rgba(220,210,255,.9))}
+.float{animation:flt 7s ease-in-out infinite}
+.float.b{animation-delay:-2.3s}.float.c{animation-delay:-4.6s}
+@keyframes flt{50%{transform:translateY(-12px)}}
 
 /* gem */
 .gem{display:inline-block;position:relative;width:18px;height:26px;flex:none}
-.gem svg.g{width:100%;height:100%;display:block;filter:drop-shadow(0 0 5px rgba(205,190,255,.85));animation:float 3.2s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-2px)}}
+.gem svg.g{width:100%;height:100%;display:block;filter:drop-shadow(0 0 5px rgba(205,190,255,.85));animation:gfl 3.2s ease-in-out infinite}
+@keyframes gfl{50%{transform:translateY(-2px)}}
 .gem .sp{position:absolute;width:9px;height:9px;fill:#fff;opacity:0;animation:twinkle 2.6s ease-in-out infinite}
 .gem .sp.s1{left:-10px;top:-12px}.gem .sp.s2{left:2px;top:-24px;width:11px;height:11px;animation-delay:.7s}.gem .sp.s3{left:-14px;top:-28px;width:6px;height:6px;animation-delay:1.4s}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1)}70%{opacity:.4;transform:scale(.8)}}
@@ -161,273 +175,236 @@ p{max-width:62ch}
 .lp .replay{display:none}
 .ui{animation:rise .55s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.lp{box-shadow:0 1px 2px rgba(0,0,0,.25),0 30px 60px -28px rgba(0,0,0,.65),inset 0 0 0 2px #2a2a2a}
 
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:end}
-.hero .lede{margin-top:0}
-.hstage{margin-top:48px;height:640px;display:flex;justify-content:center;align-items:flex-end;gap:44px;padding-top:56px}
-.hstage .sidefig{width:236px;margin:0 0 -90px;opacity:.94}
-.hstage .sidefig img{display:block;width:100%;height:auto;border-radius:34px;box-shadow:0 30px 60px -28px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.1)}
-.hstage .center{align-self:center;display:grid;justify-items:center;gap:14px}
-.hstage .center .lp{--w:288px}
-.hstage .center span{font-size:13px;color:rgba(255,255,255,.62)}
-.hstage .slab{position:absolute;left:28px;top:24px;font-size:13px;color:rgba(255,255,255,.62)}
-.metab{margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.metab div{padding:22px 24px;font-size:var(--t2);line-height:1.45}
-.metab div+div{border-left:1px solid var(--line)}
-.metab dt{font-size:var(--t1);color:var(--mute);margin-bottom:6px}
+/* ===== 1. cinematic intro ===== */
+#intro{height:420vh;position:relative;background:var(--b0)}
+#intro .st{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+#intro .amb{position:absolute;inset:-10%;background:url(assets/case-assist/home_hero.webp) center/cover;filter:blur(60px) saturate(1.3);opacity:.5;transform:scale(1.1)}
+#intro .shade{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(7,8,26,.35),rgba(7,8,26,.92) 80%)}
+#intro .brand{position:absolute;right:32px;top:28px;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.7);z-index:3}
+#intro .brand b{color:#fff;font-weight:600}
+.ph1{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 24px;z-index:2;pointer-events:none}
+.ph1 p{font-weight:400;font-size:clamp(44px,6.4vw,96px);line-height:1.02;letter-spacing:-.04em;max-width:13ch}
+.ph1 .wd2{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(12px);transition:opacity .5s,filter .5s,transform .5s}
+.ph1 .wd2.on{opacity:1;filter:none;transform:none}
+.ph1.out p{opacity:0;filter:blur(16px);transition:opacity .5s,filter .5s}
+.wm{position:absolute;inset:0;display:grid;place-items:center;z-index:2;opacity:0;transform:scale(.92);transition:opacity .9s var(--ease),transform 1.2s var(--ease)}
+.wm.on{opacity:1;transform:none}
+.wm h1{font-weight:500;font-size:clamp(110px,19vw,300px);letter-spacing:-.06em;line-height:1;color:#fff;text-shadow:0 0 40px rgba(205,190,255,.75),0 0 120px rgba(138,120,234,.6)}
+.wm .gem{position:absolute;width:44px;height:64px;left:calc(50% + clamp(120px,19vw,300px)*.95);top:calc(50% - clamp(120px,19vw,300px)*.42)}
+.wm p{position:absolute;bottom:12vh;left:0;right:0;text-align:center;font-size:15px;color:rgba(255,255,255,.6)}
+.cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45);transition:opacity .4s}
 
-/* problem */
-.race{margin-top:48px;padding:8px 32px}
-.race .lane{display:grid;grid-template-columns:110px minmax(0,1fr) 72px;gap:20px;align-items:center;padding:26px 0}
-.race .lane+.lane{border-top:1px solid var(--line)}
-.race .who{font-size:var(--t1);color:var(--mute)}
-.race .path{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
-.race .st{padding:7px 10px;border-radius:8px;font-size:var(--t1);color:#a99f94;background:rgba(31,26,22,.05);transition:background .25s,color .25s}
-.race .st.on{background:var(--ink);color:var(--paper)}
-.race .ar{color:#c9c0b6;font-size:12px}
-.race .ct{text-align:right;font:400 var(--t6)/1 var(--serif);font-variant-numeric:tabular-nums}
-.race .say{font:400 var(--t4)/1.2 var(--serif)}
-.race .say .c{display:inline-block;width:2px;height:.9em;background:var(--ink);vertical-align:-.1em;margin-left:2px}
-.race .rnote{padding:14px 0 18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
-.stats{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.stats>div{padding:32px;display:flex;flex-direction:column;gap:12px}
-.stats b{font:400 var(--t8)/1 var(--serif);letter-spacing:-.02em}
-.stats p{font-size:var(--t3);line-height:1.4}
-.stats small{margin-top:auto;font-size:13px;color:var(--mute)}
-.stats .inkp small{color:#a39a91}
+/* ===== 2. intro text ===== */
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:64px;max-width:900px}
+.twocol h4{font:600 12px/1 var(--sans2);letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+.twocol p{font-size:15px;line-height:1.65;color:rgba(20,22,58,.75)}
+.twocol p+p{margin-top:14px;color:rgba(20,22,58,.42)}
 
-/* research */
-.prin{margin-top:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto auto;gap:0 14px}
-.pr{display:grid;grid-row:span 2;grid-template-rows:subgrid;margin-bottom:14px;overflow:hidden}
-.pr .top{padding:28px 28px 24px}
-.pr .top q{quotes:none;display:block;font:400 var(--t3)/1.35 var(--serif)}
-.pr .top cite{display:block;margin-top:12px;font-size:13px;font-style:normal;color:var(--mute)}
-.pr .bot{padding:20px 28px 24px;background:var(--sand);display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;align-items:start}
-.pr .bot .gem{margin-top:2px}
-.pr .bot .gem svg.g{filter:none}
-.pr .bot p{font-size:var(--t2);line-height:1.5}
-.pr .bot b{display:block;font-size:13px;margin-bottom:4px;color:var(--soft)}
+/* ===== 3. meet ===== */
+.meet{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:end;margin-top:48px}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 24px;font-size:13px}
+.meta span{display:block;color:rgba(20,22,58,.45);margin-bottom:4px}.meta b{font-weight:600}
+.quote{margin-top:90px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.quote p{font-weight:300;font-size:clamp(30px,3.6vw,48px);line-height:1.12;letter-spacing:-.03em;max-width:18ch}
+.quote p b{font-weight:500}
+.quote .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:380px}
+.cast{margin-top:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cast div{padding:22px 24px;border-radius:20px;background:rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
+.cast small{display:block;font-size:12px;color:rgba(20,22,58,.45)}
+.cast b{display:block;margin-top:6px;font:500 22px/1.1 var(--sans2);letter-spacing:-.02em}
+.cast p{margin-top:8px;font-size:14px;line-height:1.5;color:rgba(20,22,58,.65)}
 
-/* people */
-.ppl{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pp{display:flex;flex-direction:column;overflow:hidden}
-.pp .tm{padding:24px 26px;display:flex;justify-content:space-between;align-items:baseline;background:var(--ink);color:#f3efe8}
-.pp .tm b{font:400 var(--t5)/1 var(--serif)}
-.pp .tm span{font-size:13px;color:#a39a91}
-.pp .bd{padding:24px 26px 28px;display:flex;flex-direction:column;gap:18px;flex:1}
-.pp .nm{font:400 var(--t4)/1.1 var(--serif)}
-.pp .nm small{display:block;margin-top:6px;font:400 var(--t1)/1.4 var(--sans);color:var(--mute)}
-.pp dt{font-size:13px;color:var(--mute);margin-bottom:4px}
-.pp dd{font-size:var(--t2);line-height:1.5}
+/* ===== 4. three columns ===== */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);min-height:640px}
+.cols3>div{display:flex;flex-direction:column;align-items:center;text-align:center;padding:80px 34px 60px;position:relative}
+.cols3>div:nth-child(2){background:rgba(13,16,48,.35);box-shadow:inset 1px 0 rgba(255,255,255,.12)}
+.cols3>div:nth-child(3){background:rgba(7,8,26,.72);box-shadow:inset 1px 0 rgba(255,255,255,.08)}
+.cols3>div:nth-child(1){padding-top:80px}.cols3>div:nth-child(2){padding-top:150px}.cols3>div:nth-child(3){padding-top:220px}
+.ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cols3 .k{margin-top:22px;font-size:17px;font-weight:500;opacity:.85}
+.cols3 h3{margin-top:20px;font-weight:300;font-size:clamp(30px,3vw,42px);line-height:1.05;letter-spacing:-.035em}
+.cols3 p{margin-top:24px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.6);max-width:30ch}
+.cols3 small{position:absolute;bottom:24px;left:0;right:0;font-size:11px;color:rgba(255,255,255,.35)}
 
-/* idea */
-.idea{margin-top:48px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
-.sk{padding:28px 28px 0;display:grid;grid-template-columns:minmax(0,1fr) 90px 210px;gap:12px;align-items:end;min-height:460px;overflow:hidden}
-.loose{position:relative;height:360px;align-self:center}
-.loose span{position:absolute;white-space:nowrap;padding:10px 16px;border:1.5px solid var(--ink);border-radius:18px 18px 18px 4px;font:400 25px/1 Hand,var(--serif);background:var(--card)}
-.loose .l1{left:2%;top:18%;transform:rotate(-4deg)}.loose .l2{left:22%;top:44%;transform:rotate(3deg)}.loose .l3{left:4%;top:70%;transform:rotate(-1.5deg)}
-.loose small{position:absolute;left:0;top:0}
-.arrow{align-self:center;text-align:center}
-.arrow svg{width:90px;height:60px;stroke:var(--pen);fill:none;stroke-width:1.8;stroke-linecap:round}
-.arrow .hand{display:block;font-size:20px}
-.sk .shot{margin:0 0 -60px}
-.sk .shot img{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 24px 40px -26px rgba(28,33,95,.6)}
-.rules{display:grid;grid-template-rows:repeat(4,1fr);overflow:hidden}
-.rules div{padding:22px 26px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-content:center}
-.rules div+div{border-top:1px solid var(--line)}
-.rules i{grid-row:span 2;width:44px;height:44px;border-radius:12px;background:var(--sand);display:grid;place-items:center;font:400 20px/1 var(--serif);font-style:normal}
-.rules b{font:400 var(--t3)/1.2 var(--serif)}
-.rules p{font-size:15.5px;line-height:1.45;color:var(--soft)}
+/* ===== 5. enters ===== */
+#enter{height:280vh;position:relative;background:#000}
+#enter .st{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+#enter canvas{position:absolute;inset:0;width:100%;height:100%}
+#enter .tx{position:absolute;top:12vh;left:0;right:0;text-align:center;font-weight:300;font-size:clamp(40px,5vw,72px);letter-spacing:-.04em;color:rgba(255,255,255,.25)}
+#enter .icon{position:absolute;width:180px;height:180px;border-radius:44px;display:grid;place-items:center;background:linear-gradient(160deg,#9a8af0,#5952c1 45%,#1f2f67);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -10px 30px rgba(0,0,0,.25),0 40px 90px -30px rgba(138,120,234,.8);opacity:0;transform:scale(.7)}
+#enter .icon svg{width:64px;height:94px;filter:drop-shadow(0 0 16px rgba(230,220,255,.95))}
+#enter .icon .badge{position:absolute;right:-12px;top:-12px;width:40px;height:40px;border-radius:50%;background:var(--mint);color:#0b0c20;display:grid;place-items:center;font:600 16px/1 var(--sans2)}
+#enter .name{position:absolute;bottom:12vh;left:0;right:0;text-align:center;opacity:0}
+#enter .name h2{font-size:clamp(70px,10vw,140px)}
+#enter .name p{margin-top:16px;font-size:15px;color:rgba(255,255,255,.5)}
 
-/* states */
-.spec{margin-top:48px;padding:40px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start}
-.anat{position:relative;height:320px;border-radius:var(--r3);background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.05) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.05) 23px 24px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.anat .gx{position:absolute;left:50%;top:50%;width:60px;height:88px;margin:-46px 0 0 -30px;filter:drop-shadow(0 0 10px rgba(205,190,255,.85))}
-.anat svg.dim{position:absolute;inset:0;width:100%;height:100%}
-.anat .t{position:absolute;font-size:12px;color:rgba(255,255,255,.7);white-space:nowrap}
-.states{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.sg .tile{position:relative;aspect-ratio:4/5;border-radius:var(--r3);background:var(--navy2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);display:grid;place-items:center;overflow:hidden}
-.sg .tile .gem{width:28px;height:41px}
-.sg .tile .gem .sp.s1{left:-13px;top:-14px}.sg .tile .gem .sp.s2{left:6px;top:-28px}.sg .tile .gem .sp.s3{left:-20px;top:-32px}
-.sg .tile .gem .sp{animation:none}
-.sg.ready .gem .sp{animation:twinkle 2.6s ease-in-out infinite}
-.sg.listen .tile::before,.sg.listen .tile::after{content:"";position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;box-shadow:inset 0 0 0 1.2px rgba(205,190,255,.7);animation:ripple 2.1s ease-out infinite}
-.sg.listen .tile::after{animation-delay:1.05s}
-@keyframes ripple{from{transform:scale(.5);opacity:1}to{transform:scale(1.7);opacity:0}}
-.sg.think .gem svg.g{animation:spinY 1.8s cubic-bezier(.6,0,.4,1) infinite}
-@keyframes spinY{to{transform:rotateY(360deg)}}
-.sg.type .dots3{position:absolute;left:50%;top:calc(50% + 36px);transform:translateX(-50%);display:flex;gap:5px}
-.sg.type .dots3 i{width:5px;height:5px;border-radius:50%;background:#fff;animation:td 1.1s infinite}
-.sg.type .dots3 i:nth-child(2){animation-delay:.15s}.sg.type .dots3 i:nth-child(3){animation-delay:.3s}
-@keyframes td{0%,60%,100%{opacity:.3}30%{opacity:1}}
-.sg.done .gem svg.g{filter:drop-shadow(0 0 7px rgba(126,240,181,.95))}
-.sg.done .tick{position:absolute;left:calc(50% + 11px);top:calc(50% - 34px);width:17px;height:17px;border-radius:50%;background:#7ef0b5;display:grid;place-items:center}
-.sg.done .tick svg{width:10px;height:10px}
-.sg b{display:block;margin-top:14px;font-size:var(--t2);font-weight:600}
-.sg p{margin-top:4px;font-size:var(--t1);line-height:1.45;color:rgba(255,255,255,.72)}
-.sg code{display:inline-block;margin-top:10px;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.08);font:500 12px/1.3 var(--sans);color:rgba(255,255,255,.7)}
+/* ===== flow tree ===== */
+.tree{position:relative;margin-top:60px;height:560px}
+.tree svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tree svg.ln path{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1.6s var(--ease)}
+.tree.on svg.ln path{stroke-dashoffset:0}
+.tree .n{position:absolute;transform:translate(0,-50%);height:30px;display:inline-flex;align-items:center;padding:0 13px;border-radius:99px;font-size:12.5px;color:rgba(255,255,255,.75);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);white-space:nowrap;opacity:0;transition:opacity .6s}
+.tree.on .n{opacity:1}
+.tree .n.root{width:120px;height:120px;border-radius:30px;padding:0;justify-content:center;background:linear-gradient(160deg,#9a8af0,#5952c1 45%,#1f2f67);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 30px 60px -30px rgba(138,120,234,.8)}
+.tree .n.root svg{width:40px;height:58px;filter:drop-shadow(0 0 10px rgba(230,220,255,.95))}
+.tree .n.hub{color:#fff;background:rgba(138,120,234,.22);box-shadow:inset 0 0 0 1px rgba(138,120,234,.6)}
+.tree .n.edge{color:#bff5da;box-shadow:inset 0 0 0 1px rgba(126,240,181,.35)}
+.treewrap{overflow-x:auto}
 
-/* script */
-.scriptw{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
-.page{padding:36px 40px 28px}
-.page .ph{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding-bottom:16px;border-bottom:1px solid var(--line)}
-.page .ln{display:grid;grid-template-columns:70px minmax(0,1fr) 190px;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line);font-size:var(--t2);line-height:1.5;align-items:start}
-.page .ln b{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--mute);padding-top:4px}
-.page .ln.m b{color:var(--ink)}
-.page .ln em{font-style:normal;color:var(--mute)}
-.page .ln .hand{font-size:19px;padding-top:2px}
-.proc{padding:32px 28px;display:flex;flex-direction:column}
-.proc h3{color:#f3efe8}
-.proc ol{margin-top:20px;counter-reset:p;display:flex;flex-direction:column}
-.proc li{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr);padding:14px 0;border-top:1px solid rgba(255,255,255,.1);font-size:var(--t2)}
-.proc li::before{counter-increment:p;content:counter(p);color:#a39a91;font-size:var(--t1);padding-top:2px}
-.proc li span{grid-column:2;font-size:var(--t1);color:#a39a91;margin-top:2px}
+/* ===== process ===== */
+.proc{margin-top:70px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(255,255,255,.08)}
+.proc div{padding:50px 10px 0;text-align:center;position:relative;transition:background .6s}
+.proc div::before{content:"";position:absolute;left:0;right:0;top:0;height:320px;background:linear-gradient(180deg,rgba(138,120,234,.22),transparent);opacity:0;transition:opacity .6s}
+.proc div.on::before{opacity:1}
+.proc b{display:block;position:relative;font-weight:300;font-size:clamp(70px,8vw,120px);letter-spacing:-.05em;line-height:1;color:rgba(255,255,255,.14);transition:color .6s}
+.proc div.on b{color:#fff}
+.proc span{display:block;position:relative;margin-top:18px;font-size:15px;color:rgba(255,255,255,.5);line-height:1.4}
+.proc div.on span{color:#fff}
 
-/* day nav */
-.daynav{margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.daynav a{padding:22px 24px;color:var(--ink);transition:background .25s,border-color .25s}
-.daynav a:hover{background:#fff}
-.daynav span{display:block;font-size:13px;color:var(--mute)}
-.daynav b{display:block;margin-top:8px;font:400 var(--t3)/1.2 var(--serif)}
-.daynav .gem{margin-top:14px}
-.daynav .gem svg.g{filter:none}
+/* ===== brain beam ===== */
+.beam{position:relative;margin:70px auto 0;width:min(360px,100%);padding:50px 0 30px;display:flex;flex-direction:column;gap:56px;align-items:center;text-align:center}
+.beam::before{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(180deg,rgba(138,120,234,.0),rgba(138,120,234,.28) 30%,rgba(126,240,181,.22) 75%,rgba(126,240,181,0));box-shadow:0 0 80px rgba(138,120,234,.25)}
+.beam div{position:relative}
+.beam svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.beam h4{margin-top:12px;font-weight:500;font-size:26px;letter-spacing:-.02em}
+.beam p{margin-top:8px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.6);max-width:26ch;margin-left:auto;margin-right:auto}
+.beamwrap{position:relative}
+.beamside{position:absolute;top:50%;display:flex;flex-direction:column;gap:12px}
+.beamside.l{right:calc(50% + 230px);align-items:flex-end}.beamside.r{left:calc(50% + 230px)}
 
-/* moment */
-.mom{padding-top:clamp(110px,12vw,150px)}
-.mom .mh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
-.mom .when{display:flex;align-items:center;gap:12px;font-size:var(--t1);color:var(--mute)}
-.mom .when i{font-style:normal;padding:5px 10px;border-radius:99px;background:var(--ink);color:#f3efe8;font-size:13px}
-.mom .scene{margin-top:16px;font:400 clamp(30px,3.6vw,var(--t6))/1.12 var(--serif);letter-spacing:-.012em;max-width:23ch}
-.mom .num{font:400 var(--t1)/1 var(--sans);color:var(--mute)}
-.vs{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.vs>div{padding:28px;display:flex;flex-direction:column;gap:18px;min-height:240px}
-.vs p{font-size:var(--t2);line-height:1.55;margin-top:auto}
-.vs .inkp p{color:#d8d0c6}
-.vs .tagp{align-self:flex-start}
-.vs .q{display:flex;gap:14px;align-items:center;font:400 var(--t4)/1.2 var(--serif)}
-.mini{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
-.mini span{padding:6px 9px;border-radius:8px;font-size:13px;background:var(--card);color:var(--soft)}
-.mini .x{background:none;color:var(--pen);font-family:Hand;font-size:20px;padding:0 4px}
-.mini i{font-style:normal;color:#b9afa4;font-size:12px}
-.wall{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:330px}
-.wall i{aspect-ratio:1.58;border-radius:3px;background:#d3c9bc}
-.wall i:nth-child(7n){background:#cfa79f}.wall i:nth-child(5n){background:#a9b4cf}
-.flow{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:14px;align-items:stretch}
-.flow .stp{padding:28px 28px 24px;display:flex;flex-direction:column}
-.flow .stp h3{margin-bottom:16px}
-.steps{counter-reset:s}
-.steps li{list-style:none;display:grid;grid-template-columns:34px minmax(0,1fr);padding:15px 14px;margin:0 -14px;border-radius:var(--r3);color:var(--mute);transition:background .4s,color .4s}
-.steps li::before{counter-increment:s;content:counter(s);font-size:var(--t1);padding-top:3px}
-.steps li b{display:block;font-size:var(--t2);font-weight:600}
-.steps li span{grid-column:2;display:block;margin-top:4px;font-size:var(--t2);line-height:1.5}
-.steps li.on{color:var(--ink);background:var(--sand)}
-.steps li.on span{color:var(--soft)}
-.steps li.done{color:#9b9187}
-.why{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;gap:14px;border-top:1px dashed var(--line)}
-.why p{max-width:34ch}
-.why p:nth-child(2){margin-left:40px}
-.pstage{display:grid;place-items:center;padding:40px 0 30px;align-content:start}
-.pstage .sticky{position:sticky;top:90px;display:grid;justify-items:center;gap:14px}
-.pstage span.c{font-size:13px;color:rgba(255,255,255,.62)}
-.screens{margin-top:14px;padding:24px 0 22px}
-.screens .hd{display:flex;justify-content:space-between;align-items:baseline;padding:0 28px 16px}
-.screens .row{display:flex;gap:16px;overflow-x:auto;padding:0 28px 8px;scrollbar-width:thin}
-.screens figure{flex:none;width:164px;margin:0}
-.screens img{display:block;width:100%;height:auto;border-radius:22px}
-.screens figcaption{margin-top:10px;font-size:13px;line-height:1.35;color:var(--soft)}
+/* ===== light float stage ===== */
+.stage{position:relative;height:760px;margin-top:40px}
+.stage .center{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+.stage .fcard{z-index:3}
 
-/* edges */
-.edges{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.edges figure{margin:0;overflow:hidden;display:flex;flex-direction:column}
-.edges .crop{height:280px;overflow:hidden;background:var(--navy);padding:24px 24px 0}
-.edges .crop img{display:block;width:100%;height:auto;border-radius:22px 22px 0 0}
-.edges figcaption{padding:22px 24px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
-.edges small{font-size:13px;color:var(--pen);font-weight:600}
-.edges b{font:400 var(--t3)/1.2 var(--serif)}
-.edges p{font-size:15.5px;line-height:1.5;color:var(--soft)}
+/* ===== clusters ===== */
+.cluster{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:26px;margin-top:70px}
+.cluster .it{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cluster .it:nth-child(odd){margin-top:90px}
+.cluster .it .tag{order:-1}
+.cluster .cap{font-size:12.5px;color:rgba(255,255,255,.45)}
+.light .cluster .cap{color:rgba(20,22,58,.5)}
+.wf{--w:200px;width:var(--w);aspect-ratio:786/1702;border-radius:32px;padding:6px;background:#2a2a32;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 40px 80px -40px rgba(0,0,0,.9)}
+.wf .s{height:100%;border-radius:27px;background:#f2f2f4;color:#333;padding:30px 12px 12px;font-size:9px;overflow:hidden;filter:saturate(0)}
+.wf .s .h{height:12px;width:60%;background:#cfcfd4;border-radius:3px;margin-bottom:12px}
+.wf .s .r{height:26px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #e1e1e6;margin-bottom:6px;display:flex;align-items:center;padding:0 8px;gap:6px}
+.wf .s .r i{width:12px;height:12px;border-radius:3px;background:#d9d9de}.wf .s .r em{height:5px;flex:1;border-radius:3px;background:#dcdce2;font-style:normal}
+.wf .s .f{height:22px;border-radius:5px;box-shadow:inset 0 0 0 1px #d5d5db;margin:4px 0 10px;background:#fff}
+.wf .s .l{height:5px;border-radius:3px;background:#d0d0d6;margin:3px 0}
+.wf .s .err{margin-top:10px;padding:8px;border-radius:6px;background:#fbe3e3;color:#b42318;font:600 8.5px/1.3 ui-monospace,monospace}
+.wf .s .btn2{margin-top:10px;height:24px;border-radius:6px;background:#9a9aa2}
+.wf .s .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.wf .s .grid i{aspect-ratio:1;border-radius:6px;background:#e3e3e8}
 
-/* words */
-.words{margin-top:48px;overflow:hidden}
-.words .wr{display:grid;grid-template-columns:minmax(0,.8fr) 40px minmax(0,1.2fr);gap:12px;align-items:center;padding:22px 28px}
-.words .wr+.wr{border-top:1px solid var(--line)}
-.words .wh{padding:14px 28px;background:var(--sand);font-size:13px;color:var(--soft);display:grid;grid-template-columns:minmax(0,.8fr) 40px minmax(0,1.2fr);gap:12px}
-.words .old{font-size:15.5px;color:var(--mute);text-decoration:line-through;text-decoration-color:var(--pen);text-decoration-thickness:1.5px}
-.words .ar{color:#b9afa4;text-align:center}
-.words .new{font:400 var(--t3)/1.35 var(--serif)}
-.tone{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-.tone span{padding:9px 15px;border-radius:99px;background:var(--sand);font-size:14px}
+/* ===== flow board ===== */
+.fhead{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.ba{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.ba span{white-space:nowrap;display:inline-flex;gap:8px;align-items:center;padding:10px 16px;border-radius:14px;font-size:14px;line-height:1.3;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:rgba(255,255,255,.75)}
+.ba span em{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ffb4b4}
+.ba span.ok em{color:var(--mint)}
+.light .ba span{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(20,22,58,.08);color:rgba(20,22,58,.75)}
+.light .ba span em{color:#c4452e}.light .ba span.ok em{color:#2f8f63}
+.row3{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:40px;margin-top:70px}
 
-/* impact */
-.impact{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px}
-.win{padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:360px}
-.win p{font:400 clamp(28px,3vw,var(--t5))/1.2 var(--serif);letter-spacing:-.01em}
-.win small{font-size:var(--t1);color:rgba(255,255,255,.62)}
-.cmp{overflow:hidden}
-.cmp .ch{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,.9fr);padding:14px 28px;background:var(--sand);font-size:13px;color:var(--soft)}
-.cmp .cr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,.9fr);padding:22px 28px;align-items:baseline;gap:12px}
-.cmp .cr+.cr{border-top:1px solid var(--line)}
-.cmp .cr span{font-size:var(--t2);color:var(--soft)}
-.cmp .cr b{font:400 var(--t3)/1.2 var(--serif)}
-.cmp .cr em{font-style:normal;font-size:var(--t2);color:var(--mute)}
-.cmp .ft{padding:16px 28px 22px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--mute)}
-.measure{margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.measure div{padding:22px 24px;font-size:var(--t2);line-height:1.45}
-.measure span{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+/* ===== design system ===== */
+.ds{margin-top:46px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(250px,auto);gap:14px}
+.dsc{border-radius:22px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);padding:26px;position:relative;overflow:hidden}
+.dsc>small{font-size:12px;color:rgba(255,255,255,.45)}
+.dsc.c2{grid-column:span 2}.dsc.r2{grid-row:span 2}
+.sw{display:flex;flex-direction:column;justify-content:space-between}
+.sw .big{margin-top:30px;text-align:center}
+.sw .big span{display:block;font-size:13px;color:rgba(255,255,255,.55)}
+.sw .big b{display:block;margin-top:6px;font-weight:400;font-size:34px;letter-spacing:-.03em}
+.swr{display:flex;gap:10px;margin-top:24px;justify-content:center}
+.swr i{width:46px;height:46px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);cursor:pointer;transition:transform .3s}
+.swr i.on{transform:translateY(-6px);box-shadow:0 0 0 2px #fff}
+.typ{display:flex;flex-direction:column;justify-content:space-between}
+.typ .aa{font-weight:500;font-size:150px;letter-spacing:-.06em;line-height:.8;background:linear-gradient(180deg,#fff,#8a78ea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.typ ul{list-style:none;margin-top:16px}
+.typ li{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px solid rgba(255,255,255,.08)}
+.typ li span{color:rgba(255,255,255,.45);font-size:12px}
+.shot2{padding:0}
+.shot2 img{display:block;width:100%;height:100%;object-fit:cover}
+.gsr{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}
+.gsr div{text-align:center;font-size:12px;color:rgba(255,255,255,.6)}
+.gsr .t{position:relative;aspect-ratio:1;border-radius:14px;background:linear-gradient(180deg,#3a3aa8,#1c215f);display:grid;place-items:center;margin-bottom:8px;overflow:hidden}
+.gsr .t .gem{width:20px;height:29px}
+.gsr .t .gem .sp{animation:none}
+.gsr .rd .gem .sp{animation:twinkle 2.6s ease-in-out infinite}
+.gsr .ls .t::before,.gsr .ls .t::after{content:"";position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;box-shadow:inset 0 0 0 1.2px rgba(205,190,255,.7);animation:rip 2.1s ease-out infinite}
+.gsr .ls .t::after{animation-delay:1.05s}
+@keyframes rip{from{transform:scale(.5);opacity:1}to{transform:scale(1.7);opacity:0}}
+.gsr .th .gem svg.g{animation:spy 1.8s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes spy{to{transform:rotateY(360deg)}}
+.gsr .ty .t3d{position:absolute;bottom:14px;display:flex;gap:4px}.gsr .ty .t3d i{width:4px;height:4px;border-radius:50%;background:#fff;animation:tdd 1.1s infinite}.gsr .ty .t3d i:nth-child(2){animation-delay:.15s}.gsr .ty .t3d i:nth-child(3){animation-delay:.3s}
+@keyframes tdd{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.gsr .dn .gem svg.g{filter:drop-shadow(0 0 7px rgba(126,240,181,.95))}
+.comp{display:flex;flex-direction:column;gap:12px;align-items:flex-start;margin-top:18px}
+.comp img{display:block;width:100%;border-radius:14px}
 
-/* learned */
-.learn{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.learn div{padding:28px;display:flex;flex-direction:column;gap:14px}
-.learn i{font:italic 400 var(--t3)/1 var(--serif);color:var(--mute)}
-.learn b{font:400 var(--t4)/1.15 var(--serif)}
-.learn p{font-size:var(--t2);line-height:1.55;color:var(--soft)}
-.next{margin-top:120px;padding:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.next small{display:block;font-size:var(--t1);color:#a39a91;margin-bottom:10px}
-.next b{font:400 clamp(34px,4.4vw,var(--t7))/1 var(--serif)}
-.next a{display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:99px;background:#f3efe8;color:var(--ink);font:600 15px/1 var(--sans)}
-.srcs{margin-top:48px;font-size:13px;line-height:1.7;color:var(--mute)}
-.srcs ol{margin:8px 0 0 18px}
+/* ===== results ===== */
+.res{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;text-align:center}
+.res h4{font-weight:300;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em}
+.res h4 b{font-weight:500}
+.res .n{margin-top:18px;font-weight:300;font-size:clamp(56px,6vw,88px);letter-spacing:-.05em;line-height:1}
+.res p{margin-top:12px;font-size:14px;color:rgba(20,22,58,.6)}
+.res small{display:block;margin-top:4px;font-size:12px;color:rgba(20,22,58,.4)}
+.big3{font-weight:300;font-size:clamp(34px,4.4vw,62px);line-height:1.1;letter-spacing:-.035em;text-align:center;max-width:22ch;margin:0 auto}
+.learn3{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.learn3 div{padding:30px;border-radius:22px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.learn3 span{font-size:12px;color:rgba(255,255,255,.4)}
+.learn3 b{display:block;margin-top:14px;font-weight:500;font-size:24px;line-height:1.15;letter-spacing:-.02em}
+.learn3 p{margin-top:12px;font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.6)}
+.words4{margin-top:56px;display:flex;flex-direction:column;gap:10px;max-width:880px;margin-left:auto;margin-right:auto}
+.words4 div{display:grid;grid-template-columns:1fr 30px 1.3fr;align-items:center;gap:14px;padding:18px 24px;border-radius:18px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.words4 s{color:rgba(255,255,255,.4);font-size:14px;text-decoration-color:#e5484d}
+.words4 i{font-style:normal;color:rgba(255,255,255,.3);text-align:center}
+.words4 b{font-weight:500;font-size:18px;letter-spacing:-.01em}
+.edges3{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.edges3 figure{margin:0;border-radius:24px;overflow:hidden;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.edges3 img{display:block;width:100%;height:auto}
+.edges3 figcaption{padding:20px 22px 24px}
+.edges3 figcaption .sc{margin-bottom:12px}
+.edges3 b{display:block;font-weight:500;font-size:20px;letter-spacing:-.015em}
+.edges3 p{margin-top:6px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.6)}
+.end{position:relative;overflow:hidden;background:var(--b0);padding:140px 0 0;text-align:center}
+.end .cta{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:99px;background:#fff;color:#0b0c20;font:600 15px/1 var(--sans2);margin-top:30px}
+.end .wmk{padding-bottom:.12em;margin-top:80px;font-weight:600;font-size:clamp(160px,30vw,460px);letter-spacing:-.07em;line-height:1.1;background:linear-gradient(180deg,#e7e3ff 10%,#8a78ea 55%,#3a3aa8 95%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:0}
+.srcs{padding:40px 32px;max-width:1200px;margin:0 auto;font-size:12px;line-height:1.7;color:rgba(255,255,255,.35)}
+.back{position:fixed;left:18px;top:18px;z-index:60;display:flex;align-items:center;gap:8px;height:40px;padding:0 15px 0 11px;border-radius:999px;background:rgba(20,22,58,.55);backdrop-filter:blur(12px);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font:500 14px/1 var(--sans2)}
+.back svg{width:18px;height:18px}
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,#8a78ea,#7ef0b5);z-index:61}
 
-@media (max-width:1060px){
-  .hstage .sidefig{display:none}
-  .head,.hero{grid-template-columns:minmax(0,1fr);gap:20px}
-  .flow{grid-template-columns:minmax(0,1fr)}
-  .pstage{order:-1}
-  .ppl,.edges,.learn{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .idea,.scriptw,.impact{grid-template-columns:minmax(0,1fr)}
-  .spec{grid-template-columns:minmax(0,1fr)}.anat{display:none}
-  .metab{grid-template-columns:repeat(2,minmax(0,1fr))}.metab div:nth-child(3){border-left:0}.metab div:nth-child(n+3){border-top:1px solid var(--line)}
-  .daynav,.measure{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1000px){
+  .cluster .it:nth-child(n+4){display:none}
+  .ds{grid-template-columns:repeat(2,1fr)}
+  .beamside{display:none}
 }
-@media (max-width:640px){
-  .cs{padding:84px 16px 60px}
-  .hstage{height:auto;padding:40px 0}
-  .hstage .center .lp{--w:270px}
-  .metab{grid-template-columns:minmax(0,1fr)}.metab div+div{border-left:0;border-top:1px solid var(--line)}
-  .race{padding:4px 20px}.race .lane{grid-template-columns:minmax(0,1fr) 46px;gap:10px}.race .who{grid-column:1/-1}
-  .stats,.prin,.ppl,.edges,.learn,.vs,.measure,.daynav{grid-template-columns:minmax(0,1fr)}
-  .pr{grid-row:auto;grid-template-rows:auto}
-  .sk{grid-template-columns:minmax(0,1fr);min-height:0;padding:24px}.loose{height:240px;max-width:320px}.arrow svg{transform:rotate(90deg)}.sk .shot{width:220px;margin:0}
-  .states{grid-template-columns:repeat(2,minmax(0,1fr))}.spec{padding:24px}
-  .page{padding:24px 20px}.page .ln{grid-template-columns:52px minmax(0,1fr)}.page .ln .hand{grid-column:2}
-  .words .wr,.words .wh{grid-template-columns:minmax(0,1fr);gap:6px;padding:18px 20px}.words .ar{display:none}.words .wh span:nth-child(2){display:none}
-  .cmp .ch{display:none}.cmp .cr{padding:16px 20px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmp .cr span{grid-column:1/-1}.cmp .cr em::before{content:"vs ";}
-  .vs>div,.flow .stp,.learn div,.win{padding:24px}
-  .chap{display:none}
+@media (max-width:760px){
+  .in{padding:0 18px}.board{padding:100px 0}
+  .twocol,.meet,.quote,.cast,.res,.learn3,.edges3,.cols3{grid-template-columns:1fr}
+  .quote .tags{justify-content:flex-start}
+  .cols3{min-height:0}.cols3>div{padding:60px 20px!important}
+  .cluster{gap:12px}.cluster .it:nth-child(n+3){display:none}.cluster .it:nth-child(odd){margin-top:50px}
+  .dev{--w:150px}.wf{--w:150px}
+  .stage{height:640px}.stage .fcard{display:none}.stage .fcard.keep{display:flex}
+  .row3 .dev{display:none}
+  .proc{grid-template-columns:repeat(5,1fr)}.proc b{font-size:46px}.proc span{font-size:12px}
+  .ds{grid-template-columns:1fr}.dsc.c2{grid-column:auto}
+  .words4 div{grid-template-columns:1fr}.words4 i{display:none}
+  .fhead{grid-template-columns:1fr}
   .lp{--w:270px}
 }
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}.float{animation:none}}
 </style>
 </head>
 <body data-nofooter>
 <canvas id="dots" aria-hidden="true" style="display:none"></canvas>
 <div class="curtain"></div>
 <div class="cur"><span>VIEW</span></div><div class="cur-dot"></div>
-<div class="rail" aria-hidden="true"></div>
-<div class="chap" aria-hidden="true"></div>
+<div class="prog"></div>
 <a class="back" href="work.html" data-go><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>All work</a>
-
 <!-- gem sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -441,296 +418,323 @@ p{max-width:62ch}
 </svg>
 
 
-<main class="cs">
 
-<header class="hero" data-ch="Overview">
-  <h1 class="rv">Banking you can just ask for.</h1>
-  <p class="lede rv d1">Maya is an assistant inside a bank's app. You tell her what you need in your own words. She does it, and before any money moves, she shows you exactly what will happen.</p>
-</header>
-<div class="stage hstage rv d2">
-  <span class="slab">Maya · iOS concept for UAE banks</span>
-  <figure class="sidefig"><img src="assets/case-assist/home_hero.webp" width="786" height="1704" alt="Maya home screen: a greeting, three suggestions and a chat input"></figure>
-  <div class="center"><div class="lp" data-play="hero" data-title="Good morning"></div><span>Live prototype</span></div>
-  <figure class="sidefig"><img src="assets/case-assist/overview_hero.webp" width="786" height="1704" alt="The classic account overview, one tap away"></figure>
-</div>
-<dl class="cd metab rv">
-  <div><dt>My role</dt><dd>UI/UX Designer: flows, conversation writing, screens, motion prototype</dd></div>
-  <div><dt>Made for</dt><dd>Pitches to retail banks in the UAE</dd></div>
-  <div><dt>Scope</dt><dd>Home, send money, card finder, bills and card block, voice</dd></div>
-  <div><dt>Outcome</dt><dd>Helped win multiple client projects</dd></div>
-</dl>
-
-<section id="problem" data-ch="The problem">
-  <div class="head"><h2 class="rv">Banking apps make you hunt for the right menu.</h2><p class="rv d1">Saif wants to pay his friend Sarah back. He knows exactly what he wants. The app makes him find it first.</p></div>
-  <div class="cd race rv" id="maze">
-    <div class="lane"><span class="who">A usual app</span><span class="path" id="mpath"></span><span class="ct" id="mcount">0</span></div>
-    <div class="lane"><span class="who">With Maya</span><span class="say" id="msay"><span class="c"></span></span><span class="ct" id="scount">0</span></div>
-    <p class="rnote">Steps to pay someone new in a typical menu-based app. An example, not a measurement.</p>
-  </div>
-  <div class="stats">
-    <div class="sand rv"><b>72%</b><p>of UAE customers say the app is already their main way to bank.</p><small>Arthur D. Little, UAE banking survey, 2025</small></div>
-    <div class="inkp rv d1"><b>73%</b><p>are comfortable letting AI help with everyday money decisions.</p><small>Capco, UAE retail banking survey</small></div>
+<!-- 1. CINEMATIC INTRO -->
+<section id="intro" aria-label="Intro">
+  <div class="st">
+    <div class="amb"></div><div class="shade tex"></div>
+    <div class="brand">Aditya Ghadage <span style="opacity:.4">/</span> <span class="gem" data-gem style="width:11px;height:16px"></span><b>maya</b></div>
+    <div class="ph1" data-i="0"><p>When you need to pay someone,</p></div>
+    <div class="ph1" data-i="1"><p>you shouldn't need a map.</p></div>
+    <div class="ph1" data-i="2"><p>Just say it.</p></div>
+    <div class="wm"><h1>maya</h1><span class="gem" data-gem></span><p>A banking app you can talk to · UI/UX case study</p></div>
+    <span class="cue">Scroll</span>
   </div>
 </section>
 
-<section id="research" data-ch="Research">
-  <div class="head"><h2 class="rv">Most chatbots fail in the same few ways.</h2><p class="rv d1">Before designing anything, I read what teams who build assistants have learned. Four findings shaped Maya directly.</p></div>
-  <div class="prin">
-    <div class="cd pr rv"><div class="top"><q>Bots work when you follow their script, and break the moment you don't.</q><cite>Nielsen Norman Group, The User Experience of Chatbots</cite></div><div class="bot"><span class="gem" data-gem></span><p><b>So Maya</b>accepts loose answers like "mostly shopping and food", and plans for detours like two people with the same name.</p></div></div>
-    <div class="cd pr rv d1"><div class="top"><q>Confirm before anything that's hard to undo.</q><cite>Google, Conversation design: Confirmations</cite></div><div class="bot"><span class="gem" data-gem></span><p><b>So Maya</b>ends every payment on a summary card you read and approve.</p></div></div>
-    <div class="cd pr rv"><div class="top"><q>People need a way out of a conversation they didn't mean to start.</q><cite>Oracle, Conversational design for digital assistants</cite></div><div class="bot"><span class="gem" data-gem></span><p><b>So Maya</b>keeps Cancel and Skip on every step, with the classic menus one tap away.</p></div></div>
-    <div class="cd pr rv d1"><div class="top"><q>If people don't know what a bot can do, they don't know what to ask.</q><cite>Shopify, Conversational user interfaces</cite></div><div class="bot"><span class="gem" data-gem></span><p><b>So Maya</b>opens with three suggestions instead of an empty chat box.</p></div></div>
-  </div>
-</section>
-
-<section id="people" data-ch="Who it's for">
-  <div class="head"><h2 class="rv">Three people, one ordinary day.</h2><p class="rv d1">I wrote the flows around three typical customers in the UAE. Later on this page, you'll follow each of them through one moment.</p></div>
-  <div class="ppl">
-    <div class="cd pp rv"><div class="tm"><b>8:40 am</b><span>and 7:45 pm</span></div><div class="bd"><div class="nm">Saif<small>34, project manager, Dubai</small></div><dl><dt>Needs</dt><dd>To pay people back in seconds, between meetings.</dd></dl><dl><dt>Gets stuck on</dt><dd>Adding a new beneficiary before he can pay anyone.</dd></dl></div></div>
-    <div class="cd pp rv d1"><div class="tm"><b>1:15 pm</b><span>lunch break</span></div><div class="bd"><div class="nm">Priya<small>27, marketing executive, new to the UAE</small></div><dl><dt>Needs</dt><dd>Her first UAE credit card, one that suits how she spends.</dd></dl><dl><dt>Gets stuck on</dt><dd>Comparing a dozen cards and a long fee table.</dd></dl></div></div>
-    <div class="cd pp rv d2"><div class="tm"><b>4:00 pm</b><span>at work</span></div><div class="bd"><div class="nm">Khalid<small>52, runs a trading business, Sharjah</small></div><dl><dt>Needs</dt><dd>To check his money while his hands are busy.</dd></dl><dl><dt>Gets stuck on</dt><dd>Small text, and menus inside menus.</dd></dl></div></div>
-  </div>
-  <p class="small rv" style="margin-top:14px">Proto-personas, built from desk research and the pitch brief rather than interviews.</p>
-</section>
-
-<section id="idea" data-ch="The idea">
-  <div class="head"><h2 class="rv">Talk freely. Confirm formally.</h2><p class="rv d1">Chat is good for asking and risky for paying. So Maya separates the two. You can be loose and vague, but every money step ends on one clear card.</p></div>
-  <div class="idea">
-    <div class="sand sk rv">
-      <div class="loose"><small class="hand">how people talk</small><span class="l1">send sarah 500</span><span class="l2">the one from work</span><span class="l3">just use her number</span></div>
-      <div class="arrow"><svg viewBox="0 0 90 60"><path d="M6 34c22-16 48-18 74-6M80 28l-10-6M80 28l-9 7"/></svg><span class="hand">becomes</span></div>
-      <figure class="shot"><img src="assets/case-assist/payment_through_contacts_16.webp" width="786" height="1702" alt="Maya's final check card: AED 500 to Sarah Wilson via Aani, with Edit and Confirm" loading="lazy"></figure>
-    </div>
-    <div class="cd rules rv d1">
-      <div><i>1</i><b>Show, don't tell</b><p>Answers come back as cards with real numbers, not paragraphs.</p></div>
-      <div><i>2</i><b>Ask, don't guess</b><p>If something is unclear, Maya asks one short question.</p></div>
-      <div><i>3</i><b>Always a way out</b><p>Cancel and Skip sit on every step.</p></div>
-      <div><i>4</i><b>Menus still exist</b><p>The full account view is one tap away.</p></div>
+<!-- 2. PRODUCT / APP -->
+<section class="board light">
+  <div class="wx">
+    <div class="twocol">
+      <div class="rv"><h4>The problem</h4><p>Banking apps have every feature, hidden behind menus. To pay a friend you hunt through Payments, Beneficiaries, forms and codes.</p><p>People already bank on their phones. They just can't ask.</p></div>
+      <div class="rv dl1"><h4>The idea</h4><p>Maya is an assistant inside the bank's app. You say what you need. She does it, and shows one clear card before any money moves.</p><p>I designed the flows, the conversations, the screens and the motion prototype.</p></div>
     </div>
   </div>
 </section>
 
-<section id="maya" data-ch="Maya's states">
-  <div class="head"><h2 class="rv">Maya always shows what she's doing.</h2><p class="rv d1">A chat that goes quiet feels broken. I gave Maya a small gem that changes with each state, always paired with a text label so it never relies on motion alone.</p></div>
-  <div class="stage spec rv">
-    <div class="anat" aria-hidden="true">
-      <svg class="gx" viewBox="0 0 40 58"><use href="#gem"/></svg>
-      <svg class="dim" viewBox="0 0 260 320" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1"><path d="M100 96v-14M160 96v-14M100 89h60"/><path d="M182 114h12M182 206h12M188 114v92"/><path d="M140 140l52-96" stroke-dasharray="3 3"/><path d="M118 196l-62 50" stroke-dasharray="3 3"/></svg>
-      <span class="t" style="left:50%;top:62px;transform:translateX(-50%)">24 pt</span>
-      <span class="t" style="left:200px;top:152px">34 pt</span>
-      <span class="t" style="left:150px;top:30px">4 facets, lit top-left</span>
-      <span class="t" style="left:16px;top:254px">6 px lavender glow</span>
+<!-- 3. MEET MAYA -->
+<section class="board light tex" style="padding-top:40px">
+  <div class="wx">
+    <span class="chp rv"><i>01</i><b>Objectives</b></span>
+    <div class="meet">
+      <h2 class="disp d1 rv"><span class="dm" style="display:block;font-size:.42em;letter-spacing:-.03em">Meet</span><span class="gr">Maya.</span></h2>
+      <dl class="meta rv dl1"><div><span>Product</span><b>Maya</b></div><div><span>Year</span><b>2026</b></div><div><span>Type</span><b>Conversational banking</b></div><div><span>My role</span><b>UI/UX Designer</b></div></dl>
     </div>
-    <div class="states">
-      <div class="sg ready"><div class="tile"><span class="gem" data-gem></span></div><b>Ready</b><p>"I'm here to help you move faster."</p><code>float · 3.2s loop</code></div>
-      <div class="sg listen"><div class="tile"><span class="gem" data-gem></span></div><b>Listening</b><p>Rings pulse while you speak.</p><code>ripple · 2.1s loop</code></div>
-      <div class="sg think"><div class="tile"><span class="gem" data-gem></span></div><b>Understanding</b><p>Working out what you mean.</p><code>turn 360° · 1.8s</code></div>
-      <div class="sg type"><div class="tile"><span class="gem" data-gem></span><span class="dots3"><i></i><i></i><i></i></span></div><b>Typing</b><p>The answer is on its way.</p><code>dots · 1.1s</code></div>
-      <div class="sg done"><div class="tile"><span class="gem" data-gem></span><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#171b4d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><b>Done</b><p>Green glow and a tick.</p><code>glow swap · 0.4s</code></div>
+    <div class="quote">
+      <p class="rv">“The bank <b>already had every answer.</b> People <b>just couldn't ask</b> for them.”</p>
+      <div class="tags rv dl1"><span class="tag">UI Design</span><span class="tag">UX Design</span><span class="tag">Conversation design</span><span class="tag">Motion</span><span class="tag">Prototype</span></div>
+    </div>
+    <div class="cast">
+      <div class="rv"><small>8:40 am</small><b>Saif, 34</b><p>Pays friends back between meetings. Hates adding beneficiaries.</p></div>
+      <div class="rv dl1"><small>1:15 pm</small><b>Priya, 27</b><p>New to the UAE. Needs her first credit card, not fifteen.</p></div>
+      <div class="rv dl2"><small>4:00 pm</small><b>Khalid, 52</b><p>Runs a warehouse. Hands busy, eyes tired of small text.</p></div>
     </div>
   </div>
 </section>
 
-<section id="script" data-ch="How I worked">
-  <div class="head"><h2 class="rv">I wrote every flow as a script first.</h2><p class="rv d1">Before drawing a screen, I wrote each conversation like a play, then tried to break it. The red notes are where the screens came from.</p></div>
-  <div class="scriptw">
-    <div class="cd page rv">
-      <div class="ph"><span>Script · Send money</span><span>Draft 3</span></div>
-      <div class="ln"><b>SAIF</b><span>Send 500 dirhams to Sarah.</span><span></span></div>
-      <div class="ln m"><b>MAYA</b><span>I found two Sarahs in your contacts. Which one should I send to?</span><span class="hand">never guess who gets the money</span></div>
-      <div class="ln"><b>SAIF</b><span>Sarah Wilson.</span><span></span></div>
-      <div class="ln m"><b>MAYA</b><span>Sarah Wilson isn't saved yet. I can pay her through Aani with her mobile number.</span><span class="hand">no dead end, offer a way through</span></div>
-      <div class="ln"><b>SAIF</b><span>Pay through Aani.</span><span></span></div>
-      <div class="ln m"><b>MAYA</b><span>Here's what I found. Please check before we go ahead. <em>[summary card]</em></span><span class="hand">a card, not a sentence</span></div>
-      <div class="ln m" style="border-bottom:0"><b>MAYA</b><span>Done. AED 500 has been sent to Sarah Wilson.</span><span class="hand">say what happened, in full</span></div>
-    </div>
-    <div class="inkp proc rv d1"><h3>The process</h3><ol>
-      <li>Read<span>UAE banking surveys, chat design guides</span></li>
-      <li>Write<span>Every flow as a script</span></li>
-      <li>Break it<span>Two Sarahs, unsaved contacts, vague answers</span></li>
-      <li>Design<span>Screens and states in Figma</span></li>
-      <li>Prototype<span>Motion for the client pitches</span></li>
-    </ol></div>
+<!-- 4. THREE COLUMNS -->
+<section class="board violet tex" style="padding:0">
+  <div class="cols3">
+    <div><div class="ic rv"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><span class="k rv">72%</span><h3 class="rv">Banking on the phone <span style="opacity:.6">is normal.</span></h3><p class="rv">72% of UAE customers say the app is already their main way to bank.</p></div>
+    <div><div class="ic rv"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div><span class="k rv">73%</span><h3 class="rv">Help from AI? <span style="opacity:.6">Welcome.</span></h3><p class="rv">73% are comfortable letting AI help with everyday money decisions.</p></div>
+    <div><div class="ic rv"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><span class="k rv">11 steps</span><h3 class="rv" style="opacity:.5">Just asking? <span>Not yet.</span></h3><p class="rv">Paying someone new still means a menu path of about 11 steps.</p></div>
+  </div>
+  <div class="wx" style="padding-bottom:26px;font-size:11px;color:rgba(255,255,255,.4)">Sources: Arthur D. Little, UAE banking survey 2025 · Capco UAE retail banking survey · 11 steps is a typical example, not a measurement.</div>
+</section>
+
+<!-- 5. ENTERS -->
+<section id="enter" aria-label="The Maya app">
+  <div class="st">
+    <canvas id="pc"></canvas>
+    <div class="tx">Enters</div>
+    <div class="icon" id="eicon"><svg viewBox="0 0 40 58"><use href="#gem"/></svg><span class="badge">1</span></div>
+    <div class="name" id="ename"><h2 class="disp gr">maya app</h2><p>One chat for the whole bank. Say it, check it, done.</p></div>
   </div>
 </section>
 
-<section id="day" data-ch="A day with Maya">
-  <div class="head"><h2 class="rv">A day with Maya.</h2><p class="rv d1">Four moments, three people. Each one starts with what goes wrong today, then shows how Maya handles it.</p></div>
-  <nav class="daynav">
-    <a class="cd rv" href="#m1"><span>8:40 am · Saif</span><b>Send money</b></a>
-    <a class="cd rv d1" href="#m2"><span>1:15 pm · Priya</span><b>Choose a card</b></a>
-    <a class="cd rv d2" href="#m3"><span>4:00 pm · Khalid</span><b>Ask by voice</b></a>
-    <a class="cd rv d3" href="#m4"><span>7:45 pm · Saif</span><b>Pay a bill, block a card</b></a>
-  </nav>
-
-  <div class="mom" id="m1" data-ch="8:40 am · Send money">
-    <div class="mh"><div><p class="when rv"><i>8:40 am</i>Saif, at his desk</p><p class="scene rv">Saif owes Sarah AED 500 for concert tickets. She isn't saved in his bank app yet.</p></div><span class="num rv">1 of 4</span></div>
-    <div class="vs">
-      <div class="sand rv"><span class="tagp bad">Today</span><div class="mini"><span>Payments</span><i>›</i><span>Beneficiaries</span><i>›</i><span>Add new</span><i>›</i><span>IBAN</span><i>›</i><span>OTP</span><i>›</i><span class="x">wait…</span></div><p>Before he can pay Sarah, he has to register her as a beneficiary: bank details, a code, sometimes a wait.</p></div>
-      <div class="inkp rv d1"><span class="tagp good">With Maya</span><div class="q"><span class="gem" data-gem></span>"Send 500 dirhams to Sarah."</div><p>He says it once. Maya finds Sarah, offers a faster way to pay, and asks him to check.</p></div>
-    </div>
-    <div class="flow">
-      <div class="cd stp rv"><h3>How it works</h3>
-        <ol class="steps" id="cap-send">
-          <li><b>Say it in one sentence</b><span>Amount, currency and name are enough.</span></li>
-          <li><b>Two Sarahs, so Maya asks</b><span>She never guesses who gets your money.</span></li>
-          <li><b>Not saved? Pay with Aani</b><span>Aani is the UAE's instant payment system. It only needs a mobile number.</span></li>
-          <li><b>Check one card</b><span>Who, how much and from which account, in one place.</span></li>
-          <li><b>Face ID, then done</b><span>A receipt with a reference number, right in the chat.</span></li>
-        </ol>
-        <div class="why"><p class="hand">Paying the wrong Sarah can't be undone. One extra tap is worth it.</p><p class="hand">A sentence is easy to misread. A card isn't.</p></div>
-      </div>
-      <div class="stage pstage rv d1"><div class="sticky"><div class="lp" data-play="send" data-cap="cap-send" data-title="Payment to Sarah"></div><span class="c">Live prototype, synced with the steps</span></div></div>
-    </div>
-    <div class="sand screens rv"><div class="hd"><span class="lbl">From the Figma file</span><span class="small">7 screens · scroll →</span></div><div class="row">
-      <figure><img src="assets/case-assist/payment_through_contacts_06.webp" alt="Maya asks which Sarah" loading="lazy" width="786" height="1702"><figcaption>Which Sarah?</figcaption></figure>
-      <figure><img src="assets/case-assist/payment_through_contacts_08.webp" alt="Sarah Wilson is not a saved beneficiary" loading="lazy" width="786" height="1702"><figcaption>Not saved yet</figcaption></figure>
-      <figure><img src="assets/case-assist/payment_through_contacts_11.webp" alt="Maya checking Aani" loading="lazy" width="786" height="1702"><figcaption>Saying what she's doing</figcaption></figure>
-      <figure><img src="assets/case-assist/payment_through_contacts_12.webp" alt="Aani details found" loading="lazy" width="786" height="1702"><figcaption>Here's what I found</figcaption></figure>
-      <figure><img src="assets/case-assist/payment_through_contacts_16.webp" alt="Final check card with Edit" loading="lazy" width="786" height="1702"><figcaption>Final check, with Edit</figcaption></figure>
-      <figure><img src="assets/case-assist/payment_through_contacts_18.webp" alt="Payment confirmed" loading="lazy" width="786" height="1702"><figcaption>Confirmed</figcaption></figure>
-      <figure><img src="assets/case-assist/payment_through_contacts_20.webp" alt="Receipt with next actions" loading="lazy" width="786" height="1702"><figcaption>Done, with next steps</figcaption></figure>
-    </div></div>
-  </div>
-
-  <div class="mom" id="m2" data-ch="1:15 pm · Choose a card">
-    <div class="mh"><div><p class="when rv"><i>1:15 pm</i>Priya, on her lunch break</p><p class="scene rv">Priya wants her first UAE credit card. She has twenty minutes and no idea where to start.</p></div><span class="num rv">2 of 4</span></div>
-    <div class="vs">
-      <div class="sand rv"><span class="tagp bad">Today</span><div class="wall"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>A wall of cards and a long fee table. She's left to compare them alone.</p></div>
-      <div class="inkp rv d1"><span class="tagp good">With Maya</span><div class="q"><span class="gem" data-gem></span>"Help me pick a credit card."</div><p>Maya asks four short questions, then suggests one card and explains why.</p></div>
-    </div>
-    <div class="flow">
-      <div class="cd stp rv"><h3>How it works</h3>
-        <ol class="steps" id="cap-card">
-          <li><b>What matters most?</b><span>Tap a chip, or type in your own words.</span></li>
-          <li><b>Answer your way</b><span>"Mostly shopping and food" is a fine answer.</span></li>
-          <li><b>A rough guess is fine</b><span>Income is where people stop. Ranges and one kind line keep them going.</span></li>
-          <li><b>One match, with a reason</b><span>The reason points back to what she said.</span></li>
-        </ol>
-        <div class="why"><p class="hand">Nobody knows their exact yearly income. Ranges take the pressure off.</p></div>
-      </div>
-      <div class="stage pstage rv d1"><div class="sticky"><div class="lp" data-play="card" data-cap="cap-card" data-title="Credit card application"></div><span class="c">Live prototype, synced with the steps</span></div></div>
-    </div>
-    <div class="sand screens rv"><div class="hd"><span class="lbl">From the Figma file</span><span class="small">6 screens · scroll →</span></div><div class="row">
-      <figure><img src="assets/case-assist/credit_card_06.webp" alt="Chips or free text" loading="lazy" width="786" height="1702"><figcaption>Chips or free text</figcaption></figure>
-      <figure><img src="assets/case-assist/credit_card_07.webp" alt="An answer in plain words" loading="lazy" width="786" height="1702"><figcaption>An answer in plain words</figcaption></figure>
-      <figure><img src="assets/case-assist/credit_card_18.webp" alt="Income ranges" loading="lazy" width="786" height="1702"><figcaption>A rough estimate is fine</figcaption></figure>
-      <figure><img src="assets/case-assist/credit_card_23.webp" alt="Card matches" loading="lazy" width="786" height="1702"><figcaption>Her matches</figcaption></figure>
-      <figure><img src="assets/case-assist/credit_card_27.webp" alt="Asking why this card" loading="lazy" width="786" height="1702"><figcaption>Asking why</figcaption></figure>
-      <figure><img src="assets/case-assist/credit_card_30.webp" alt="The reason explained" loading="lazy" width="786" height="1702"><figcaption>A reason she can follow</figcaption></figure>
-    </div></div>
-  </div>
-
-  <div class="mom" id="m3" data-ch="4:00 pm · Voice">
-    <div class="mh"><div><p class="when rv"><i>4:00 pm</i>Khalid, at his warehouse</p><p class="scene rv">A supplier wants paying. Khalid's hands are full, and he needs to know his balance now.</p></div><span class="num rv">3 of 4</span></div>
-    <div class="vs">
-      <div class="sand rv"><span class="tagp bad">Today</span><div class="mini"><span>Put boxes down</span><i>›</i><span>Unlock</span><i>›</i><span>Log in</span><i>›</i><span>Accounts</span><i>›</i><span class="x">squint</span></div><p>Checking a balance takes both hands and good eyesight. He has neither free right now.</p></div>
-      <div class="inkp rv d1"><span class="tagp good">With Maya</span><div class="q"><span class="gem" data-gem></span>"What's my balance?"</div><p>He just asks. Large text confirms what he said, and the answer arrives as a card.</p></div>
-    </div>
-    <div class="flow">
-      <div class="cd stp rv"><h3>How it works</h3>
-        <ol class="steps" id="cap-voice">
-          <li><b>Tap and talk</b><span>Rings pulse to show Maya is listening.</span></li>
-          <li><b>See your own words</b><span>Large type makes a mishearing easy to catch.</span></li>
-          <li><b>Same cards as chat</b><span>Payments still need a check and a confirm. Voice never skips that.</span></li>
-        </ol>
-        <div class="why"><p class="hand">Voice changes how you ask, not how safely you pay.</p></div>
-      </div>
-      <div class="stage pstage rv d1"><div class="sticky"><div class="lp" data-play="voice" data-cap="cap-voice" data-title="Account balance"></div><span class="c">Live prototype, synced with the steps</span></div></div>
-    </div>
-    <div class="sand screens rv"><div class="hd"><span class="lbl">From the Figma file</span><span class="small">3 screens</span></div><div class="row">
-      <figure><img src="assets/case-assist/account_summary_14.webp" alt="Voice: what's my balance" loading="lazy" width="786" height="1702"><figcaption>"What's my balance?"</figcaption></figure>
-      <figure><img src="assets/case-assist/payment_through_contacts_26.webp" alt="Two Sarahs by voice" loading="lazy" width="786" height="1702"><figcaption>Two Sarahs, by voice</figcaption></figure>
-      <figure><img src="assets/case-assist/payment_through_contacts_29.webp" alt="Changing plans mid-flow by voice" loading="lazy" width="786" height="1702"><figcaption>Changing plans mid-flow</figcaption></figure>
-    </div></div>
-  </div>
-
-  <div class="mom" id="m4" data-ch="7:45 pm · Bills & block">
-    <div class="mh"><div><p class="when rv"><i>7:45 pm</i>Saif, at the mall</p><p class="scene rv">Saif pays his card bill. Ten minutes later, he can't find the card.</p></div><span class="num rv">4 of 4</span></div>
-    <div class="vs">
-      <div class="sand rv"><span class="tagp bad">Today</span><div class="mini"><span>Cards</span><i>›</i><span>Manage</span><i>›</i><span>Settings</span><i>›</i><span>Block</span><i>›</i><span class="x">call to unblock</span></div><p>Blocking is buried in settings. If he finds the card later, unblocking often means a phone call.</p></div>
-      <div class="inkp rv d1"><span class="tagp good">With Maya</span><div class="q"><span class="gem" data-gem></span>"I lost my card, block it."</div><p>Blocked in one message. If he finds it, Unblock is right there on the same screen.</p></div>
-    </div>
-    <div class="flow">
-      <div class="cd stp rv"><h3>How it works</h3>
-        <ol class="steps" id="cap-bill">
-          <li><b>Ask for the bill</b><span>Amount, due date and minimum, on one card.</span></li>
-          <li><b>Choose how much</b><span>Full, minimum or another amount.</span></li>
-          <li><b>Paid, with a receipt</b><span>And a reference number.</span></li>
-          <li><b>Lost it? Block it</b><span>One message locks the card.</span></li>
-          <li><b>Found it? Unblock</b><span>One tap, on the same screen.</span></li>
-        </ol>
-        <div class="why"><p class="hand">People block in a panic. If undo is hard, they hesitate to block at all.</p><p class="hand">Blocking protects money, so it's instant. Paying moves money, so it gets a check.</p></div>
-      </div>
-      <div class="stage pstage rv d1"><div class="sticky"><div class="lp" data-play="bill" data-cap="cap-bill" data-title="Credit card bill"></div><span class="c">Live prototype, synced with the steps</span></div></div>
-    </div>
-    <div class="sand screens rv"><div class="hd"><span class="lbl">From the Figma file</span><span class="small">3 screens</span></div><div class="row">
-      <figure><img src="assets/case-assist/credit_card_billing_06.webp" alt="Bill with due date and Pay now" loading="lazy" width="786" height="1702"><figcaption>Bill, due date, Pay now</figcaption></figure>
-      <figure><img src="assets/case-assist/credit_card_billing_11.webp" alt="Payment receipt" loading="lazy" width="786" height="1702"><figcaption>Paid, with a reference</figcaption></figure>
-      <figure><img src="assets/case-assist/credit_card_billing_2_08.webp" alt="Card blocked with Unblock button" loading="lazy" width="786" height="1702"><figcaption>Blocked, Unblock right there</figcaption></figure>
+<!-- 6. USER FLOW -->
+<section class="board dark tex">
+  <div class="wx">
+    <h2 class="disp d3 rv"><span class="dm">User</span><br>Flow</h2>
+    <div class="treewrap"><div class="tree" id="tree" style="min-width:1050px">
+      <svg class="ln" id="treeln"></svg>
+      <span class="n root" data-id="root" style="left:0;top:280px"><svg viewBox="0 0 40 58"><use href="#gem"/></svg></span>
+      <span class="n" data-id="wel" data-p="root" style="left:170px;top:280px">Welcome</span>
+      <span class="n hub" data-id="home" data-p="wel" style="left:300px;top:280px">Home · chat</span>
+      <span class="n" data-id="send" data-p="home" style="left:480px;top:70px">Send money</span>
+      <span class="n" data-id="cards" data-p="home" style="left:480px;top:250px">Cards</span>
+      <span class="n" data-id="voice" data-p="home" style="left:480px;top:390px">Voice</span>
+      <span class="n" data-id="acc" data-p="home" style="left:480px;top:500px">Classic view</span>
+      <span class="n" data-id="s1" data-p="send" style="left:660px;top:20px">Find payee</span>
+      <span class="n edge" data-id="s2" data-p="s1" style="left:800px;top:20px">Two matches? Ask</span>
+      <span class="n edge" data-id="s3" data-p="send" style="left:660px;top:80px">Not saved? Aani</span>
+      <span class="n" data-id="s4" data-p="send" style="left:660px;top:140px">Review card</span>
+      <span class="n" data-id="s5" data-p="s4" style="left:800px;top:140px">Face ID</span>
+      <span class="n" data-id="s6" data-p="s5" style="left:900px;top:140px">Receipt</span>
+      <span class="n" data-id="c1" data-p="cards" style="left:660px;top:210px">Card finder</span>
+      <span class="n" data-id="c2" data-p="cards" style="left:660px;top:260px">Pay bill</span>
+      <span class="n edge" data-id="c3" data-p="cards" style="left:660px;top:310px">Block · Unblock</span>
+      <span class="n" data-id="v1" data-p="voice" style="left:660px;top:370px">Balance</span>
+      <span class="n" data-id="v2" data-p="voice" style="left:660px;top:420px">Spoken payments</span>
+      <span class="n" data-id="a1" data-p="acc" style="left:660px;top:480px">Accounts</span>
+      <span class="n" data-id="a2" data-p="acc" style="left:660px;top:530px">Settings</span>
     </div></div>
   </div>
 </section>
 
-<section id="hard" data-ch="Edge cases">
-  <div class="head"><h2 class="rv">I designed the awkward moments first.</h2><p class="rv d1">The happy path almost designs itself. These three moments decide whether a chat feels smart or dangerous.</p></div>
-  <div class="edges">
-    <figure class="cd rv"><div class="crop"><img src="assets/case-assist/payment_through_contacts_06.webp" alt="Two contacts named Sarah, each labelled" loading="lazy"></div><figcaption><small>Ambiguity</small><b>Two people, one name</b><p>Both are shown with a label, saved or from contacts. One tap to choose.</p></figcaption></figure>
-    <figure class="cd rv d1"><div class="crop"><img src="assets/case-assist/payment_through_contacts_08.webp" alt="Sarah is not a saved beneficiary, with options" loading="lazy"></div><figcaption><small>A blocker</small><b>Not on your list yet</b><p>No error code. Maya explains, then offers two ways forward.</p></figcaption></figure>
-    <figure class="cd rv d2"><div class="crop"><img src="assets/case-assist/credit_card_18.webp" alt="Yearly income question with ranges" loading="lazy"></div><figcaption><small>Hesitation</small><b>A question people avoid</b><p>Income as ranges, with "a rough estimate is fine".</p></figcaption></figure>
-  </div>
-</section>
-
-<section id="words" data-ch="Writing">
-  <div class="head"><h2 class="rv">In a chat, the words are the interface.</h2><p class="rv d1">I wrote every line the way I'd design a button: short, specific and kind. Here's how typical bank messages changed.</p></div>
-  <div class="cd words rv">
-    <div class="wh"><span>Typical bank app</span><span></span><span>Maya</span></div>
-    <div class="wr"><span class="old">ERROR: Beneficiary not found</span><span class="ar">→</span><span class="new">"Sarah Wilson isn't saved yet. Want me to add her?"</span></div>
-    <div class="wr"><span class="old">Please wait…</span><span class="ar">→</span><span class="new">"Checking Aani for Sarah's details…"</span></div>
-    <div class="wr"><span class="old">Field required: Annual income</span><span class="ar">→</span><span class="new">"A rough estimate is totally fine."</span></div>
-    <div class="wr"><span class="old">Transaction successful</span><span class="ar">→</span><span class="new">"Done. AED 500 sent to Sarah Wilson."</span></div>
-  </div>
-  <div class="tone rv"><span>Short version first</span><span>Say what's happening</span><span>Never blame the user</span><span>Always offer a next step</span></div>
-</section>
-
-<section id="impact" data-ch="Impact">
-  <div class="head"><h2 class="rv">What it changed.</h2><p class="rv d1">Maya is a pitch concept, so its first job was to win the work. Here's what it did, and what the prototype shows.</p></div>
-  <div class="impact">
-    <div class="stage win rv"><span class="gem" data-gem style="width:26px;height:38px"></span><p>We pitched Maya to banks in the region, and the concept helped the team win multiple client projects.</p><small>The outcome that mattered most</small></div>
-    <div class="cd cmp rv d1">
-      <div class="ch"><span>Task</span><span>With Maya</span><span>Typical app</span></div>
-      <div class="cr"><span>Pay someone new</span><b>1 sentence + 3 taps</b><em>11 steps</em></div>
-      <div class="cr"><span>Choose a credit card</span><b>4 questions</b><em>Compare the catalogue</em></div>
-      <div class="cr"><span>Unblock a found card</span><b>1 tap</b><em>Often a phone call</em></div>
-      <p class="ft">Counts come from the prototype flows. The typical-app column is an example, not a benchmark. Maya hasn't launched to customers, so there's no live usage data yet.</p>
+<!-- 7. PROCESS -->
+<section class="board dark" style="padding-top:60px">
+  <div class="wx">
+    <h2 class="disp d2 ctr rv" style="text-align:center"><span class="dm">Design</span><br>Process</h2>
+    <div class="proc" id="proc">
+      <div><b>1</b><span>Read the<br>research</span></div>
+      <div><b>2</b><span>Write every<br>flow as a script</span></div>
+      <div><b>3</b><span>Break it:<br>edge cases first</span></div>
+      <div><b>4</b><span>Design screens<br>in Figma</span></div>
+      <div><b>5</b><span>Prototype<br>the motion</span></div>
     </div>
   </div>
-  <div class="measure">
-    <div class="cd rv"><span>After launch, I'd measure</span>Time to finish a payment</div>
-    <div class="cd rv d1"><span>After launch, I'd measure</span>Tasks done without a menu</div>
-    <div class="cd rv d2"><span>After launch, I'd measure</span>Edits and cancels at the check card</div>
-    <div class="cd rv d3"><span>After launch, I'd measure</span>"I knew what would happen" rating</div>
+</section>
+
+<!-- 8. BRAIN -->
+<section class="board dark tex">
+  <div class="wx">
+    <h2 class="disp d2 rv" style="text-align:center"><span class="dm" style="font-size:.5em;display:block">The brain behind</span><span class="gr">the Chat</span></h2>
+    <p class="body ctr rv" style="text-align:center;margin-top:24px">Every message goes through the same three steps. It's what makes a chat safe for money.</p>
+    <div class="beamwrap">
+      <div class="beamside l"><span class="sc"><b>"send sarah 500"</b></span><span class="sc">Loose words in</span></div>
+      <div class="beam">
+        <div class="rv"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><h4>Understands</h4><p>Reads what you mean, in your own words.</p></div>
+        <div class="rv"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .8-1 1.5V14"/><circle cx="12" cy="18" r=".7" fill="#fff"/></svg><h4>Asks</h4><p>One short question when anything is unclear.</p></div>
+        <div class="rv"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 12l3 3 5-6"/></svg><h4>Confirms</h4><p>One clear card before any money moves.</p></div>
+      </div>
+      <div class="beamside r"><span class="sc"><b>AED 500 · Sarah Wilson</b></span><span class="sc">Exact card out</span></div>
+    </div>
   </div>
 </section>
 
-<section id="learned" data-ch="What I learned">
-  <div class="head"><h2 class="rv">What I learned.</h2><p class="rv d1">Three things I'll carry into the next conversational product.</p></div>
-  <div class="learn">
-    <div class="cd rv"><i>One</i><b>Write the chat before the screens.</b><p>The script showed which moments needed a card, which needed a question, and which needed nothing at all.</p></div>
-    <div class="cd rv d1"><i>Two</i><b>Edge cases are the product.</b><p>Two Sarahs taught me more than ten happy paths. Trust comes from how an app handles doubt.</p></div>
-    <div class="cd rv d2"><i>Three</i><b>Test the words like buttons.</b><p>Next time, I'd put the scripts in front of real customers before polishing a single pixel.</p></div>
+<!-- 9. LIGHT FLOAT STAGE -->
+<section class="board light tex">
+  <div class="wx">
+    <div class="stage" id="stage1">
+      <div class="center"><div class="lp" data-play="hero" data-title="Good morning"></div></div>
+      <div class="fcard float" style="left:2%;top:80px;width:240px;padding:0;overflow:hidden"><img src="assets/case-assist/crops/sarahs.webp" alt="" style="display:block;width:100%"></div>
+      <div class="fcard float b" style="right:2%;top:40px;width:250px;padding:0;overflow:hidden"><img src="assets/case-assist/crops/summary.webp" alt="" style="display:block;width:100%"></div>
+      <div class="fcard ntf float c keep" style="left:6%;top:470px;width:300px"><span class="appi"><svg viewBox="0 0 40 58"><use href="#gem"/></svg></span><div><small>Maya · now</small><b>Done.</b> AED 500 sent to Sarah Wilson.</div></div>
+      <div class="fcard float" style="right:6%;top:520px;width:200px;text-align:center"><small>Taps to pay someone new</small><b style="font-size:34px;letter-spacing:-.03em;font-weight:500">3</b><div style="font-size:12px;opacity:.6">after one sentence</div></div>
+    </div>
+    <p class="disp d3 rv" style="text-align:center;margin-top:30px"><span class="dm">Maya</span> asks, <span class="dm">then</span> <span class="gr">pays.</span></p>
+    <p class="body rv" style="text-align:center;margin:18px auto 0">One sentence in. One question if needed. One card to approve.</p>
   </div>
-  <div class="inkp next rv"><div><small>Next</small><b>See more work</b></div><a href="work.html" data-go>All projects →</a></div>
-  <div class="srcs"><span>Sources</span><ol>
-    <li>Arthur D. Little, UAE banking survey, May 2025 (reported by WAM)</li>
-    <li>Capco, Bank of the Future: UAE retail banking survey</li>
-    <li>Nielsen Norman Group, The User Experience of Chatbots</li>
-    <li>Google, Conversation design: Confirmations</li>
-    <li>Oracle, Conversational design for digital assistants</li>
-    <li>Shopify, Conversational user interfaces</li>
-  </ol><p style="margin-top:10px">People, cards and brands in the prototype are fictional.</p></div>
 </section>
-</main>
+
+<!-- 10. OLD SCREENS -->
+<section class="board dark tex">
+  <div class="wx">
+    <h2 class="disp d1 rv" style="text-align:center"><span class="dm">Old</span><br><span style="font-size:.45em;color:rgba(255,255,255,.4)">Screens</span></h2>
+    <p class="body rv" style="text-align:center;margin:20px auto 0">A typical menu-based banking app. Built for the bank's structure, not for what people want to do.</p>
+    <div class="cluster">
+      <div class="it"><span class="tag bad">Menus in menus</span><div class="wf"><div class="s"><div class="h"></div><div class="r"><i></i><em></em></div><div class="r"><i></i><em></em></div><div class="r"><i></i><em></em></div><div class="r"><i></i><em></em></div><div class="r"><i></i><em></em></div><div class="r"><i></i><em></em></div><div class="r"><i></i><em></em></div></div></div></div>
+      <div class="it"><span class="tag bad">Forms before paying</span><div class="wf"><div class="s"><div class="h"></div><div class="l" style="width:40%"></div><div class="f"></div><div class="l" style="width:30%"></div><div class="f"></div><div class="l" style="width:50%"></div><div class="f"></div><div class="l" style="width:35%"></div><div class="f"></div><div class="btn2"></div></div></div></div>
+      <div class="it"><span class="tag bad">Error codes</span><div class="wf"><div class="s"><div class="h"></div><div class="l" style="width:70%"></div><div class="l" style="width:55%"></div><div class="f"></div><div class="err">ERROR 4012:<br>Beneficiary not found</div><div class="btn2"></div></div></div></div>
+      <div class="it"><span class="tag bad">A wall of options</span><div class="wf"><div class="s"><div class="h"></div><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="l" style="width:80%;margin-top:10px"></div><div class="l" style="width:60%"></div></div></div></div>
+      <div class="it"><span class="tag bad">No guidance</span><div class="wf"><div class="s"><div class="h"></div><div class="l" style="width:90%"></div><div class="l" style="width:85%"></div><div class="l" style="width:92%"></div><div class="l" style="width:70%"></div><div class="l" style="width:88%"></div><div class="l" style="width:60%"></div><div class="l" style="width:80%"></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. NEW SCREENS -->
+<section class="board violet tex">
+  <div class="wx">
+    <h2 class="disp d1 rv" style="text-align:center"><span class="gr">New</span><br><span style="font-size:.45em;color:rgba(255,255,255,.6)">Screens</span></h2>
+    <p class="body rv" style="text-align:center;margin:20px auto 0;color:rgba(255,255,255,.7)">The same bank. One conversation. Every answer arrives as a card you can check.</p>
+    <div class="cluster">
+      <div class="it"><span class="tag good">Starts with a question</span><div class="dev"><img src="assets/case-assist/home_hero.webp" alt="Maya home" loading="lazy"></div></div>
+      <div class="it"><span class="tag good">Asks, never guesses</span><div class="dev"><img src="assets/case-assist/payment_through_contacts_06.webp" alt="Which Sarah" loading="lazy"></div></div>
+      <div class="it"><span class="tag good">One clear card</span><div class="dev"><img src="assets/case-assist/payment_through_contacts_16.webp" alt="Final check" loading="lazy"></div></div>
+      <div class="it"><span class="tag good">Plain language</span><div class="dev"><img src="assets/case-assist/credit_card_18.webp" alt="Income ranges" loading="lazy"></div></div>
+      <div class="it"><span class="tag good">Undo in one tap</span><div class="dev"><img src="assets/case-assist/credit_card_billing_2_08.webp" alt="Card blocked" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. DESIGN SYSTEM -->
+<section class="board dark">
+  <div class="wx">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap"><span class="chp rv"><i>02</i><b>Design System</b></span><p class="body rv" style="max-width:360px">Banking apps love loud blues and dense grids. Maya went the other way: one calm violet gradient, glass cards, a mint for "done", and numbers big enough to read.</p></div>
+    <div class="ds">
+      <div class="dsc sw c2 rv"><small>Colors</small><div class="big"><span id="swh">#5952C1</span><b id="swn">Indigo</b></div><div class="swr" id="swr">
+        <i style="background:#8a78ea" data-h="#8A78EA" data-n="Violet"></i><i class="on" style="background:#5952c1" data-h="#5952C1" data-n="Indigo"></i><i style="background:#1f2f67" data-h="#1F2F67" data-n="Deep navy"></i><i style="background:#1a2649" data-h="#1A2649" data-n="Night"></i><i style="background:#7ef0b5" data-h="#7EF0B5" data-n="Mint · success"></i><i style="background:rgba(255,255,255,.14)" data-h="White 12%" data-n="Glass"></i></div></div>
+      <div class="dsc shot2 rv dl1" style="background:linear-gradient(180deg,#8a78ea,#1f2f67)"><img src="assets/case-assist/crops/summary.webp" alt="Summary card component" style="object-fit:contain;padding:18px"></div>
+      <div class="dsc typ r2 rv dl2"><small>Type</small><div class="aa">Aa</div><ul><li><b style="font-size:22px">AED 500.00</b><span>Amount · 28</span></li><li><b style="font-size:16px">Sarah Wilson</b><span>Title · 16</span></li><li><b style="font-size:13px;font-weight:400">Here's what I found.</b><span>Body · 13</span></li><li><b style="font-size:11px;letter-spacing:.12em;font-weight:500">PAYING TO</b><span>Label · 11</span></li></ul></div>
+      <div class="dsc c2 rv"><small>Maya's states</small><div class="gsr">
+        <div class="rd"><div class="t"><span class="gem" data-gem></span></div>Ready</div>
+        <div class="ls"><div class="t"><span class="gem" data-gem></span></div>Listening</div>
+        <div class="th"><div class="t"><span class="gem" data-gem></span></div>Thinking</div>
+        <div class="ty"><div class="t"><span class="gem" data-gem></span><span class="t3d"><i></i><i></i><i></i></span></div>Typing</div>
+        <div class="dn"><div class="t"><span class="gem" data-gem></span></div>Done</div>
+      </div></div>
+      <div class="dsc rv dl1"><small>Chips</small><div class="comp"><img src="assets/case-assist/crops/income.webp" alt="Answer chips"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. THE APP -->
+<section class="board dark tex" style="padding-bottom:60px">
+  <div class="wx" style="text-align:center">
+    <span class="chp rv"><i>03</i><b>The App</b></span>
+    <h2 class="disp d1 rv" style="margin-top:40px"><span class="dm" style="font-size:.5em;display:block">First impressions</span><span class="gr">Matter</span></h2>
+  </div>
+</section>
+
+<!-- HOME -->
+<section class="board light tex">
+  <div class="wx">
+    <div style="text-align:center"><h2 class="disp d2 rv"><span class="dm" style="font-size:.6em;display:block">Everything starts</span><span class="gr">with a question</span></h2><p class="body rv" style="margin:20px auto 0">An empty chat makes people guess. Maya opens with a greeting and three ideas.</p></div>
+    <div class="row3">
+      <div class="dev rv" style="--w:220px;margin-top:120px"><img src="assets/case-assist/overview_hero.webp" alt="Classic account view" loading="lazy"><span class="sc" style="position:absolute;left:50%;top:-44px;transform:translateX(-50%)">2. Screen / <b>Classic view</b></span></div>
+      <div class="dev rv dl1" style="--w:290px"><img src="assets/case-assist/home_hero.webp" alt="Maya home" loading="lazy"><span class="sc" style="position:absolute;left:50%;top:-44px;transform:translateX(-50%)">1. Screen / <b>Home</b></span></div>
+      <div class="dev rv dl2" style="--w:220px;margin-top:120px"><img src="assets/case-assist/account_summary_14.webp" alt="Voice balance" loading="lazy"><span class="sc" style="position:absolute;left:50%;top:-44px;transform:translateX(-50%)">3. Screen / <b>Voice</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEND MONEY -->
+<section class="board dark tex">
+  <div class="wx">
+    <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Pay anyone.</span><span class="gr">Even unsaved.</span></h2><p class="body rv">Saif owes Sarah AED 500. She isn't saved. Maya finds her, offers Aani, and asks him to check.</p></div>
+    <div class="ba rv"><span><em>Before</em>Add beneficiary, IBAN, OTP, wait</span><span class="ok"><em>With Maya</em>"Send 500 dirhams to Sarah."</span></div>
+    <div class="cluster">
+      <div class="it"><span class="sc">4. Screen / <b>Which Sarah?</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_06.webp" alt="" loading="lazy"></div></div>
+      <div class="it"><span class="sc">5. Screen / <b>Not saved</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_08.webp" alt="" loading="lazy"></div></div>
+      <div class="it"><span class="sc">6. Screen / <b>Live</b></span><div class="lp" data-play="send" data-title="Payment to Sarah" style="--w:250px"></div></div>
+      <div class="it"><span class="sc">7. Screen / <b>Final check</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_16.webp" alt="" loading="lazy"></div></div>
+      <div class="it"><span class="sc">8. Screen / <b>Receipt</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_20.webp" alt="" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARD FINDER -->
+<section class="board violet tex">
+  <div class="wx">
+    <div class="fhead"><h2 class="disp d2 rv"><span style="display:block;font-size:.6em;color:rgba(255,255,255,.5)">Four questions.</span><span class="gr">One card.</span></h2><p class="body rv" style="color:rgba(255,255,255,.7)">Priya needs her first UAE card. Maya asks what matters, accepts a rough income, and explains her one match.</p></div>
+    <div class="ba rv"><span><em>Before</em>A wall of cards and a fee table</span><span class="ok"><em>With Maya</em>"Help me pick a credit card."</span></div>
+    <div class="cluster">
+      <div class="it"><span class="sc">9. Screen / <b>What matters</b></span><div class="dev"><img src="assets/case-assist/credit_card_06.webp" alt="" loading="lazy"></div></div>
+      <div class="it"><span class="sc">10. Screen / <b>Rough is fine</b></span><div class="dev"><img src="assets/case-assist/credit_card_18.webp" alt="" loading="lazy"></div></div>
+      <div class="it"><span class="sc">11. Screen / <b>Live</b></span><div class="lp" data-play="card" data-title="Credit card application" style="--w:250px"></div></div>
+      <div class="it"><span class="sc">12. Screen / <b>Matches</b></span><div class="dev"><img src="assets/case-assist/credit_card_23.webp" alt="" loading="lazy"></div></div>
+      <div class="it"><span class="sc">13. Screen / <b>Why this card</b></span><div class="dev"><img src="assets/case-assist/credit_card_30.webp" alt="" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BILLS -->
+<section class="board light tex">
+  <div class="wx">
+    <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Lost it?</span><span class="gr">Blocked.</span></h2><p class="body rv">Saif pays his bill, then can't find his card. One message blocks it. Unblock sits on the same screen.</p></div>
+    <div class="ba rv"><span><em>Before</em>Settings › Cards › Block, call to unblock</span><span class="ok"><em>With Maya</em>"I lost my card, block it."</span></div>
+    <div class="cluster">
+      <div class="it"><span class="sc">14. Screen / <b>Bill</b></span><div class="dev"><img src="assets/case-assist/credit_card_billing_06.webp" alt="" loading="lazy"></div></div>
+      <div class="it"><span class="sc">15. Screen / <b>Live</b></span><div class="lp" data-play="bill" data-title="Credit card bill" style="--w:250px"></div></div>
+      <div class="it"><span class="sc">16. Screen / <b>Blocked</b></span><div class="dev"><img src="assets/case-assist/credit_card_billing_2_08.webp" alt="" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE -->
+<section class="board dark tex">
+  <div class="wx">
+    <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Hands busy?</span><span class="gr">Just say it.</span></h2><p class="body rv">Khalid asks for his balance with his hands full. His words show in large type, and payments still need a confirm.</p></div>
+    <div class="cluster">
+      <div class="it"><span class="sc">17. Screen / <b>Balance</b></span><div class="dev"><img src="assets/case-assist/account_summary_14.webp" alt="" loading="lazy"></div></div>
+      <div class="it"><span class="sc">18. Screen / <b>Live</b></span><div class="lp" data-play="voice" data-title="Account balance" style="--w:250px"></div></div>
+      <div class="it"><span class="sc">19. Screen / <b>Change of plan</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_29.webp" alt="" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDGE -->
+<section class="board dark">
+  <div class="wx">
+    <h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Right down to</span><span class="gr">the awkward moments.</span></h2>
+    <p class="body rv" style="margin-top:20px">I designed these before the happy path. They decide whether a chat feels smart or dangerous.</p>
+    <div class="edges3">
+      <figure class="rv"><img src="assets/case-assist/crops/sarahs.webp" alt="Two Sarahs" loading="lazy"><figcaption><span class="sc">Ambiguity</span><b>Two people, one name</b><p>Both shown, each labelled. One tap to choose.</p></figcaption></figure>
+      <figure class="rv dl1"><img src="assets/case-assist/crops/income.webp" alt="Income ranges" loading="lazy"><figcaption><span class="sc">Hesitation</span><b>A question people avoid</b><p>Ranges, plus "a rough estimate is fine".</p></figcaption></figure>
+      <figure class="rv dl2"><img src="assets/case-assist/crops/blocked.webp" alt="Blocked card" loading="lazy"><figcaption><span class="sc">Panic</span><b>Block now, undo later</b><p>Blocking is instant. Unblock is one tap.</p></figcaption></figure>
+    </div>
+    <div class="words4">
+      <div class="rv"><s>ERROR: Beneficiary not found</s><i>→</i><b>"Sarah Wilson isn't saved yet. Want me to add her?"</b></div>
+      <div class="rv"><s>Please wait…</s><i>→</i><b>"Checking Aani for Sarah's details…"</b></div>
+      <div class="rv"><s>Transaction successful</s><i>→</i><b>"Done. AED 500 sent to Sarah Wilson."</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. RESULTS -->
+<section class="board light tex">
+  <div class="wx">
+    <div style="text-align:center"><span class="chp rv"><i>04</i><b>Results</b></span></div>
+    <div class="res">
+      <div class="rv"><h4><span class="dm">Real</span> <b>flows.</b></h4><div class="n gr">5</div><p>end-to-end journeys designed</p><small>home, payments, cards, bills, voice</small></div>
+      <div class="rv dl1"><h4><span class="dm">Real</span> <b>speed.</b></h4><div class="n gr">1+3</div><p>one sentence, three taps to pay</p><small>vs. about 11 menu steps</small></div>
+      <div class="rv dl2"><h4><span class="dm">Real</span> <b>outcome.</b></h4><div class="n gr" style="font-size:clamp(40px,4.4vw,64px);padding:10px 0">Projects won</div><p>multiple clients signed on the concept</p><small>pitched to banks in the region</small></div>
+    </div>
+  </div>
+</section>
+<section class="board dark tex">
+  <div class="wx"><p class="big3 sr" id="closing">The answers were always inside the bank. Now you just ask, and Maya shows one clear card before any money moves. Then she gets out of the way, which was always the point.</p></div>
+</section>
+
+<!-- 15. LEARNINGS -->
+<section class="board dark" style="padding-top:40px">
+  <div class="wx">
+    <span class="chp rv"><i>05</i><b>What I learned</b></span>
+    <div class="learn3">
+      <div class="rv"><span>01</span><b>Write the chat before the screens.</b><p>The script showed which moments needed a card, a question, or nothing at all.</p></div>
+      <div class="rv dl1"><span>02</span><b>Edge cases are the product.</b><p>Two Sarahs taught me more than ten happy paths.</p></div>
+      <div class="rv dl2"><span>03</span><b>Test words like buttons.</b><p>Next, I'd test the scripts with real customers before polishing pixels.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <p class="disp d3 rv"><span class="dm">Thanks for</span> <span class="gr">reading.</span></p>
+  <a class="cta rv" href="work.html" data-go>See more work →</a>
+  <div class="wmk">maya</div>
+</section>
+<div class="srcs">Sources: Arthur D. Little, UAE banking survey, May 2025 (via WAM) · Capco, Bank of the Future: UAE retail banking survey · Nielsen Norman Group, The User Experience of Chatbots · Google, Conversation design: Confirmations. People, cards and brands in the prototype are fictional.</div>
 
 <template id="lp-tpl">
   <div class="scr">
@@ -750,21 +754,60 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const GEM='<svg class="g" viewBox="0 0 40 58"><use href="#gem"/></svg><svg class="sp s1"><use href="#spk"/></svg><svg class="sp s2"><use href="#spk"/></svg><svg class="sp s3"><use href="#spk"/></svg>';
 const fillGems=root=>root.querySelectorAll('[data-gem]').forEach(g=>{if(!g.innerHTML)g.innerHTML=GEM});
 fillGems(document);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const rail=document.querySelector('.rail'),chap=document.querySelector('.chap'),secs=[...document.querySelectorAll('[data-ch]')];
-const onS=()=>{const h=document.documentElement.scrollHeight-innerHeight;rail.style.transform=`scaleX(${h>0?scrollY/h:0})`;
-  let cur=null;for(const s of secs){if(s.getBoundingClientRect().top<innerHeight*.4)cur=s}
-  if(cur&&scrollY>innerHeight*.7){chap.textContent=cur.dataset.ch;chap.classList.add('on')}else chap.classList.remove('on')};
-addEventListener('scroll',onS,{passive:true});onS();
-const PATH=['Home','Payments','Transfers','Beneficiaries','Add new','Bank & IBAN','Nickname','OTP','Back to Transfers','Amount','Confirm'];
-const mp=document.getElementById('mpath');PATH.forEach((p,i)=>{if(i)mp.insertAdjacentHTML('beforeend','<span class="ar">›</span>');mp.insertAdjacentHTML('beforeend',`<span class="st">${p}</span>`)});
-const sts=[...mp.querySelectorAll('.st')],mc=document.getElementById('mcount'),ms=document.getElementById('msay'),sc=document.getElementById('scount');
-const SAY='"Send 500 dirhams to Sarah."';let mz=false,mzRun=false;const wait=t=>new Promise(r=>setTimeout(r,t));
-new IntersectionObserver(es=>es.forEach(e=>{mz=e.isIntersecting;if(mz&&!mzRun)runMaze()}),{threshold:.4}).observe(document.getElementById('maze'));
-async function runMaze(){mzRun=true;while(mz){sts.forEach(s=>s.classList.remove('on'));mc.textContent=0;sc.textContent=0;ms.innerHTML='<span class="c"></span>';await wait(600);
-  let si=0;const tt=setInterval(()=>{if(si<SAY.length)ms.innerHTML=SAY.slice(0,++si)+'<span class="c"></span>';else{sc.textContent=1;clearInterval(tt)}},55);
-  for(let i=0;i<sts.length;i++){sts[i].classList.add('on');mc.textContent=i+1;await wait(RM?0:480)}await wait(3400)}mzRun=false}
+
+/* split words */
+const split=el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="wd2">${w}</span>`).join(' ')};
+document.querySelectorAll('.ph1 p,.sr').forEach(split);
+
+/* intro */
+const intro=document.getElementById('intro'),phs=[...intro.querySelectorAll('.ph1')],wm=intro.querySelector('.wm'),cue=intro.querySelector('.cue');
+const prog=document.querySelector('.prog');
+function secP(el){const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+function onIntro(){const p=secP(intro);const seg=.24;
+  phs.forEach((ph,i)=>{const a=i*seg,b=a+seg,ws=[...ph.querySelectorAll('.wd2')];const local=(p-a)/(seg*.6);
+    ws.forEach((w,k)=>w.classList.toggle('on',local>k/ws.length&&p<b));ph.classList.toggle('out',p>=b)});
+  wm.classList.toggle('on',p>.74);cue.style.opacity=p>.05?0:1}
+
+/* enters: particles */
+const ent=document.getElementById('enter'),cv=document.getElementById('pc'),cx=cv.getContext('2d'),eicon=document.getElementById('eicon'),ename=document.getElementById('ename');
+let P=[],W=0,H=0;
+function initP(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;P=[];const n=innerWidth<700?500:1100,s=Math.min(W,H)*.0042;
+  for(let i=0;i<n;i++){let tx,ty;for(;;){const u=Math.random()*2-1,v=Math.random()*2-1;if(Math.abs(u)+Math.abs(v)*.66<=.66*1){tx=u;ty=v;break}}
+    P.push({sx:Math.random()*W,sy:Math.random()*H,tx:W/2+tx*40*s,ty:H/2+ty*58*s,r:(Math.random()*1.6+.4)*devicePixelRatio,c:Math.random()<.18?'126,240,181':'190,175,255',d:Math.random()})}}
+function drawP(p){cx.clearRect(0,0,W,H);const k=Math.min(1,Math.max(0,(p-.08)/.5)),e=1-Math.pow(1-k,3),fade=p>.55?Math.max(0,1-(p-.55)/.12):1;
+  for(const q of P){const kk=Math.min(1,Math.max(0,e*1.15-q.d*.15));const x=q.sx+(q.tx-q.sx)*kk,y=q.sy+(q.ty-q.sy)*kk;
+    cx.fillStyle=`rgba(${q.c},${(.35+.65*kk)*fade})`;cx.beginPath();cx.arc(x,y,q.r,0,7);cx.fill()}
+  const ip=Math.min(1,Math.max(0,(p-.52)/.14));eicon.style.opacity=ip;eicon.style.transform=`scale(${.7+.3*ip}) translateY(${-40*Math.max(0,(p-.7)/.2)}px)`;
+  ename.style.opacity=Math.min(1,Math.max(0,(p-.7)/.12))}
+initP();addEventListener('resize',initP);
+
+/* flow tree lines */
+const tree=document.getElementById('tree'),tl=document.getElementById('treeln');
+function drawTree(){tl.innerHTML='';const tr=tree.getBoundingClientRect();const get=id=>tree.querySelector(`[data-id="${id}"]`);
+  tree.querySelectorAll('[data-p]').forEach(n=>{const p=get(n.dataset.p),a=p.getBoundingClientRect(),b=n.getBoundingClientRect();
+    const x1=a.right-tr.left,y1=a.top+a.height/2-tr.top,x2=b.left-tr.left,y2=b.top+b.height/2-tr.top,mx=(x1+x2)/2;
+    const d=`M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;const pa=document.createElementNS('http://www.w3.org/2000/svg','path');pa.setAttribute('d',d);tl.append(pa);const L=pa.getTotalLength();pa.style.setProperty('--l',L)})}
+drawTree();addEventListener('resize',drawTree);
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tree.classList.add('on')}),{threshold:.3}).observe(tree);
+
+/* process cycle */
+const pc=[...document.querySelectorAll('#proc div')];let pi=0;setInterval(()=>{pc.forEach((d,i)=>d.classList.toggle('on',i===pi));pi=(pi+1)%pc.length},1400);
+
+/* swatches */
+const swr=document.getElementById('swr');swr.addEventListener('click',e=>{const i=e.target.closest('i');if(!i)return;swr.querySelectorAll('i').forEach(x=>x.classList.remove('on'));i.classList.add('on');document.getElementById('swh').textContent=i.dataset.h;document.getElementById('swn').textContent=i.dataset.n});
+
+/* scroll-lit closing */
+const sr=document.getElementById('closing'),srw=[...sr.querySelectorAll('.wd2')];
+function onSR(){const r=sr.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.6)));const n=Math.round(p*srw.length);srw.forEach((w,i)=>w.classList.toggle('lit',i<n))}
+
+/* cluster parallax */
+const its=[...document.querySelectorAll('.cluster .it,.row3>.dev')];
+function onPar(){its.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const c=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform=`translateY(${c*(i%2?-40:30)}px)`})}
+
+let tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;onIntro();drawP(secP(ent));onSR();if(!RM)onPar();const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${scrollY/h})`})}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ===== live phone engine ===== */
 const I={check:'<svg viewBox="0 0 24 24" fill="none" stroke="#7ef0b5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
