@@ -177,7 +177,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
 /* ===== 1. cinematic intro ===== */
-#intro{height:420vh;position:relative;background:var(--b0)}
+#intro{height:100vh;position:relative;background:var(--b0)}
 #intro .st{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
 #intro .amb{position:absolute;inset:-10%;background:url(assets/case-assist/home_hero.webp) center/cover;filter:blur(60px) saturate(1.3);opacity:.5;transform:scale(1.1)}
 #intro .shade{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(7,8,26,.35),rgba(7,8,26,.92) 80%)}
@@ -376,6 +376,97 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
 .back svg{width:18px;height:18px}
 .prog{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,#8a78ea,#7ef0b5);z-index:61}
 
+
+/* ---- content blocks ---- */
+.glass{border-radius:24px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.light .glass{background:rgba(255,255,255,.66);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 30px 60px -40px rgba(31,47,103,.35)}
+.lede2{margin-top:22px;font-size:19px;line-height:1.55;color:rgba(255,255,255,.65);max-width:34em}
+.light .lede2{color:rgba(20,22,58,.62)}
+.race{margin-top:56px;padding:6px 32px}
+.race .lane{display:grid;grid-template-columns:120px minmax(0,1fr) 80px;gap:20px;align-items:center;padding:28px 0}
+.race .lane+.lane{border-top:1px solid rgba(255,255,255,.08)}
+.race .who{font-size:13px;color:rgba(255,255,255,.45)}
+.race .path{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
+.race .st{padding:7px 11px;border-radius:99px;font-size:13px;color:rgba(255,255,255,.28);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:all .3s}
+.race .st.on{background:rgba(229,72,77,.14);color:#ffc9c9;box-shadow:inset 0 0 0 1px rgba(229,72,77,.4)}
+.race .ar{color:rgba(255,255,255,.2);font-size:12px}
+.race .ct{text-align:right;font-weight:300;font-size:52px;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.race .say{font-weight:400;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em}
+.race .say .c{display:inline-block;width:2px;height:.9em;background:#c9c1ff;vertical-align:-.1em;margin-left:2px;animation:blink 1s steps(1) infinite}
+.race .lane:last-of-type .ct{color:var(--mint)}
+.race .rn{padding:14px 0 18px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:rgba(255,255,255,.35)}
+.lessons{margin-top:56px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.lesson{display:flex;flex-direction:column;overflow:hidden}
+.lesson .q{padding:30px 30px 24px;flex:1}
+.lesson .q small{font-size:12px;color:rgba(255,255,255,.4)}
+.lesson .q p{margin-top:12px;font-weight:400;font-size:22px;line-height:1.3;letter-spacing:-.015em}
+.lesson .q cite{display:block;margin-top:14px;font-size:12px;font-style:normal;color:rgba(255,255,255,.4)}
+.lesson .a{padding:20px 30px 24px;display:flex;gap:14px;align-items:flex-start;background:rgba(138,120,234,.1);box-shadow:inset 0 1px 0 rgba(138,120,234,.25)}
+.lesson .a p{font-size:15px;line-height:1.5;color:rgba(255,255,255,.8)}
+.lesson .a b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c9c1ff;margin-bottom:5px;font-weight:600}
+.cast{margin-top:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cast>div{padding:0!important;overflow:hidden;display:flex;flex-direction:column}
+.cast .tm{border-radius:0!important;padding:20px 24px;display:flex;justify-content:space-between;align-items:baseline;background:linear-gradient(140deg,#8a78ea,#3a3aa8 70%,#1f2f67);color:#fff}
+.cast .tm b{margin:0!important;font-weight:300!important;font-size:30px!important;letter-spacing:-.03em}
+.cast .tm span{font-size:12px;opacity:.7}
+.cast .bd{background:none!important;box-shadow:none!important;border-radius:0!important;padding:22px 24px 26px;display:flex;flex-direction:column;gap:14px}
+.cast .nm{font-weight:500;font-size:22px;letter-spacing:-.02em}
+.cast .nm small{display:block;margin-top:4px;font-size:13px;font-weight:400;color:rgba(20,22,58,.5)}
+.cast dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,22,58,.42);margin-bottom:4px;font-weight:600}
+.cast dd{font-size:14.5px;line-height:1.5;color:rgba(20,22,58,.78)}
+.fine2{margin-top:14px;font-size:12px;color:rgba(20,22,58,.42)}
+.scriptx{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+.scriptx .pg{padding:30px 34px}
+.scriptx .ph{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.4);padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.scriptx .ln{display:grid;grid-template-columns:64px minmax(0,1fr) 200px;gap:16px;padding:15px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:15.5px;line-height:1.5}
+.scriptx .ln:last-child{border-bottom:0}
+.scriptx .ln b{font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.35);padding-top:4px;font-weight:600}
+.scriptx .ln.m b{color:#c9c1ff}
+.scriptx .ln em{font-style:normal;color:rgba(255,255,255,.4)}
+.scriptx .ln .nt{font-size:13px;line-height:1.4;color:var(--mint);padding-top:2px}
+.scriptx .dg{padding:28px}
+.scriptx .dg h4{font-weight:500;font-size:20px;letter-spacing:-.015em}
+.scriptx .dg ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.scriptx .dg li{font-size:14px;line-height:1.5;color:rgba(255,255,255,.7);padding-left:18px;position:relative}
+.scriptx .dg li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--mint)}
+.when2{margin-bottom:26px}
+.flowx{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.flowx .stx{padding:30px}
+.flowx h4{font-weight:500;font-size:20px;letter-spacing:-.015em;margin-bottom:14px}
+.steps2{counter-reset:s}
+.steps2 li{list-style:none;display:grid;grid-template-columns:34px minmax(0,1fr);padding:14px 14px;margin:0 -14px;border-radius:14px;opacity:.38;transition:opacity .4s,background .4s}
+.steps2 li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-size:12px;padding-top:4px;opacity:.6}
+.steps2 li b{display:block;font-size:16px;font-weight:600}
+.steps2 li span{grid-column:2;display:block;margin-top:3px;font-size:14.5px;line-height:1.5;opacity:.75}
+.steps2 li.on{opacity:1;background:rgba(138,120,234,.14)}
+.steps2 li.done{opacity:.6}
+.light .steps2 li.on{background:rgba(89,82,193,.1)}
+.decs{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.decs div{padding:16px 18px;border-radius:16px;background:rgba(126,240,181,.06);box-shadow:inset 0 0 0 1px rgba(126,240,181,.18);font-size:13.5px;line-height:1.5}
+.decs small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);margin-bottom:5px;font-weight:600}
+.light .decs div{background:rgba(47,143,99,.07);box-shadow:inset 0 0 0 1px rgba(47,143,99,.2)}
+.light .decs small{color:#2f8f63}
+.flowx .phx{position:sticky;top:90px;display:grid;justify-items:center;gap:16px}
+.impt{margin-top:46px;overflow:hidden}
+.impt .r{display:grid;grid-template-columns:1fr 1.1fr 1fr;padding:20px 28px;gap:14px;align-items:baseline}
+.impt .r+.r{border-top:1px solid rgba(20,22,58,.07)}
+.impt .h{font-size:12px;color:rgba(20,22,58,.45);padding:14px 28px}
+.impt .r span{font-size:15px;color:rgba(20,22,58,.7)}
+.impt .r b{font-weight:500;font-size:22px;letter-spacing:-.02em;color:#3a35a0}
+.impt .r em{font-style:normal;font-size:15px;color:rgba(20,22,58,.45)}
+.measure2{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.measure2 div{padding:20px 22px;font-size:15px;line-height:1.4}
+.measure2 small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,22,58,.42);margin-bottom:6px;font-weight:600}
+.tone2{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+@media (max-width:900px){.flowx{grid-template-columns:1fr}.flowx .phx{position:relative;top:0;order:-1}.scriptx{grid-template-columns:1fr}}
+@media (max-width:760px){
+ .race{padding:4px 18px}.race .lane{grid-template-columns:1fr 50px;gap:10px}.race .who{grid-column:1/-1}.race .ct{font-size:38px}
+ .lessons,.decs,.measure2{grid-template-columns:1fr}
+ .scriptx .ln{grid-template-columns:52px 1fr}.scriptx .ln .nt{grid-column:2}.scriptx .pg{padding:22px}
+ .impt .r{grid-template-columns:1fr 1fr;padding:16px 18px}.impt .r span{grid-column:1/-1}.impt .h{display:none}
+ .ba span{white-space:normal}
+}
+
 @media (max-width:1000px){
   .cluster .it:nth-child(n+4){display:none}
   .ds{grid-template-columns:repeat(2,1fr)}
@@ -455,10 +546,11 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
       <div class="tags rv dl1"><span class="tag">UI Design</span><span class="tag">UX Design</span><span class="tag">Conversation design</span><span class="tag">Motion</span><span class="tag">Prototype</span></div>
     </div>
     <div class="cast">
-      <div class="rv"><small>8:40 am</small><b>Saif, 34</b><p>Pays friends back between meetings. Hates adding beneficiaries.</p></div>
-      <div class="rv dl1"><small>1:15 pm</small><b>Priya, 27</b><p>New to the UAE. Needs her first credit card, not fifteen.</p></div>
-      <div class="rv dl2"><small>4:00 pm</small><b>Khalid, 52</b><p>Runs a warehouse. Hands busy, eyes tired of small text.</p></div>
+      <div class="glass rv"><div class="tm"><b>8:40 am</b><span>and 7:45 pm</span></div><div class="bd"><div class="nm">Saif, 34<small>Project manager, Dubai</small></div><dl><dt>Needs</dt><dd>To pay people back in seconds, between meetings.</dd></dl><dl><dt>Gets stuck on</dt><dd>Adding a new beneficiary before he can pay anyone.</dd></dl></div></div>
+      <div class="glass rv dl1"><div class="tm"><b>1:15 pm</b><span>lunch break</span></div><div class="bd"><div class="nm">Priya, 27<small>Marketing executive, new to the UAE</small></div><dl><dt>Needs</dt><dd>Her first UAE credit card, one that suits how she spends.</dd></dl><dl><dt>Gets stuck on</dt><dd>Comparing a dozen cards and a long fee table.</dd></dl></div></div>
+      <div class="glass rv dl2"><div class="tm"><b>4:00 pm</b><span>at work</span></div><div class="bd"><div class="nm">Khalid, 52<small>Runs a trading business, Sharjah</small></div><dl><dt>Needs</dt><dd>To check his money while his hands are busy.</dd></dl><dl><dt>Gets stuck on</dt><dd>Small text, and menus inside menus.</dd></dl></div></div>
     </div>
+    <p class="fine2 rv">Proto-personas, built from desk research and the pitch brief rather than interviews.</p>
   </div>
 </section>
 
@@ -470,6 +562,35 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     <div><div class="ic rv"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><span class="k rv">11 steps</span><h3 class="rv" style="opacity:.5">Just asking? <span>Not yet.</span></h3><p class="rv">Paying someone new still means a menu path of about 11 steps.</p></div>
   </div>
   <div class="wx" style="padding-bottom:26px;font-size:11px;color:rgba(255,255,255,.4)">Sources: Arthur D. Little, UAE banking survey 2025 · Capco UAE retail banking survey · 11 steps is a typical example, not a measurement.</div>
+</section>
+
+
+<!-- PROBLEM RACE -->
+<section class="board dark tex">
+  <div class="wx">
+    <span class="chp rv"><i>02</i><b>The problem</b></span>
+    <h2 class="disp d2 rv" style="margin-top:34px"><span class="dm" style="display:block;font-size:.6em">Banking apps make you</span><span class="gr">hunt for the menu.</span></h2>
+    <p class="lede2 rv">Saif wants to pay his friend Sarah back. He knows exactly what he wants. The app makes him find it first.</p>
+    <div class="glass race rv" id="maze">
+      <div class="lane"><span class="who">A usual app</span><span class="path" id="mpath"></span><span class="ct" id="mcount">0</span></div>
+      <div class="lane"><span class="who">With Maya</span><span class="say" id="msay"><span class="c"></span></span><span class="ct" id="scount">0</span></div>
+      <p class="rn">Steps to pay someone new in a typical menu-based app. An example, not a measurement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="board dark" style="padding-top:40px">
+  <div class="wx">
+    <h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Most chatbots fail</span><span class="gr">the same way.</span></h2>
+    <p class="lede2 rv">Before designing anything, I read what teams who build assistants have learned. Four findings shaped Maya directly.</p>
+    <div class="lessons">
+      <div class="glass lesson rv"><div class="q"><small>Lesson 1</small><p>Bots work when you follow their script, and break the moment you don't.</p><cite>Nielsen Norman Group</cite></div><div class="a"><span class="gem" data-gem></span><p><b>So Maya</b>accepts loose answers like "mostly shopping and food", and plans for detours like two people with the same name.</p></div></div>
+      <div class="glass lesson rv dl1"><div class="q"><small>Lesson 2</small><p>Confirm before anything that's hard to undo.</p><cite>Google, conversation design</cite></div><div class="a"><span class="gem" data-gem></span><p><b>So Maya</b>ends every payment on a summary card you read and approve.</p></div></div>
+      <div class="glass lesson rv"><div class="q"><small>Lesson 3</small><p>People need a way out of a conversation they didn't mean to start.</p><cite>Oracle Digital Assistant</cite></div><div class="a"><span class="gem" data-gem></span><p><b>So Maya</b>keeps Cancel and Skip on every step, with the classic menus one tap away.</p></div></div>
+      <div class="glass lesson rv dl1"><div class="q"><small>Lesson 4</small><p>If people don't know what a bot can do, they don't know what to ask.</p><cite>Shopify, conversational UI</cite></div><div class="a"><span class="gem" data-gem></span><p><b>So Maya</b>opens with three suggestions instead of an empty chat box.</p></div></div>
+    </div>
+  </div>
 </section>
 
 <!-- 5. ENTERS -->
@@ -522,6 +643,33 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
       <div><b>3</b><span>Break it:<br>edge cases first</span></div>
       <div><b>4</b><span>Design screens<br>in Figma</span></div>
       <div><b>5</b><span>Prototype<br>the motion</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SCRIPT -->
+<section class="board dark tex" style="padding-top:40px">
+  <div class="wx">
+    <h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Words first,</span><span class="gr">pixels last.</span></h2>
+    <p class="lede2 rv">Before drawing a screen, I wrote each conversation like a play, then tried to break it. The notes in green are the design decisions it produced.</p>
+    <div class="scriptx">
+      <div class="glass pg rv">
+        <div class="ph"><span>Script · Send money</span><span>Draft 3</span></div>
+        <div class="ln"><b>SAIF</b><span>Send 500 dirhams to Sarah.</span><span></span></div>
+        <div class="ln m"><b>MAYA</b><span>I found two Sarahs in your contacts. Which one should I send to?</span><span class="nt">Never guess who gets the money.</span></div>
+        <div class="ln"><b>SAIF</b><span>Sarah Wilson.</span><span></span></div>
+        <div class="ln m"><b>MAYA</b><span>Sarah Wilson isn't saved yet. I can pay her through Aani with her mobile number.</span><span class="nt">No dead end. Offer a way through.</span></div>
+        <div class="ln"><b>SAIF</b><span>Pay through Aani.</span><span></span></div>
+        <div class="ln m"><b>MAYA</b><span>Here's what I found. Please check before we go ahead. <em>[summary card]</em></span><span class="nt">A card, not a sentence.</span></div>
+        <div class="ln m"><b>MAYA</b><span>Done. AED 500 has been sent to Sarah Wilson.</span><span class="nt">Say what happened, in full.</span></div>
+      </div>
+      <div class="glass dg rv dl1"><h4>Four rules it gave me</h4><ul>
+        <li><b>Show, don't tell.</b> Answers come back as cards with real numbers.</li>
+        <li><b>Ask, don't guess.</b> One short question when anything is unclear.</li>
+        <li><b>Always a way out.</b> Cancel and Skip on every step.</li>
+        <li><b>Menus still exist.</b> The classic view is one tap away.</li>
+      </ul></div>
     </div>
   </div>
 </section>
@@ -591,7 +739,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
 <!-- 12. DESIGN SYSTEM -->
 <section class="board dark">
   <div class="wx">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap"><span class="chp rv"><i>02</i><b>Design System</b></span><p class="body rv" style="max-width:360px">Banking apps love loud blues and dense grids. Maya went the other way: one calm violet gradient, glass cards, a mint for "done", and numbers big enough to read.</p></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap"><span class="chp rv"><i>03</i><b>Design System</b></span><p class="body rv" style="max-width:360px">Banking apps love loud blues and dense grids. Maya went the other way: one calm violet gradient, glass cards, a mint for "done", and numbers big enough to read.</p></div>
     <div class="ds">
       <div class="dsc sw c2 rv"><small>Colors</small><div class="big"><span id="swh">#5952C1</span><b id="swn">Indigo</b></div><div class="swr" id="swr">
         <i style="background:#8a78ea" data-h="#8A78EA" data-n="Violet"></i><i class="on" style="background:#5952c1" data-h="#5952C1" data-n="Indigo"></i><i style="background:#1f2f67" data-h="#1F2F67" data-n="Deep navy"></i><i style="background:#1a2649" data-h="#1A2649" data-n="Night"></i><i style="background:#7ef0b5" data-h="#7EF0B5" data-n="Mint · success"></i><i style="background:rgba(255,255,255,.14)" data-h="White 12%" data-n="Glass"></i></div></div>
@@ -612,7 +760,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
 <!-- 13. THE APP -->
 <section class="board dark tex" style="padding-bottom:60px">
   <div class="wx" style="text-align:center">
-    <span class="chp rv"><i>03</i><b>The App</b></span>
+    <span class="chp rv"><i>04</i><b>The App</b></span>
     <h2 class="disp d1 rv" style="margin-top:40px"><span class="dm" style="font-size:.5em;display:block">First impressions</span><span class="gr">Matter</span></h2>
   </div>
 </section>
@@ -629,66 +777,61 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   </div>
 </section>
 
-<!-- SEND MONEY -->
+<!-- A DAY WITH MAYA -->
+<section class="board dark" style="padding-bottom:20px"><div class="wx" style="text-align:center"><h2 class="disp d1 rv"><span class="dm" style="font-size:.5em;display:block">A day</span><span class="gr">with Maya</span></h2><p class="lede2 rv" style="margin:22px auto 0">Four moments, three people. Each starts with what goes wrong today, then shows how Maya handles it.</p></div></section>
 <section class="board dark tex">
   <div class="wx">
-    <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Pay anyone.</span><span class="gr">Even unsaved.</span></h2><p class="body rv">Saif owes Sarah AED 500. She isn't saved. Maya finds her, offers Aani, and asks him to check.</p></div>
-    <div class="ba rv"><span><em>Before</em>Add beneficiary, IBAN, OTP, wait</span><span class="ok"><em>With Maya</em>"Send 500 dirhams to Sarah."</span></div>
-    <div class="cluster">
-      <div class="it"><span class="sc">4. Screen / <b>Which Sarah?</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_06.webp" alt="" loading="lazy"></div></div>
-      <div class="it"><span class="sc">5. Screen / <b>Not saved</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_08.webp" alt="" loading="lazy"></div></div>
-      <div class="it"><span class="sc">6. Screen / <b>Live</b></span><div class="lp" data-play="send" data-title="Payment to Sarah" style="--w:250px"></div></div>
-      <div class="it"><span class="sc">7. Screen / <b>Final check</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_16.webp" alt="" loading="lazy"></div></div>
-      <div class="it"><span class="sc">8. Screen / <b>Receipt</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_20.webp" alt="" loading="lazy"></div></div>
+    <p class="when2 rv"><span class="sc">8:40 am · <b>Saif, at his desk</b></span></p>
+    <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Pay anyone.</span><span class="gr">Even unsaved.</span></h2><p class="body rv">Saif owes Sarah AED 500 for concert tickets. She isn't saved in his bank app yet.</p></div>
+    <div class="ba rv"><span><em>Today</em>Register her first: bank details, IBAN, a code, sometimes a wait</span><span class="ok"><em>With Maya</em>"Send 500 dirhams to Sarah."</span></div>
+    <div class="flowx">
+      <div class="glass stx rv"><h4>How it works</h4><ol class="steps2" id="cap-send"><li><b>Say it in one sentence</b><span>Amount, currency and name are enough.</span></li><li><b>Two Sarahs, so Maya asks</b><span>She never guesses who gets your money.</span></li><li><b>Not saved? Pay with Aani</b><span>Aani is the UAE's instant payment system. It only needs a mobile number.</span></li><li><b>Check one card</b><span>Who, how much and from which account, in one place.</span></li><li><b>Face ID, then done</b><span>A receipt with a reference number, right in the chat.</span></li></ol><div class="decs"><div><small>Why ask</small>Paying the wrong Sarah can't be undone. One extra tap is worth it.</div><div><small>Why a card</small>A sentence is easy to misread. A card with the details isn't.</div></div></div>
+      <div class="phx"><div class="lp" data-play="send" data-cap="cap-send" data-title="Payment to Sarah" style="--w:290px"></div><span class="sc">Live prototype · synced with the steps</span></div>
     </div>
+    <div class="cluster"><div class="it"><span class="sc">1. Screen / <b>Which Sarah?</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_06.webp" alt="Which Sarah?" loading="lazy"></div></div><div class="it"><span class="sc">2. Screen / <b>Not saved yet</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_08.webp" alt="Not saved yet" loading="lazy"></div></div><div class="it"><span class="sc">3. Screen / <b>Here's what I found</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_12.webp" alt="Here's what I found" loading="lazy"></div></div><div class="it"><span class="sc">4. Screen / <b>Final check</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_16.webp" alt="Final check" loading="lazy"></div></div><div class="it"><span class="sc">5. Screen / <b>Receipt</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_20.webp" alt="Receipt" loading="lazy"></div></div></div>
   </div>
 </section>
-
-<!-- CARD FINDER -->
 <section class="board violet tex">
   <div class="wx">
-    <div class="fhead"><h2 class="disp d2 rv"><span style="display:block;font-size:.6em;color:rgba(255,255,255,.5)">Four questions.</span><span class="gr">One card.</span></h2><p class="body rv" style="color:rgba(255,255,255,.7)">Priya needs her first UAE card. Maya asks what matters, accepts a rough income, and explains her one match.</p></div>
-    <div class="ba rv"><span><em>Before</em>A wall of cards and a fee table</span><span class="ok"><em>With Maya</em>"Help me pick a credit card."</span></div>
-    <div class="cluster">
-      <div class="it"><span class="sc">9. Screen / <b>What matters</b></span><div class="dev"><img src="assets/case-assist/credit_card_06.webp" alt="" loading="lazy"></div></div>
-      <div class="it"><span class="sc">10. Screen / <b>Rough is fine</b></span><div class="dev"><img src="assets/case-assist/credit_card_18.webp" alt="" loading="lazy"></div></div>
-      <div class="it"><span class="sc">11. Screen / <b>Live</b></span><div class="lp" data-play="card" data-title="Credit card application" style="--w:250px"></div></div>
-      <div class="it"><span class="sc">12. Screen / <b>Matches</b></span><div class="dev"><img src="assets/case-assist/credit_card_23.webp" alt="" loading="lazy"></div></div>
-      <div class="it"><span class="sc">13. Screen / <b>Why this card</b></span><div class="dev"><img src="assets/case-assist/credit_card_30.webp" alt="" loading="lazy"></div></div>
+    <p class="when2 rv"><span class="sc">1:15 pm · <b>Priya, on her lunch break</b></span></p>
+    <div class="fhead"><h2 class="disp d2 rv"><span style="color:rgba(255,255,255,.5);display:block;font-size:.6em">Four questions.</span><span class="gr">One card.</span></h2><p class="body rv">Priya wants her first UAE credit card. She has twenty minutes and no idea where to start.</p></div>
+    <div class="ba rv"><span><em>Today</em>A wall of cards and a long fee table to compare alone</span><span class="ok"><em>With Maya</em>"Help me pick a credit card."</span></div>
+    <div class="flowx">
+      <div class="glass stx rv"><h4>How it works</h4><ol class="steps2" id="cap-card"><li><b>What matters most?</b><span>Tap a chip, or type in your own words.</span></li><li><b>Answer your way</b><span>"Mostly shopping and food" is a fine answer.</span></li><li><b>A rough guess is fine</b><span>Income is where people stop. Ranges and one kind line keep them going.</span></li><li><b>One match, with a reason</b><span>The reason points back to what she said.</span></li></ol><div class="decs"><div><small>Why ranges</small>Nobody knows their exact yearly income. Ranges take the pressure off.</div><div><small>Why one card</small>A clear pick with a reason beats a list to compare.</div></div></div>
+      <div class="phx"><div class="lp" data-play="card" data-cap="cap-card" data-title="Credit card application" style="--w:290px"></div><span class="sc">Live prototype · synced with the steps</span></div>
     </div>
+    <div class="cluster"><div class="it"><span class="sc">6. Screen / <b>What matters</b></span><div class="dev"><img src="assets/case-assist/credit_card_06.webp" alt="What matters" loading="lazy"></div></div><div class="it"><span class="sc">7. Screen / <b>Rough is fine</b></span><div class="dev"><img src="assets/case-assist/credit_card_18.webp" alt="Rough is fine" loading="lazy"></div></div><div class="it"><span class="sc">8. Screen / <b>Matches</b></span><div class="dev"><img src="assets/case-assist/credit_card_23.webp" alt="Matches" loading="lazy"></div></div><div class="it"><span class="sc">9. Screen / <b>Ask why</b></span><div class="dev"><img src="assets/case-assist/credit_card_27.webp" alt="Ask why" loading="lazy"></div></div><div class="it"><span class="sc">10. Screen / <b>The reason</b></span><div class="dev"><img src="assets/case-assist/credit_card_30.webp" alt="The reason" loading="lazy"></div></div></div>
   </div>
 </section>
-
-<!-- BILLS -->
-<section class="board light tex">
-  <div class="wx">
-    <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Lost it?</span><span class="gr">Blocked.</span></h2><p class="body rv">Saif pays his bill, then can't find his card. One message blocks it. Unblock sits on the same screen.</p></div>
-    <div class="ba rv"><span><em>Before</em>Settings › Cards › Block, call to unblock</span><span class="ok"><em>With Maya</em>"I lost my card, block it."</span></div>
-    <div class="cluster">
-      <div class="it"><span class="sc">14. Screen / <b>Bill</b></span><div class="dev"><img src="assets/case-assist/credit_card_billing_06.webp" alt="" loading="lazy"></div></div>
-      <div class="it"><span class="sc">15. Screen / <b>Live</b></span><div class="lp" data-play="bill" data-title="Credit card bill" style="--w:250px"></div></div>
-      <div class="it"><span class="sc">16. Screen / <b>Blocked</b></span><div class="dev"><img src="assets/case-assist/credit_card_billing_2_08.webp" alt="" loading="lazy"></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- VOICE -->
 <section class="board dark tex">
   <div class="wx">
-    <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Hands busy?</span><span class="gr">Just say it.</span></h2><p class="body rv">Khalid asks for his balance with his hands full. His words show in large type, and payments still need a confirm.</p></div>
-    <div class="cluster">
-      <div class="it"><span class="sc">17. Screen / <b>Balance</b></span><div class="dev"><img src="assets/case-assist/account_summary_14.webp" alt="" loading="lazy"></div></div>
-      <div class="it"><span class="sc">18. Screen / <b>Live</b></span><div class="lp" data-play="voice" data-title="Account balance" style="--w:250px"></div></div>
-      <div class="it"><span class="sc">19. Screen / <b>Change of plan</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_29.webp" alt="" loading="lazy"></div></div>
+    <p class="when2 rv"><span class="sc">4:00 pm · <b>Khalid, at his warehouse</b></span></p>
+    <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Hands busy?</span><span class="gr">Just say it.</span></h2><p class="body rv">A supplier wants paying. Khalid's hands are full, and he needs to know his balance now.</p></div>
+    <div class="ba rv"><span><em>Today</em>Put the boxes down, unlock, log in, find the account, squint</span><span class="ok"><em>With Maya</em>"What's my balance?"</span></div>
+    <div class="flowx">
+      <div class="glass stx rv"><h4>How it works</h4><ol class="steps2" id="cap-voice"><li><b>Tap and talk</b><span>Rings pulse to show Maya is listening.</span></li><li><b>See your own words</b><span>Large type makes a mishearing easy to catch.</span></li><li><b>Same cards as chat</b><span>Payments still need a check and a confirm. Voice never skips that.</span></li></ol><div class="decs"><div><small>Why show the words</small>Speech gets misheard. Seeing it lets Khalid fix it before Maya acts.</div><div><small>Why still confirm</small>Voice changes how you ask, not how safely you pay.</div></div></div>
+      <div class="phx"><div class="lp" data-play="voice" data-cap="cap-voice" data-title="Account balance" style="--w:290px"></div><span class="sc">Live prototype · synced with the steps</span></div>
     </div>
+    <div class="cluster"><div class="it"><span class="sc">11. Screen / <b>Balance</b></span><div class="dev"><img src="assets/case-assist/account_summary_14.webp" alt="Balance" loading="lazy"></div></div><div class="it"><span class="sc">12. Screen / <b>Two Sarahs, by voice</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_26.webp" alt="Two Sarahs, by voice" loading="lazy"></div></div><div class="it"><span class="sc">13. Screen / <b>Change of plan</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_29.webp" alt="Change of plan" loading="lazy"></div></div></div>
   </div>
 </section>
-
+<section class="board light tex">
+  <div class="wx">
+    <p class="when2 rv"><span class="sc">7:45 pm · <b>Saif, at the mall</b></span></p>
+    <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Lost it?</span><span class="gr">Blocked.</span></h2><p class="body rv">Saif pays his card bill. Ten minutes later, he can't find the card.</p></div>
+    <div class="ba rv"><span><em>Today</em>Block is buried in settings, and unblocking often means a phone call</span><span class="ok"><em>With Maya</em>"I lost my card, block it."</span></div>
+    <div class="flowx">
+      <div class="glass stx rv"><h4>How it works</h4><ol class="steps2" id="cap-bill"><li><b>Ask for the bill</b><span>Amount, due date and minimum, on one card.</span></li><li><b>Choose how much</b><span>Full, minimum or another amount.</span></li><li><b>Paid, with a receipt</b><span>And a reference number.</span></li><li><b>Lost it? Block it</b><span>One message locks the card.</span></li><li><b>Found it? Unblock</b><span>One tap, on the same screen.</span></li></ol><div class="decs"><div><small>Why easy undo</small>People block in a panic. If undo is hard, they hesitate to block at all.</div><div><small>Why no extra check</small>Blocking protects money, so it's instant. Paying moves money, so it gets a check.</div></div></div>
+      <div class="phx"><div class="lp" data-play="bill" data-cap="cap-bill" data-title="Credit card bill" style="--w:290px"></div><span class="sc">Live prototype · synced with the steps</span></div>
+    </div>
+    <div class="cluster"><div class="it"><span class="sc">14. Screen / <b>Bill</b></span><div class="dev"><img src="assets/case-assist/credit_card_billing_06.webp" alt="Bill" loading="lazy"></div></div><div class="it"><span class="sc">15. Screen / <b>Paid</b></span><div class="dev"><img src="assets/case-assist/credit_card_billing_11.webp" alt="Paid" loading="lazy"></div></div><div class="it"><span class="sc">16. Screen / <b>Blocked</b></span><div class="dev"><img src="assets/case-assist/credit_card_billing_2_08.webp" alt="Blocked" loading="lazy"></div></div></div>
+  </div>
+</section>
 <!-- EDGE -->
 <section class="board dark">
   <div class="wx">
     <h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Right down to</span><span class="gr">the awkward moments.</span></h2>
-    <p class="body rv" style="margin-top:20px">I designed these before the happy path. They decide whether a chat feels smart or dangerous.</p>
+    <p class="body rv" style="margin-top:20px">I designed these before the happy path. In a chat, the words are the interface, so every line was written like a button. They decide whether a chat feels smart or dangerous.</p>
     <div class="edges3">
       <figure class="rv"><img src="assets/case-assist/crops/sarahs.webp" alt="Two Sarahs" loading="lazy"><figcaption><span class="sc">Ambiguity</span><b>Two people, one name</b><p>Both shown, each labelled. One tap to choose.</p></figcaption></figure>
       <figure class="rv dl1"><img src="assets/case-assist/crops/income.webp" alt="Income ranges" loading="lazy"><figcaption><span class="sc">Hesitation</span><b>A question people avoid</b><p>Ranges, plus "a rough estimate is fine".</p></figcaption></figure>
@@ -696,21 +839,36 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     </div>
     <div class="words4">
       <div class="rv"><s>ERROR: Beneficiary not found</s><i>→</i><b>"Sarah Wilson isn't saved yet. Want me to add her?"</b></div>
+      <div class="rv"><s>Field required: Annual income</s><i>→</i><b>"A rough estimate is totally fine."</b></div>
       <div class="rv"><s>Please wait…</s><i>→</i><b>"Checking Aani for Sarah's details…"</b></div>
       <div class="rv"><s>Transaction successful</s><i>→</i><b>"Done. AED 500 sent to Sarah Wilson."</b></div>
     </div>
+    <div class="tone2 rv"><span class="sc"><b>Short version first</b></span><span class="sc"><b>Say what's happening</b></span><span class="sc"><b>Never blame the user</b></span><span class="sc"><b>Always offer a next step</b></span></div>
   </div>
 </section>
 
 <!-- 14. RESULTS -->
 <section class="board light tex">
   <div class="wx">
-    <div style="text-align:center"><span class="chp rv"><i>04</i><b>Results</b></span></div>
+    <div style="text-align:center"><span class="chp rv"><i>05</i><b>Results</b></span></div>
     <div class="res">
       <div class="rv"><h4><span class="dm">Real</span> <b>flows.</b></h4><div class="n gr">5</div><p>end-to-end journeys designed</p><small>home, payments, cards, bills, voice</small></div>
       <div class="rv dl1"><h4><span class="dm">Real</span> <b>speed.</b></h4><div class="n gr">1+3</div><p>one sentence, three taps to pay</p><small>vs. about 11 menu steps</small></div>
       <div class="rv dl2"><h4><span class="dm">Real</span> <b>outcome.</b></h4><div class="n gr" style="font-size:clamp(40px,4.4vw,64px);padding:10px 0">Projects won</div><p>multiple clients signed on the concept</p><small>pitched to banks in the region</small></div>
     </div>
+    <div class="glass impt rv">
+      <div class="r h"><span>Task</span><span>With Maya</span><span>Typical app</span></div>
+      <div class="r"><span>Pay someone new</span><b>1 sentence + 3 taps</b><em>About 11 steps</em></div>
+      <div class="r"><span>Choose a credit card</span><b>4 questions</b><em>Compare the catalogue</em></div>
+      <div class="r"><span>Unblock a found card</span><b>1 tap</b><em>Often a phone call</em></div>
+    </div>
+    <div class="measure2">
+      <div class="glass rv"><small>Next, measure</small>Time to finish a payment</div>
+      <div class="glass rv dl1"><small>Next, measure</small>Tasks done without a menu</div>
+      <div class="glass rv dl2"><small>Next, measure</small>Edits and cancels at the check card</div>
+      <div class="glass rv dl3"><small>Next, measure</small>"I knew what would happen" rating</div>
+    </div>
+    <p class="fine2 rv">Counts come from the prototype. The typical-app column is an example, not a benchmark. Maya hasn't launched to customers, so there's no live usage data yet.</p>
   </div>
 </section>
 <section class="board dark tex">
@@ -720,7 +878,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
 <!-- 15. LEARNINGS -->
 <section class="board dark" style="padding-top:40px">
   <div class="wx">
-    <span class="chp rv"><i>05</i><b>What I learned</b></span>
+    <span class="chp rv"><i>06</i><b>What I learned</b></span>
     <div class="learn3">
       <div class="rv"><span>01</span><b>Write the chat before the screens.</b><p>The script showed which moments needed a card, a question, or nothing at all.</p></div>
       <div class="rv dl1"><span>02</span><b>Edge cases are the product.</b><p>Two Sarahs taught me more than ten happy paths.</p></div>
@@ -765,10 +923,22 @@ document.querySelectorAll('.ph1 p,.sr').forEach(split);
 const intro=document.getElementById('intro'),phs=[...intro.querySelectorAll('.ph1')],wm=intro.querySelector('.wm'),cue=intro.querySelector('.cue');
 const prog=document.querySelector('.prog');
 function secP(el){const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
-function onIntro(){const p=secP(intro);const seg=.24;
-  phs.forEach((ph,i)=>{const a=i*seg,b=a+seg,ws=[...ph.querySelectorAll('.wd2')];const local=(p-a)/(seg*.6);
-    ws.forEach((w,k)=>w.classList.toggle('on',local>k/ws.length&&p<b));ph.classList.toggle('out',p>=b)});
-  wm.classList.toggle('on',p>.74);cue.style.opacity=p>.05?0:1}
+const zz=t=>new Promise(r=>setTimeout(r,t));
+async function playIntro(){if(RM){phs.forEach(p=>p.classList.add('out'));wm.classList.add('on');return}
+  await zz(700);
+  for(const ph of phs){const ws=[...ph.querySelectorAll('.wd2')];for(const w of ws){w.classList.add('on');await zz(85)}await zz(650);ph.classList.add('out');await zz(380)}
+  wm.classList.add('on');await zz(900);cue.style.opacity=1}
+cue.style.opacity=0;playIntro();
+
+
+const PATH=['Home','Payments','Transfers','Beneficiaries','Add new','Bank & IBAN','Nickname','OTP','Back to Transfers','Amount','Confirm'];
+const mp=document.getElementById('mpath');PATH.forEach((p,i)=>{if(i)mp.insertAdjacentHTML('beforeend','<span class="ar">›</span>');mp.insertAdjacentHTML('beforeend',`<span class="st">${p}</span>`)});
+const sts=[...mp.querySelectorAll('.st')],mc=document.getElementById('mcount'),ms=document.getElementById('msay'),sc=document.getElementById('scount');
+const SAY='"Send 500 dirhams to Sarah."';let mz=false,mzRun=false;
+new IntersectionObserver(es=>es.forEach(e=>{mz=e.isIntersecting;if(mz&&!mzRun)runMaze()}),{threshold:.4}).observe(document.getElementById('maze'));
+async function runMaze(){mzRun=true;while(mz){sts.forEach(s=>s.classList.remove('on'));mc.textContent=0;sc.textContent=0;ms.innerHTML='<span class="c"></span>';await zz(600);
+  let si=0;const tt=setInterval(()=>{if(si<SAY.length)ms.innerHTML=SAY.slice(0,++si)+'<span class="c"></span>';else{sc.textContent=1;clearInterval(tt)}},55);
+  for(let i=0;i<sts.length;i++){sts[i].classList.add('on');mc.textContent=i+1;await zz(RM?0:480)}await zz(3400)}mzRun=false}
 
 /* enters: particles */
 const ent=document.getElementById('enter'),cv=document.getElementById('pc'),cx=cv.getContext('2d'),eicon=document.getElementById('eicon'),ename=document.getElementById('ename');
@@ -806,7 +976,7 @@ function onSR(){const r=sr.getBoundingClientRect();const p=Math.min(1,Math.max(0
 const its=[...document.querySelectorAll('.cluster .it,.row3>.dev')];
 function onPar(){its.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const c=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform=`translateY(${c*(i%2?-40:30)}px)`})}
 
-let tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;onIntro();drawP(secP(ent));onSR();if(!RM)onPar();const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${scrollY/h})`})}
+let tick=false;function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;drawP(secP(ent));onSR();if(!RM)onPar();const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${scrollY/h})`})}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* ===== live phone engine ===== */
