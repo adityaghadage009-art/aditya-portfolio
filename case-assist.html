@@ -15,9 +15,9 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
 .cur,.cur-dot{mix-blend-mode:difference}
 .wx{max-width:1200px;margin:0 auto;padding:0 32px;position:relative}
 .board{position:relative;overflow:hidden;padding:150px 0}
-.board.light{background:radial-gradient(90% 70% at 50% 0%,#ffffff 0%,var(--lt) 55%,#e3e0f6 100%);color:var(--ink2)}
-.board.dark{background:radial-gradient(70% 60% at 50% 0%,rgba(89,82,193,.28),transparent 70%),var(--b0)}
-.board.violet{background:radial-gradient(80% 90% at 20% 10%,#8a78ea 0%,#5952c1 35%,#1f2f67 75%,#0d1030 100%)}
+.board.light{background:radial-gradient(70% 55% at 50% 38%,rgba(255,255,255,.95),rgba(255,255,255,0) 72%),#ebe9f7;color:var(--ink2)}
+.board.dark{background:radial-gradient(60% 45% at 50% 50%,rgba(89,82,193,.18),transparent 70%),var(--b0)}
+.board.violet{background:radial-gradient(65% 55% at 30% 40%,rgba(138,120,234,.85),rgba(89,82,193,.45) 45%,rgba(19,23,74,0) 78%),radial-gradient(50% 50% at 85% 70%,rgba(89,82,193,.5),rgba(19,23,74,0) 70%),#13174a}
 .tex::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.3px) 0 0/6px 6px;mix-blend-mode:overlay}
 .light.tex::after{background:radial-gradient(rgba(20,22,58,.06) 1px,transparent 1.3px) 0 0/6px 6px}
 /* type */
@@ -229,7 +229,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
 .cols3 small{position:absolute;bottom:24px;left:0;right:0;font-size:11px;color:rgba(255,255,255,.35)}
 
 /* ===== 5. enters ===== */
-#enter{height:280vh;position:relative;background:#000}
+#enter{height:280vh;position:relative;background:var(--b0)}
 #enter .st{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
 #enter canvas{position:absolute;inset:0;width:100%;height:100%}
 #enter .tx{position:absolute;top:12vh;left:0;right:0;text-align:center;font-weight:300;font-size:clamp(40px,5vw,72px);letter-spacing:-.04em;color:rgba(255,255,255,.25)}
@@ -467,6 +467,36 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
  .ba span{white-space:normal}
 }
 
+
+/* section blends */
+.blend::before{content:"";position:absolute;left:0;right:0;top:0;height:360px;background:linear-gradient(180deg,var(--pc) 0%,color-mix(in srgb,var(--pc) 55%,#4b43b3) 26%,color-mix(in srgb,#4b43b3 38%,transparent) 55%,transparent 100%);pointer-events:none;z-index:0}
+.blend>*{position:relative;z-index:1}
+/* friction -> fix */
+.fx2{margin-top:60px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:48px;align-items:center}
+.fxl{list-style:none;display:flex;flex-direction:column;gap:6px}
+.fxl li{display:grid;grid-template-columns:34px 1fr;padding:16px 18px;border-radius:18px;cursor:pointer;opacity:.45;transition:opacity .4s,background .4s,box-shadow .4s;position:relative;overflow:hidden}
+.fxl li:hover{opacity:.8}
+.fxl li.on{opacity:1;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.fxl li::after{content:"";position:absolute;left:52px;right:18px;bottom:0;height:2px;background:var(--mint);transform:scaleX(0);transform-origin:left}
+.fxl li.on::after{animation:fxp 4.6s linear forwards}
+@keyframes fxp{to{transform:scaleX(1)}}
+.fxl i{font-style:normal;font-size:12px;opacity:.55;padding-top:3px}
+.fxl s{display:block;font-size:13px;color:#ffb9b9;text-decoration-color:rgba(255,185,185,.55)}
+.fxl b{display:block;margin-top:4px;font-weight:500;font-size:19px;letter-spacing:-.015em}
+.fxs{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:start;justify-items:center;transition:opacity .25s,transform .25s}
+.fxs.sw{opacity:0;transform:translateY(8px)}
+.fxs figure{margin:0;display:grid;justify-items:center;gap:16px}
+.fxs .wf,.fxs .dev{--w:230px}
+.fxs figcaption{max-width:250px;min-height:4.5em;text-align:center;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.78)}
+.fxar{align-self:center;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#fff;margin-top:-40px}
+.fxar svg{width:20px;height:20px}
+.wf .s .pr{display:flex;align-items:center;gap:6px;height:26px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #e1e1e6;margin-bottom:6px;padding:0 8px;font-size:8.5px;color:#666}
+.wf .s .pr i{width:14px;height:14px;border-radius:50%;background:#d9d9de}
+.wf .s .md{margin-top:30px;padding:12px;border-radius:10px;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.12);font-size:9px;line-height:1.4;color:#444;text-align:center}
+.wf .s .ph{margin-top:8px;font:600 9px/1.3 ui-monospace,monospace;color:#b42318}
+@media (max-width:900px){.fx2{grid-template-columns:1fr}.fxl{flex-direction:row;overflow-x:auto;gap:8px}.fxl li{flex:none;width:220px}}
+@media (max-width:760px){.fxs{grid-template-columns:1fr 1fr;gap:10px}.fxar{display:none}.fxs .wf,.fxs .dev{--w:150px}.fxs figcaption{font-size:13px}}
+
 @media (max-width:1000px){
   .cluster .it:nth-child(n+4){display:none}
   .ds{grid-template-columns:repeat(2,1fr)}
@@ -522,9 +552,8 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     <span class="cue">Scroll</span>
   </div>
 </section>
-
 <!-- 2. PRODUCT / APP -->
-<section class="board light">
+<section class="blend board light" style="--pc:#07081a">
   <div class="wx">
     <div class="twocol">
       <div class="rv"><h4>The problem</h4><p>Banking apps have every feature, hidden behind menus. To pay a friend you hunt through Payments, Beneficiaries, forms and codes.</p><p>People already bank on their phones. They just can't ask.</p></div>
@@ -532,11 +561,10 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     </div>
   </div>
 </section>
-
 <!-- 3. MEET MAYA -->
 <section class="board light tex" style="padding-top:40px">
   <div class="wx">
-    <span class="chp rv"><i>01</i><b>Objectives</b></span>
+    <span class="chp rv"><i>01</i><b>Overview</b></span>
     <div class="meet">
       <h2 class="disp d1 rv"><span class="dm" style="display:block;font-size:.42em;letter-spacing:-.03em">Meet</span><span class="gr">Maya.</span></h2>
       <dl class="meta rv dl1"><div><span>Product</span><b>Maya</b></div><div><span>Year</span><b>2026</b></div><div><span>Type</span><b>Conversational banking</b></div><div><span>My role</span><b>UI/UX Designer</b></div></dl>
@@ -553,9 +581,8 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     <p class="fine2 rv">Proto-personas, built from desk research and the pitch brief rather than interviews.</p>
   </div>
 </section>
-
 <!-- 4. THREE COLUMNS -->
-<section class="board violet tex" style="padding:0">
+<section class="blend board violet tex" style="--pc:#ebe9f7;padding:0">
   <div class="cols3">
     <div><div class="ic rv"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><span class="k rv">72%</span><h3 class="rv">Banking on the phone <span style="opacity:.6">is normal.</span></h3><p class="rv">72% of UAE customers say the app is already their main way to bank.</p></div>
     <div><div class="ic rv"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div><span class="k rv">73%</span><h3 class="rv">Help from AI? <span style="opacity:.6">Welcome.</span></h3><p class="rv">73% are comfortable letting AI help with everyday money decisions.</p></div>
@@ -563,10 +590,8 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   </div>
   <div class="wx" style="padding-bottom:26px;font-size:11px;color:rgba(255,255,255,.4)">Sources: Arthur D. Little, UAE banking survey 2025 · Capco UAE retail banking survey · 11 steps is a typical example, not a measurement.</div>
 </section>
-
-
 <!-- PROBLEM RACE -->
-<section class="board dark tex">
+<section class="blend board dark tex" style="--pc:#13174a">
   <div class="wx">
     <span class="chp rv"><i>02</i><b>The problem</b></span>
     <h2 class="disp d2 rv" style="margin-top:34px"><span class="dm" style="display:block;font-size:.6em">Banking apps make you</span><span class="gr">hunt for the menu.</span></h2>
@@ -578,11 +603,11 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     </div>
   </div>
 </section>
-
 <!-- RESEARCH -->
 <section class="board dark" style="padding-top:40px">
   <div class="wx">
-    <h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Most chatbots fail</span><span class="gr">the same way.</span></h2>
+    <span class="chp rv"><i>03</i><b>Research</b></span>
+    <h2 class="disp d2 rv" style="margin-top:34px"><span class="dm" style="display:block;font-size:.6em">Most chatbots fail</span><span class="gr">the same way.</span></h2>
     <p class="lede2 rv">Before designing anything, I read what teams who build assistants have learned. Four findings shaped Maya directly.</p>
     <div class="lessons">
       <div class="glass lesson rv"><div class="q"><small>Lesson 1</small><p>Bots work when you follow their script, and break the moment you don't.</p><cite>Nielsen Norman Group</cite></div><div class="a"><span class="gem" data-gem></span><p><b>So Maya</b>accepts loose answers like "mostly shopping and food", and plans for detours like two people with the same name.</p></div></div>
@@ -592,7 +617,6 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     </div>
   </div>
 </section>
-
 <!-- 5. ENTERS -->
 <section id="enter" aria-label="The Maya app">
   <div class="st">
@@ -602,11 +626,63 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     <div class="name" id="ename"><h2 class="disp gr">maya app</h2><p>One chat for the whole bank. Say it, check it, done.</p></div>
   </div>
 </section>
-
-<!-- 6. USER FLOW -->
+<!-- 8. BRAIN -->
 <section class="board dark tex">
   <div class="wx">
-    <h2 class="disp d3 rv"><span class="dm">User</span><br>Flow</h2>
+    <div style="text-align:center"><span class="chp rv"><i>04</i><b>The solution</b></span></div>
+    <h2 class="disp d2 rv" style="text-align:center;margin-top:34px"><span class="dm" style="font-size:.5em;display:block">Talk freely.</span><span class="gr">Confirm formally.</span></h2>
+    <p class="body ctr rv" style="text-align:center;margin-top:24px">Ask in your own words. Maya understands, asks when she's unsure, and always shows one clear card before any money moves.</p>
+    <div class="beamwrap">
+      <div class="beamside l"><span class="sc"><b>"send sarah 500"</b></span><span class="sc">Loose words in</span></div>
+      <div class="beam">
+        <div class="rv"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><h4>Understands</h4><p>Reads what you mean, in your own words.</p></div>
+        <div class="rv"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .8-1 1.5V14"/><circle cx="12" cy="18" r=".7" fill="#fff"/></svg><h4>Asks</h4><p>One short question when anything is unclear.</p></div>
+        <div class="rv"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 12l3 3 5-6"/></svg><h4>Confirms</h4><p>One clear card before any money moves.</p></div>
+      </div>
+      <div class="beamside r"><span class="sc"><b>AED 500 · Sarah Wilson</b></span><span class="sc">Exact card out</span></div>
+    </div>
+  </div>
+</section>
+<!-- FIXES -->
+<section class="blend board violet tex" style="--pc:#07081a">
+  <div class="wx">
+    <div class="fhead"><h2 class="disp d2 rv"><span style="display:block;font-size:.6em;color:rgba(255,255,255,.55)">Where people get stuck,</span><span class="gr">and how Maya fixes it.</span></h2><p class="body rv" style="color:rgba(255,255,255,.72)">Six moments where menu-based banking apps make people do the work. Each one became a design decision in Maya.</p></div>
+    <div class="fx2 rv">
+      <ol class="fxl">
+        <li><i>01</i><div><s>Menus inside menus</s><b>Start with a question</b></div></li>
+        <li><i>02</i><div><s>Forms before you can pay</s><b>Pay unsaved contacts</b></div></li>
+        <li><i>03</i><div><s>Error codes, dead ends</s><b>Plain words, a way forward</b></div></li>
+        <li><i>04</i><div><s>Guessing the right payee</s><b>Ask, never guess</b></div></li>
+        <li><i>05</i><div><s>A wall of options</s><b>One match, with a reason</b></div></li>
+        <li><i>06</i><div><s>Hard to undo</s><b>Undo in one tap</b></div></li>
+      </ol>
+      <div class="fxs" id="fxs">
+        <figure><span class="tag bad">The usual way</span><div class="wf"><div class="s" id="fxw"></div></div><figcaption id="fxa"></figcaption></figure>
+        <div class="fxar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <figure><span class="tag good">With Maya</span><div class="dev"><img id="fxi" src="assets/case-assist/home_hero.webp" alt="Maya screen"></div><figcaption id="fxb"></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 9. LIGHT FLOAT STAGE -->
+<section class="blend board light tex" style="--pc:#13174a">
+  <div class="wx">
+    <div class="stage" id="stage1">
+      <div class="center"><div class="lp" data-play="hero" data-title="Good morning"></div></div>
+      <div class="fcard float" style="left:2%;top:80px;width:240px;padding:0;overflow:hidden"><img src="assets/case-assist/crops/sarahs.webp" alt="" style="display:block;width:100%"></div>
+      <div class="fcard float b" style="right:2%;top:40px;width:250px;padding:0;overflow:hidden"><img src="assets/case-assist/crops/summary.webp" alt="" style="display:block;width:100%"></div>
+      <div class="fcard ntf float c keep" style="left:6%;top:470px;width:300px"><span class="appi"><svg viewBox="0 0 40 58"><use href="#gem"/></svg></span><div><small>Maya · now</small><b>Done.</b> AED 500 sent to Sarah Wilson.</div></div>
+      <div class="fcard float" style="right:6%;top:520px;width:200px;text-align:center"><small>Taps to pay someone new</small><b style="font-size:34px;letter-spacing:-.03em;font-weight:500">3</b><div style="font-size:12px;opacity:.6">after one sentence</div></div>
+    </div>
+    <p class="disp d3 rv" style="text-align:center;margin-top:30px"><span class="dm">Maya</span> asks, <span class="dm">then</span> <span class="gr">pays.</span></p>
+    <p class="body rv" style="text-align:center;margin:18px auto 0">One sentence in. One question if needed. One card to approve.</p>
+  </div>
+</section>
+<!-- 6. USER FLOW -->
+<section class="blend board dark tex" style="--pc:#ebe9f7">
+  <div class="wx">
+    <span class="chp rv"><i>05</i><b>Process</b></span>
+    <h2 class="disp d3 rv" style="margin-top:34px"><span class="dm">User</span><br>Flow</h2>
     <div class="treewrap"><div class="tree" id="tree" style="min-width:1050px">
       <svg class="ln" id="treeln"></svg>
       <span class="n root" data-id="root" style="left:0;top:280px"><svg viewBox="0 0 40 58"><use href="#gem"/></svg></span>
@@ -632,7 +708,6 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     </div></div>
   </div>
 </section>
-
 <!-- 7. PROCESS -->
 <section class="board dark" style="padding-top:60px">
   <div class="wx">
@@ -646,8 +721,6 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     </div>
   </div>
 </section>
-
-
 <!-- SCRIPT -->
 <section class="board dark tex" style="padding-top:40px">
   <div class="wx">
@@ -673,73 +746,10 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     </div>
   </div>
 </section>
-
-<!-- 8. BRAIN -->
-<section class="board dark tex">
-  <div class="wx">
-    <h2 class="disp d2 rv" style="text-align:center"><span class="dm" style="font-size:.5em;display:block">The brain behind</span><span class="gr">the Chat</span></h2>
-    <p class="body ctr rv" style="text-align:center;margin-top:24px">Every message goes through the same three steps. It's what makes a chat safe for money.</p>
-    <div class="beamwrap">
-      <div class="beamside l"><span class="sc"><b>"send sarah 500"</b></span><span class="sc">Loose words in</span></div>
-      <div class="beam">
-        <div class="rv"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><h4>Understands</h4><p>Reads what you mean, in your own words.</p></div>
-        <div class="rv"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .8-1 1.5V14"/><circle cx="12" cy="18" r=".7" fill="#fff"/></svg><h4>Asks</h4><p>One short question when anything is unclear.</p></div>
-        <div class="rv"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 12l3 3 5-6"/></svg><h4>Confirms</h4><p>One clear card before any money moves.</p></div>
-      </div>
-      <div class="beamside r"><span class="sc"><b>AED 500 · Sarah Wilson</b></span><span class="sc">Exact card out</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 9. LIGHT FLOAT STAGE -->
-<section class="board light tex">
-  <div class="wx">
-    <div class="stage" id="stage1">
-      <div class="center"><div class="lp" data-play="hero" data-title="Good morning"></div></div>
-      <div class="fcard float" style="left:2%;top:80px;width:240px;padding:0;overflow:hidden"><img src="assets/case-assist/crops/sarahs.webp" alt="" style="display:block;width:100%"></div>
-      <div class="fcard float b" style="right:2%;top:40px;width:250px;padding:0;overflow:hidden"><img src="assets/case-assist/crops/summary.webp" alt="" style="display:block;width:100%"></div>
-      <div class="fcard ntf float c keep" style="left:6%;top:470px;width:300px"><span class="appi"><svg viewBox="0 0 40 58"><use href="#gem"/></svg></span><div><small>Maya · now</small><b>Done.</b> AED 500 sent to Sarah Wilson.</div></div>
-      <div class="fcard float" style="right:6%;top:520px;width:200px;text-align:center"><small>Taps to pay someone new</small><b style="font-size:34px;letter-spacing:-.03em;font-weight:500">3</b><div style="font-size:12px;opacity:.6">after one sentence</div></div>
-    </div>
-    <p class="disp d3 rv" style="text-align:center;margin-top:30px"><span class="dm">Maya</span> asks, <span class="dm">then</span> <span class="gr">pays.</span></p>
-    <p class="body rv" style="text-align:center;margin:18px auto 0">One sentence in. One question if needed. One card to approve.</p>
-  </div>
-</section>
-
-<!-- 10. OLD SCREENS -->
-<section class="board dark tex">
-  <div class="wx">
-    <h2 class="disp d1 rv" style="text-align:center"><span class="dm">Old</span><br><span style="font-size:.45em;color:rgba(255,255,255,.4)">Screens</span></h2>
-    <p class="body rv" style="text-align:center;margin:20px auto 0">A typical menu-based banking app. Built for the bank's structure, not for what people want to do.</p>
-    <div class="cluster">
-      <div class="it"><span class="tag bad">Menus in menus</span><div class="wf"><div class="s"><div class="h"></div><div class="r"><i></i><em></em></div><div class="r"><i></i><em></em></div><div class="r"><i></i><em></em></div><div class="r"><i></i><em></em></div><div class="r"><i></i><em></em></div><div class="r"><i></i><em></em></div><div class="r"><i></i><em></em></div></div></div></div>
-      <div class="it"><span class="tag bad">Forms before paying</span><div class="wf"><div class="s"><div class="h"></div><div class="l" style="width:40%"></div><div class="f"></div><div class="l" style="width:30%"></div><div class="f"></div><div class="l" style="width:50%"></div><div class="f"></div><div class="l" style="width:35%"></div><div class="f"></div><div class="btn2"></div></div></div></div>
-      <div class="it"><span class="tag bad">Error codes</span><div class="wf"><div class="s"><div class="h"></div><div class="l" style="width:70%"></div><div class="l" style="width:55%"></div><div class="f"></div><div class="err">ERROR 4012:<br>Beneficiary not found</div><div class="btn2"></div></div></div></div>
-      <div class="it"><span class="tag bad">A wall of options</span><div class="wf"><div class="s"><div class="h"></div><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="l" style="width:80%;margin-top:10px"></div><div class="l" style="width:60%"></div></div></div></div>
-      <div class="it"><span class="tag bad">No guidance</span><div class="wf"><div class="s"><div class="h"></div><div class="l" style="width:90%"></div><div class="l" style="width:85%"></div><div class="l" style="width:92%"></div><div class="l" style="width:70%"></div><div class="l" style="width:88%"></div><div class="l" style="width:60%"></div><div class="l" style="width:80%"></div></div></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 11. NEW SCREENS -->
-<section class="board violet tex">
-  <div class="wx">
-    <h2 class="disp d1 rv" style="text-align:center"><span class="gr">New</span><br><span style="font-size:.45em;color:rgba(255,255,255,.6)">Screens</span></h2>
-    <p class="body rv" style="text-align:center;margin:20px auto 0;color:rgba(255,255,255,.7)">The same bank. One conversation. Every answer arrives as a card you can check.</p>
-    <div class="cluster">
-      <div class="it"><span class="tag good">Starts with a question</span><div class="dev"><img src="assets/case-assist/home_hero.webp" alt="Maya home" loading="lazy"></div></div>
-      <div class="it"><span class="tag good">Asks, never guesses</span><div class="dev"><img src="assets/case-assist/payment_through_contacts_06.webp" alt="Which Sarah" loading="lazy"></div></div>
-      <div class="it"><span class="tag good">One clear card</span><div class="dev"><img src="assets/case-assist/payment_through_contacts_16.webp" alt="Final check" loading="lazy"></div></div>
-      <div class="it"><span class="tag good">Plain language</span><div class="dev"><img src="assets/case-assist/credit_card_18.webp" alt="Income ranges" loading="lazy"></div></div>
-      <div class="it"><span class="tag good">Undo in one tap</span><div class="dev"><img src="assets/case-assist/credit_card_billing_2_08.webp" alt="Card blocked" loading="lazy"></div></div>
-    </div>
-  </div>
-</section>
-
 <!-- 12. DESIGN SYSTEM -->
 <section class="board dark">
   <div class="wx">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap"><span class="chp rv"><i>03</i><b>Design System</b></span><p class="body rv" style="max-width:360px">Banking apps love loud blues and dense grids. Maya went the other way: one calm violet gradient, glass cards, a mint for "done", and numbers big enough to read.</p></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap"><span class="chp rv"><i>06</i><b>Design System</b></span><p class="body rv" style="max-width:360px">Banking apps love loud blues and dense grids. Maya went the other way: one calm violet gradient, glass cards, a mint for "done", and numbers big enough to read.</p></div>
     <div class="ds">
       <div class="dsc sw c2 rv"><small>Colors</small><div class="big"><span id="swh">#5952C1</span><b id="swn">Indigo</b></div><div class="swr" id="swr">
         <i style="background:#8a78ea" data-h="#8A78EA" data-n="Violet"></i><i class="on" style="background:#5952c1" data-h="#5952C1" data-n="Indigo"></i><i style="background:#1f2f67" data-h="#1F2F67" data-n="Deep navy"></i><i style="background:#1a2649" data-h="#1A2649" data-n="Night"></i><i style="background:#7ef0b5" data-h="#7EF0B5" data-n="Mint · success"></i><i style="background:rgba(255,255,255,.14)" data-h="White 12%" data-n="Glass"></i></div></div>
@@ -756,17 +766,15 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     </div>
   </div>
 </section>
-
 <!-- 13. THE APP -->
 <section class="board dark tex" style="padding-bottom:60px">
   <div class="wx" style="text-align:center">
-    <span class="chp rv"><i>04</i><b>The App</b></span>
+    <span class="chp rv"><i>07</i><b>The App</b></span>
     <h2 class="disp d1 rv" style="margin-top:40px"><span class="dm" style="font-size:.5em;display:block">First impressions</span><span class="gr">Matter</span></h2>
   </div>
 </section>
-
 <!-- HOME -->
-<section class="board light tex">
+<section class="blend board light tex" style="--pc:#07081a">
   <div class="wx">
     <div style="text-align:center"><h2 class="disp d2 rv"><span class="dm" style="font-size:.6em;display:block">Everything starts</span><span class="gr">with a question</span></h2><p class="body rv" style="margin:20px auto 0">An empty chat makes people guess. Maya opens with a greeting and three ideas.</p></div>
     <div class="row3">
@@ -776,9 +784,8 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     </div>
   </div>
 </section>
-
 <!-- A DAY WITH MAYA -->
-<section class="board dark" style="padding-bottom:20px"><div class="wx" style="text-align:center"><h2 class="disp d1 rv"><span class="dm" style="font-size:.5em;display:block">A day</span><span class="gr">with Maya</span></h2><p class="lede2 rv" style="margin:22px auto 0">Four moments, three people. Each starts with what goes wrong today, then shows how Maya handles it.</p></div></section>
+<section class="blend board dark" style="--pc:#ebe9f7;padding-bottom:20px"><div class="wx" style="text-align:center"><h2 class="disp d1 rv"><span class="dm" style="font-size:.5em;display:block">A day</span><span class="gr">with Maya</span></h2><p class="lede2 rv" style="margin:22px auto 0">Four moments, three people. Each starts with what goes wrong today, then shows how Maya handles it.</p></div></section>
 <section class="board dark tex">
   <div class="wx">
     <p class="when2 rv"><span class="sc">8:40 am · <b>Saif, at his desk</b></span></p>
@@ -791,7 +798,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     <div class="cluster"><div class="it"><span class="sc">1. Screen / <b>Which Sarah?</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_06.webp" alt="Which Sarah?" loading="lazy"></div></div><div class="it"><span class="sc">2. Screen / <b>Not saved yet</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_08.webp" alt="Not saved yet" loading="lazy"></div></div><div class="it"><span class="sc">3. Screen / <b>Here's what I found</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_12.webp" alt="Here's what I found" loading="lazy"></div></div><div class="it"><span class="sc">4. Screen / <b>Final check</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_16.webp" alt="Final check" loading="lazy"></div></div><div class="it"><span class="sc">5. Screen / <b>Receipt</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_20.webp" alt="Receipt" loading="lazy"></div></div></div>
   </div>
 </section>
-<section class="board violet tex">
+<section class="blend board violet tex" style="--pc:#07081a">
   <div class="wx">
     <p class="when2 rv"><span class="sc">1:15 pm · <b>Priya, on her lunch break</b></span></p>
     <div class="fhead"><h2 class="disp d2 rv"><span style="color:rgba(255,255,255,.5);display:block;font-size:.6em">Four questions.</span><span class="gr">One card.</span></h2><p class="body rv">Priya wants her first UAE credit card. She has twenty minutes and no idea where to start.</p></div>
@@ -803,7 +810,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     <div class="cluster"><div class="it"><span class="sc">6. Screen / <b>What matters</b></span><div class="dev"><img src="assets/case-assist/credit_card_06.webp" alt="What matters" loading="lazy"></div></div><div class="it"><span class="sc">7. Screen / <b>Rough is fine</b></span><div class="dev"><img src="assets/case-assist/credit_card_18.webp" alt="Rough is fine" loading="lazy"></div></div><div class="it"><span class="sc">8. Screen / <b>Matches</b></span><div class="dev"><img src="assets/case-assist/credit_card_23.webp" alt="Matches" loading="lazy"></div></div><div class="it"><span class="sc">9. Screen / <b>Ask why</b></span><div class="dev"><img src="assets/case-assist/credit_card_27.webp" alt="Ask why" loading="lazy"></div></div><div class="it"><span class="sc">10. Screen / <b>The reason</b></span><div class="dev"><img src="assets/case-assist/credit_card_30.webp" alt="The reason" loading="lazy"></div></div></div>
   </div>
 </section>
-<section class="board dark tex">
+<section class="blend board dark tex" style="--pc:#13174a">
   <div class="wx">
     <p class="when2 rv"><span class="sc">4:00 pm · <b>Khalid, at his warehouse</b></span></p>
     <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Hands busy?</span><span class="gr">Just say it.</span></h2><p class="body rv">A supplier wants paying. Khalid's hands are full, and he needs to know his balance now.</p></div>
@@ -815,7 +822,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     <div class="cluster"><div class="it"><span class="sc">11. Screen / <b>Balance</b></span><div class="dev"><img src="assets/case-assist/account_summary_14.webp" alt="Balance" loading="lazy"></div></div><div class="it"><span class="sc">12. Screen / <b>Two Sarahs, by voice</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_26.webp" alt="Two Sarahs, by voice" loading="lazy"></div></div><div class="it"><span class="sc">13. Screen / <b>Change of plan</b></span><div class="dev"><img src="assets/case-assist/payment_through_contacts_29.webp" alt="Change of plan" loading="lazy"></div></div></div>
   </div>
 </section>
-<section class="board light tex">
+<section class="blend board light tex" style="--pc:#07081a">
   <div class="wx">
     <p class="when2 rv"><span class="sc">7:45 pm · <b>Saif, at the mall</b></span></p>
     <div class="fhead"><h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Lost it?</span><span class="gr">Blocked.</span></h2><p class="body rv">Saif pays his card bill. Ten minutes later, he can't find the card.</p></div>
@@ -828,7 +835,7 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
   </div>
 </section>
 <!-- EDGE -->
-<section class="board dark">
+<section class="blend board dark" style="--pc:#ebe9f7">
   <div class="wx">
     <h2 class="disp d2 rv"><span class="dm" style="display:block;font-size:.6em">Right down to</span><span class="gr">the awkward moments.</span></h2>
     <p class="body rv" style="margin-top:20px">I designed these before the happy path. In a chat, the words are the interface, so every line was written like a button. They decide whether a chat feels smart or dangerous.</p>
@@ -846,11 +853,10 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     <div class="tone2 rv"><span class="sc"><b>Short version first</b></span><span class="sc"><b>Say what's happening</b></span><span class="sc"><b>Never blame the user</b></span><span class="sc"><b>Always offer a next step</b></span></div>
   </div>
 </section>
-
 <!-- 14. RESULTS -->
-<section class="board light tex">
+<section class="blend board light tex" style="--pc:#07081a">
   <div class="wx">
-    <div style="text-align:center"><span class="chp rv"><i>05</i><b>Results</b></span></div>
+    <div style="text-align:center"><span class="chp rv"><i>08</i><b>Results</b></span></div>
     <div class="res">
       <div class="rv"><h4><span class="dm">Real</span> <b>flows.</b></h4><div class="n gr">5</div><p>end-to-end journeys designed</p><small>home, payments, cards, bills, voice</small></div>
       <div class="rv dl1"><h4><span class="dm">Real</span> <b>speed.</b></h4><div class="n gr">1+3</div><p>one sentence, three taps to pay</p><small>vs. about 11 menu steps</small></div>
@@ -871,14 +877,13 @@ body{color:#fff;font-family:var(--sans2);-webkit-font-smoothing:antialiased}
     <p class="fine2 rv">Counts come from the prototype. The typical-app column is an example, not a benchmark. Maya hasn't launched to customers, so there's no live usage data yet.</p>
   </div>
 </section>
-<section class="board dark tex">
+<section class="blend board dark tex" style="--pc:#ebe9f7">
   <div class="wx"><p class="big3 sr" id="closing">The answers were always inside the bank. Now you just ask, and Maya shows one clear card before any money moves. Then she gets out of the way, which was always the point.</p></div>
 </section>
-
 <!-- 15. LEARNINGS -->
 <section class="board dark" style="padding-top:40px">
   <div class="wx">
-    <span class="chp rv"><i>06</i><b>What I learned</b></span>
+    <span class="chp rv"><i>09</i><b>What I learned</b></span>
     <div class="learn3">
       <div class="rv"><span>01</span><b>Write the chat before the screens.</b><p>The script showed which moments needed a card, a question, or nothing at all.</p></div>
       <div class="rv dl1"><span>02</span><b>Edge cases are the product.</b><p>Two Sarahs taught me more than ten happy paths.</p></div>
@@ -1073,6 +1078,24 @@ const po=new IntersectionObserver(es=>es.forEach(e=>{e.target.vis=e.isIntersecti
 document.querySelectorAll('.lp').forEach(lp=>{build(lp);if(lp.dataset.cap)lp.cap=document.getElementById(lp.dataset.cap);if(RM){staticFinal(lp);lp.cap&&[...lp.cap.children].forEach(li=>li.classList.add('on'))}else po.observe(lp)});
 
 
+
+/* friction -> fix */
+(()=>{const L=[...document.querySelectorAll('.fxl li')];if(!L.length)return;const box=document.getElementById('fxs'),w=document.getElementById('fxw'),im=document.getElementById('fxi'),a=document.getElementById('fxa'),bb=document.getElementById('fxb');
+const R='<div class="r"><i></i><em></em></div>';
+const F=[
+ {w:'<div class="h"></div>'+R.repeat(8),a:'Pay, Transfers, Beneficiaries, Add new… about 11 steps to pay someone new.',i:'home_hero',b:'Maya opens with a question and three ideas. You just say what you need.'},
+ {w:'<div class="h"></div><div class="l" style="width:40%"></div><div class="f"></div><div class="l" style="width:30%"></div><div class="f"></div><div class="l" style="width:50%"></div><div class="f"></div><div class="l" style="width:35%"></div><div class="f"></div><div class="btn2"></div>',a:'Register a beneficiary first: bank, IBAN, nickname, a code, sometimes a wait.',i:'payment_through_contacts_08',b:'Not saved? Maya offers Aani, which only needs a mobile number.'},
+ {w:'<div class="h"></div><div class="l" style="width:70%"></div><div class="l" style="width:55%"></div><div class="f"></div><div class="err">ERROR 4012:<br>Beneficiary not found</div><div class="btn2"></div>',a:'An error code and nowhere to go. People give up or call the bank.',i:'payment_through_contacts_11',b:'Maya says what\'s happening in plain words, and always offers a next step.'},
+ {w:'<div class="h"></div><div class="pr"><i></i>Sarah J.</div><div class="pr"><i></i>Sarah W.</div><div class="pr"><i></i>Sara K.</div><div class="pr"><i></i>Sarah M.</div><div class="pr"><i></i>Sahar A.</div><div class="pr"><i></i>Sarah Al…</div>',a:'Scroll a long payee list and hope you tapped the right Sarah.',i:'payment_through_contacts_06',b:'Two Sarahs? Maya shows both, labelled, and asks which one.'},
+ {w:'<div class="h"></div><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="l" style="width:80%;margin-top:10px"></div><div class="l" style="width:60%"></div>',a:'Fifteen cards and a fee table. You compare them alone.',i:'credit_card_23',b:'Four short questions, then one match with a reason you can follow.'},
+ {w:'<div class="h"></div><div class="l" style="width:90%"></div><div class="l" style="width:70%"></div><div class="md">Card blocked.<div class="ph">Call 800-XXXX to unblock</div></div>',a:'Blocking is buried in settings. Unblocking often means a phone call.',i:'credit_card_billing_2_08',b:'Blocked in one message. Found it? Unblock is one tap on the same screen.'}];
+F.forEach(f=>{const p=new Image();p.src='assets/case-assist/'+f.i+'.webp'});
+let k=0,T;function set(n,anim=true){k=n;L.forEach((l,j)=>{l.classList.remove('on');if(j===n){void l.offsetWidth;l.classList.add('on')}});
+ const fill=()=>{const f=F[n];w.innerHTML=f.w;im.src='assets/case-assist/'+f.i+'.webp';a.textContent=f.a;bb.textContent=f.b;box.classList.remove('sw')};
+ if(anim){box.classList.add('sw');setTimeout(fill,250)}else fill()}
+let vis=false;new IntersectionObserver(e=>e.forEach(x=>vis=x.isIntersecting)).observe(box);
+function loop(){clearInterval(T);T=setInterval(()=>{if(vis)set((k+1)%F.length)},4600)}
+L.forEach((l,j)=>l.addEventListener('click',()=>{set(j);loop()}));set(0,false);loop()})();
 })();
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.back').click()});
 </script>
