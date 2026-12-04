@@ -1003,6 +1003,9 @@ body.lblock{overflow:hidden}
   .ftick .fc{padding:5px!important;border-radius:10px!important}
   .ftick .fc img{border-radius:6px!important}
 }
+.wnote .hd .ava,.hd.in .ava{flex:none;display:grid;place-items:center;width:calc(64*var(--u));height:calc(64*var(--u));border-radius:50%;background:linear-gradient(150deg,#e3a21a,#c45a2e);color:#fff;font:600 calc(22*var(--u))/1 var(--sans);font-style:normal;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+@media (max-width:900px){.wnote .hd .ava,.hd.in .ava{width:52px;height:52px;font-size:18px}}
+.wfull .bd p{max-height:62vh!important;font-size:clamp(16.5px,1.2vw,19px)!important}
 </style>
 </head>
 <body>
@@ -1462,6 +1465,7 @@ new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.
 /* ================= In their words: two drifting rows of notes; a note opens into a full card ================= */
 /* TESTIMONIALS: replace these placeholders with the real words, names and roles */
 const WORDS = [
+  { q: 'Having worked closely with Aditya on AI Dominance (AID) and across several other project initiatives, I’ve consistently been impressed by his structured thought process and maturity in design thinking. He looks beyond individual screens to understand the broader user journey, business context, and problem being solved. His ability to simplify complex workflows and translate them into intuitive, thoughtfully crafted experiences, combined with his collaborative approach and attention to detail, makes him an exceptional UI/UX designer and a valuable person to work with.', n: 'Anurag Kumar', r: 'Product Manager', p: '' },
   { q: 'What I liked about working with Aditya is that he actually listens before he opens Figma. I’d come with half an idea and he’d come back with something that made sense of it, and usually a version I hadn’t thought of. Easy to work with, never precious about his work, and quick when the deadline gets tight.', n: 'Omkar', r: 'Brand Manager, HCL GUVI', p: 'omkar' },
   { q: 'Aditya is one of those people you can put in front of a client early in their career and not worry. He prepares well, asks good questions, and is honest when something isn’t working. He also has a good eye, so his work rarely needs a second round of polish from us.', n: 'Varedh', r: 'Associate Director, Nagarro', p: 'varedh' },
   { q: 'Honestly, he made my job easier. I’d hand over messy notes and he’d turn them into something the client could see and react to. He pushes back when it matters, and he’s genuinely nice to have on a team.', n: 'Swar', r: 'Strategy, Nagarro', p: 'swar' },
@@ -1471,7 +1475,7 @@ const ws = $('#words'), wr = $('#wrows');
 const ini = n => n.split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase();
 const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const noteHTML = (w, i, k) => `<button class="wnote" type="button" data-i="${i}" aria-label="Read the note from ${esc(w.n)}">
-  <span class="hd"><img src="assets/people/${w.p}.webp" alt="" loading="lazy"><span><span class="nm">${esc(w.n)}</span><span class="rl">${esc(w.r)}</span></span></span>
+  <span class="hd">${w.p?`<img src="assets/people/${w.p}.webp" alt="" loading="lazy">`:`<i class="ava">${ini(w.n)}</i>`}<span><span class="nm">${esc(w.n)}</span><span class="rl">${esc(w.r)}</span></span></span>
   <span class="bd"><p>${esc(w.q)}</p><span class="more">Read note →</span></span></button>`;
 const ROWS = [];
 function wBuild() {
@@ -1507,7 +1511,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function target(card) { const W = Math.min(660, innerWidth - 32); card.style.cssText = `visibility:hidden;left:0;top:0;width:${W}px;height:auto`; document.body.appendChild(card);
   const H = Math.min(innerHeight - 32, card.offsetHeight); card.style.visibility = ''; return { x: (innerWidth - W) / 2, y: (innerHeight - H) / 2, w: W, h: H }; }
 function fill(card, i) { const w = WORDS[i];
-  card.innerHTML = `<button class="wx" type="button" aria-label="Close">${IC.x}</button><div class="hd in"><img src="assets/people/${w.p}.webp" alt=""><span><span class="nm">${esc(w.n)}</span><span class="rl">${esc(w.r)}</span></span></div>
+  card.innerHTML = `<button class="wx" type="button" aria-label="Close">${IC.x}</button><div class="hd in">${w.p?`<img src="assets/people/${w.p}.webp" alt="">`:`<i class="ava">${ini(w.n)}</i>`}<span><span class="nm">${esc(w.n)}</span><span class="rl">${esc(w.r)}</span></span></div>
   <div class="bd in"><p id="wq">${esc(w.q)}</p><div class="wnav"><button type="button" class="wp" aria-label="Previous note">${IC.l}</button><span>${i + 1} / ${WORDS.length}</span><button type="button" class="wn" aria-label="Next note">${IC.r}</button></div></div>`;
   card.querySelector('.wx').onclick = wClose; card.querySelector('.wp').onclick = () => wGo(-1); card.querySelector('.wn').onclick = () => wGo(1); }
 function wOpenNote(note) {
