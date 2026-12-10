@@ -34,7 +34,7 @@ const NOISE_GLSL = `
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-let PR = Math.min(devicePixelRatio, W < 700 ? 1 : 1.25);
+let PR = Math.min(devicePixelRatio, W < 700 ? 1.5 : 2);
 renderer.setPixelRatio(PR);
 renderer.setSize(W, H);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -68,7 +68,7 @@ scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff4e6, 1.6);
 sun.position.set(-1.2, 14, -0.9);
 sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 40 });
 sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 2;
 scene.add(sun);
@@ -261,8 +261,8 @@ function updateSimTex() {
 // ---------- refraction target ----------
 const dbSize = new THREE.Vector2();
 renderer.getDrawingBufferSize(dbSize);
-const RTS = 0.6;                                     // refraction pass at 60%: it is softened by the water anyway
-const rt = new THREE.WebGLRenderTarget(Math.round(dbSize.x * RTS), Math.round(dbSize.y * RTS), { type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(Math.round(dbSize.x * RTS), Math.round(dbSize.y * RTS)) });
+const RTS = 1.0;                                     // refraction pass at 60%: it is softened by the water anyway
+const rt = new THREE.WebGLRenderTarget(Math.round(dbSize.x * RTS), Math.round(dbSize.y * RTS), { type: THREE.HalfFloatType, samples: 4, depthTexture: new THREE.DepthTexture(Math.round(dbSize.x * RTS), Math.round(dbSize.y * RTS)) });
 
 // ---------- water surface: clear, so the paper floor reads true ----------
 const waterMat = new THREE.ShaderMaterial({
@@ -323,11 +323,7 @@ const waterMat = new THREE.ShaderMaterial({
       vec3 L = normalize(vec3(-0.6, 0.75, -0.42));
       float spec = pow(max(dot(R, L), 0.0), 320.0) * 3.0 * light;
       refr = min(max(refr, vec3(0.0)), vec3(24.0));
-      float tm = textMask(gl_FragCoord.xy);
-      vec2 dq = mod(gl_FragCoord.xy, dpx) - dpx * 0.5;                 // the footer's own 8px dot grid
-      vec3 pap = mix(paper, paper * vec3(0.93, 0.928, 0.925), 1.0 - smoothstep(dpx * 0.07, dpx * 0.21, length(dq)));
-      refr = mix(refr, pap, tm);
-      vec3 col = mix(refr, refl, F * 0.6 * (1.0 - tm)) + vec3(spec) * (1.0 - tm);
+      vec3 col = mix(refr, refl, F * 0.6) + vec3(spec);
       gl_FragColor = vec4(col, 1.0);
     }`
 });
@@ -691,7 +687,7 @@ const koiBodyGeo = (() => {
   g.setIndex(idx); g.computeVertexNormals();
   return g;
 })();
-const KW = 512, KH = 256;
+const KW = 1024, KH = 512;
 const SKINS = {
   kohaku:   { base: '#f1ece1', fin: 0xf6efe6 },
   tancho:   { base: '#f3efe7', fin: 0xf8f4ee },
@@ -1339,7 +1335,7 @@ function frame() {
   }
   render();
   slow = slow * 0.95 + (dt > 0.024 ? 0.05 : 0);
-  if (slow > 0.6 && PR > 0.8) { PR = Math.max(0.75, PR - 0.25); renderer.setPixelRatio(PR); resize(); slow = 0; }
+  if (slow > 0.6 && PR > 1.05) { PR = Math.max(1, PR - 0.25); renderer.setPixelRatio(PR); resize(); slow = 0; }
   if (reduce) { rafOn = false; return; }
   requestAnimationFrame(frame);
 }

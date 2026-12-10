@@ -1008,7 +1008,7 @@ body.lblock{overflow:hidden}
 .wfull .bd p{max-height:62vh!important;font-size:clamp(16.5px,1.2vw,19px)!important}
 
 /* ================= Recent projects: four large motion cards ================= */
-.rp{position:relative;max-width:1320px;margin:0 auto;padding:clamp(120px,14vh,170px) 40px 40px}
+.rp{position:relative;max-width:1680px;margin:0 auto;padding:clamp(120px,14vh,170px) 40px 40px}
 .rp-head{text-align:center}
 .rp h2{position:relative;margin:0;font:400 clamp(38px,calc(62*100vw/1728),64px)/1.15 var(--serif);letter-spacing:-.01em;color:var(--text)}
 .rp h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
@@ -1017,9 +1017,8 @@ body.lblock{overflow:hidden}
 .rp.in h2 .w>span{transform:none}
 .rp .lede{margin:12px auto 0;max-width:560px;font:400 clamp(16px,1.2vw,19px)/1.5 var(--sans);color:var(--text-2,#4f4a43);opacity:0;transform:translateY(10px);transition:opacity 1s var(--ease) .25s,transform 1s var(--ease) .25s}
 .rp.in .lede{opacity:1;transform:none}
-.rp-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,3.4vw,56px);row-gap:clamp(56px,7vw,96px);margin-top:clamp(48px,6vh,72px);padding-bottom:120px}
+.rp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,1.6vw,28px);margin-top:clamp(48px,6vh,72px);padding-bottom:72px}
 .rp-card{--py:0px;display:block;color:inherit;text-decoration:none;transform:translate3d(0,var(--py),0);will-change:transform}
-.rp-card:nth-child(2n){margin-top:120px}
 .rp-card>*{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
 .rp.in .rp-card>*{opacity:1;transform:none}
 .rp.in .rp-card>.rp-media{transition-delay:calc(.25s + var(--i)*.12s)}
@@ -1032,20 +1031,20 @@ body.lblock{overflow:hidden}
 .rp-film .rp-ripple{opacity:0;transition:opacity .35s ease;z-index:2}
 .rp-card.rippling .rp-ripple{opacity:1}
 .rp-card:hover .rp-film video,.rp-card:hover .rp-ripple{transform:scale(1.035)}
-.rp-info{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:16px;padding:22px 4px 0}
-.rp-n{font:500 13px/1 var(--sans);letter-spacing:.08em;color:var(--mute);padding-top:9px}
-.rp-txt h3{display:flex;align-items:center;gap:10px;margin:0;font:400 clamp(24px,2vw,32px)/1.15 var(--serif);letter-spacing:-.01em;color:var(--text)}
+.rp-info{display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:12px;row-gap:12px;padding:20px 2px 0}
+.rp-n{font:500 12px/1 var(--sans);letter-spacing:.08em;color:var(--mute);padding-top:8px}
+.rp-txt h3{display:flex;align-items:center;gap:10px;margin:0;font:400 clamp(21px,1.6vw,27px)/1.15 var(--serif);letter-spacing:-.01em;color:var(--text)}
 .rp-ar{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .5s var(--ease)}
 .rp-card:hover .rp-ar,.rp-card:focus-visible .rp-ar{opacity:1;transform:none}
-.rp-txt p{margin:8px 0 0;font:400 16px/1.5 var(--sans);color:var(--text-2,#4f4a43);max-width:42ch}
-.rp-k{margin-top:6px;padding:6px 12px;border-radius:999px;font:500 12.5px/1 var(--sans);color:var(--ink2,#4f4a43);background:rgba(29,23,20,.05);box-shadow:inset 0 0 0 1px rgba(29,23,20,.08);white-space:nowrap}
+.rp-txt p{margin:8px 0 0;font:400 15px/1.5 var(--sans);color:var(--text-2,#4f4a43)}
+.rp-k{grid-column:2;justify-self:start;padding:6px 12px;border-radius:999px;font:500 12.5px/1 var(--sans);color:var(--ink2,#4f4a43);background:rgba(29,23,20,.05);box-shadow:inset 0 0 0 1px rgba(29,23,20,.08);white-space:nowrap}
 .rp-card:focus-visible{outline:none}
 .rp-card:focus-visible .rp-media{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--text)}
-.rp-all{display:flex;justify-content:center;margin-top:-40px}
+.rp-all{display:flex;justify-content:center}
+@media (max-width:1180px){.rp-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}}
 @media (max-width:900px){
   .rp{padding:96px 18px 20px}
   .rp-grid{grid-template-columns:1fr;row-gap:52px;padding-bottom:40px}
-  .rp-card:nth-child(2n){margin-top:0}
   .rp-info{grid-template-columns:auto 1fr;padding-top:16px}
   .rp-k{grid-column:2;justify-self:start;margin-top:2px}
   .rp-all{margin-top:8px}

@@ -28,7 +28,6 @@ function parallax() {
   cards.forEach((c, i) => {
     const r = c.getBoundingClientRect(), p = (r.top + r.height / 2 - vh / 2) / vh;          // -1 … 1 across the viewport
     c.querySelector('.rp-film').style.transform = `translate3d(0,${(p * -12).toFixed(2)}px,0) scale(1.05)`;
-    if (wide) c.style.setProperty('--py', `${(p * (i % 2 ? 22 : 8)).toFixed(2)}px`);
   });
 }
 addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
