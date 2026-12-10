@@ -184,7 +184,7 @@ function wrapBlob(g, S, x, y, r, color) {
 
 // ---------- pond floor: the footer's own paper and dot grid ----------
 const DOT_PX = 8;
-const FLOOR_TINT = new THREE.Color(...(window.__koiTint || [0.649, 0.672, 0.730]));   // calibrated so the floor renders as the footer's #eeeae6
+const FLOOR_TINT = new THREE.Color(...(window.__koiTint || [0.612, 0.634, 0.689]));   // calibrated so the floor renders as the footer's #eeeae6
 const SC = 0.6;                                            // koi and pads sized for a footer, not a full window                       // the footer's dot spacing on screen
 const floorH = (x, z) => FLOOR_Y;
 let floor;
@@ -303,7 +303,8 @@ const waterMat = new THREE.ShaderMaterial({
       vec3 N = normalize(vec3(-g.x, 1.0, -g.y));
       vec3 V = normalize(cameraPosition - vWorld);
       float ndv = max(dot(N, V), 0.0);
-      float F = 0.03 + 0.97 * pow(1.0 - ndv, 5.0);
+      // Fresnel from the surface tilt only, so the oblique corners of the wide view don't glare
+      float F = 0.03 + 0.97 * pow(1.0 - max(N.y, 0.0), 5.0);
       vec3 R = reflect(-V, N);
       vec2 hit = p + R.xz / max(R.y, 0.3) * 4.0;
       vec2 suvk = hit / ${SKY_SPAN.toFixed(1)} + 0.5; float so = 0.011;
@@ -323,6 +324,7 @@ const waterMat = new THREE.ShaderMaterial({
       vec3 L = normalize(vec3(-0.6, 0.75, -0.42));
       float spec = pow(max(dot(R, L), 0.0), 320.0) * 3.0 * light;
       refr = min(max(refr, vec3(0.0)), vec3(24.0));
+      refl = min(refl, vec3(1.15));                                     // bright sky gaps no brighter than lit paper
       vec3 col = mix(refr, refl, F * 0.6) + vec3(spec);
       gl_FragColor = vec4(col, 1.0);
     }`
