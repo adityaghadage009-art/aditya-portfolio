@@ -1,6 +1,6 @@
-/* Recent projects: four large motion cards.
+/* Recent projects: six motion cards in three rows, one large and one smaller per row.
    - each motion cover plays only while on screen
-   - gentle parallax: the film drifts inside its frame, the right column moves a little slower
+   - gentle parallax: the film drifts inside its frame as the card scrolls by
    - moving over a card sends a water ripple through the film from the cursor (WebGL, only while it ripples) */
 (() => {
 const sec = document.getElementById('projects'); if (!sec || !sec.classList.contains('rp')) return;
@@ -10,6 +10,8 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 /* reveal once, words first, cards after */
 new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { sec.classList.add('in'); io.disconnect(); } }), { threshold: 0.12 }).observe(sec);
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: 0.15 });
+sec.querySelectorAll('.rp-row').forEach(r => rio.observe(r));
 
 /* play each film only while it is on screen */
 const vio = new IntersectionObserver(es => es.forEach(e => {
@@ -27,7 +29,7 @@ function parallax() {
   const vh = innerHeight, wide = innerWidth > 900;
   cards.forEach((c, i) => {
     const r = c.getBoundingClientRect(), p = (r.top + r.height / 2 - vh / 2) / vh;          // -1 … 1 across the viewport
-    c.querySelector('.rp-film').style.transform = `translate3d(0,${(p * -12).toFixed(2)}px,0) scale(1.05)`;
+    c.querySelector('.rp-film').style.transform = `translate3d(0,${(Math.max(-1, Math.min(1, p)) * -16).toFixed(2)}px,0)`;
   });
 }
 addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);

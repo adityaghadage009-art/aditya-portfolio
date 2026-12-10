@@ -1008,7 +1008,7 @@ body.lblock{overflow:hidden}
 .wfull .bd p{max-height:62vh!important;font-size:clamp(16.5px,1.2vw,19px)!important}
 
 /* ================= Recent projects: four large motion cards ================= */
-.rp{position:relative;max-width:1680px;margin:0 auto;padding:clamp(120px,14vh,170px) 40px 40px}
+.rp{position:relative;max-width:1480px;margin:0 auto;padding:clamp(120px,14vh,170px) 40px 40px}
 .rp-head{text-align:center}
 .rp h2{position:relative;margin:0;font:400 clamp(38px,calc(62*100vw/1728),64px)/1.15 var(--serif);letter-spacing:-.01em;color:var(--text)}
 .rp h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
@@ -1017,36 +1017,43 @@ body.lblock{overflow:hidden}
 .rp.in h2 .w>span{transform:none}
 .rp .lede{margin:12px auto 0;max-width:560px;font:400 clamp(16px,1.2vw,19px)/1.5 var(--sans);color:var(--text-2,#4f4a43);opacity:0;transform:translateY(10px);transition:opacity 1s var(--ease) .25s,transform 1s var(--ease) .25s}
 .rp.in .lede{opacity:1;transform:none}
-.rp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,1.6vw,28px);margin-top:clamp(48px,6vh,72px);padding-bottom:72px}
-.rp-card{--py:0px;display:block;color:inherit;text-decoration:none;transform:translate3d(0,var(--py),0);will-change:transform}
-.rp-card>*{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
-.rp.in .rp-card>*{opacity:1;transform:none}
-.rp.in .rp-card>.rp-media{transition-delay:calc(.25s + var(--i)*.12s)}
-.rp.in .rp-card>.rp-info{transition-delay:calc(.4s + var(--i)*.12s)}
-.rp-media{position:relative;aspect-ratio:960/648;border-radius:clamp(18px,2vw,28px);overflow:hidden;background:#1d1714;
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 60px -34px rgba(40,28,18,.45);isolation:isolate}
+.rp{--g:clamp(20px,2.2vw,36px);--gw:min(100vw - 80px,1400px)}
+.rp-grid{display:flex;flex-direction:column;gap:clamp(64px,7vw,110px);margin-top:clamp(56px,7vh,84px);padding-bottom:80px}
+.rp-row{display:flex;gap:var(--g);align-items:flex-start}
+.rp-card{display:block;min-width:0;color:inherit;text-decoration:none}
+.rp-card.big{flex:7}.rp-card.small{flex:5}
+.rp-card>*{opacity:0;transform:translateY(32px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.rp-row.in .rp-card>*{opacity:1;transform:none}
+.rp-row.in .rp-card>.rp-media{transition-delay:calc(var(--i)*.14s)}
+.rp-row.in .rp-card>.rp-info{transition-delay:calc(.15s + var(--i)*.14s)}
+.rp-media{position:relative;height:calc((var(--gw) - var(--g)) * 7 / 12 / 1.48);border-radius:clamp(18px,1.8vw,28px);overflow:hidden;background:#1d1714;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 40px 70px -40px rgba(40,28,18,.5);isolation:isolate;transform:translateZ(0)}
 .rp-media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(29,23,20,.08);pointer-events:none;z-index:3}
-.rp-film{position:absolute;inset:0;transform:scale(1.05);will-change:transform}
-.rp-film video,.rp-film .rp-ripple{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s var(--ease)}
+.rp-film{position:absolute;inset:-4% 0;transform:translate3d(0,0,0);will-change:transform}
+.rp-film video,.rp-film .rp-ripple{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
 .rp-film .rp-ripple{opacity:0;transition:opacity .35s ease;z-index:2}
 .rp-card.rippling .rp-ripple{opacity:1}
-.rp-card:hover .rp-film video,.rp-card:hover .rp-ripple{transform:scale(1.035)}
-.rp-info{display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:12px;row-gap:12px;padding:20px 2px 0}
-.rp-n{font:500 12px/1 var(--sans);letter-spacing:.08em;color:var(--mute);padding-top:8px}
-.rp-txt h3{display:flex;align-items:center;gap:10px;margin:0;font:400 clamp(21px,1.6vw,27px)/1.15 var(--serif);letter-spacing:-.01em;color:var(--text)}
-.rp-ar{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .5s var(--ease)}
+.rp-card:hover .rp-film video,.rp-card:hover .rp-ripple{transform:scale(1.03)}
+.rp-info{padding:22px 4px 0;max-width:620px}
+.rp-lab{display:flex;align-items:center;gap:12px;margin:0;font:500 12.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.rp-n{color:var(--ink,#1d1714);font-variant-numeric:tabular-nums}
+.rp-n::after{content:"";display:inline-block;width:22px;height:1px;margin-left:12px;vertical-align:middle;background:currentColor;opacity:.35}
+.rp-info h3{display:flex;align-items:center;gap:12px;margin:12px 0 0;font:400 clamp(26px,2.3vw,36px)/1.12 var(--serif);letter-spacing:-.012em;color:var(--text)}
+.rp-card.small .rp-info h3{font-size:clamp(24px,1.9vw,30px)}
+.rp-ar{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .5s var(--ease)}
 .rp-card:hover .rp-ar,.rp-card:focus-visible .rp-ar{opacity:1;transform:none}
-.rp-txt p{margin:8px 0 0;font:400 15px/1.5 var(--sans);color:var(--text-2,#4f4a43)}
-.rp-k{grid-column:2;justify-self:start;padding:6px 12px;border-radius:999px;font:500 12.5px/1 var(--sans);color:var(--ink2,#4f4a43);background:rgba(29,23,20,.05);box-shadow:inset 0 0 0 1px rgba(29,23,20,.08);white-space:nowrap}
+.rp-d{margin:10px 0 0;font:400 16px/1.55 var(--sans);color:var(--text-2,#4f4a43);max-width:52ch}
 .rp-card:focus-visible{outline:none}
 .rp-card:focus-visible .rp-media{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--text)}
 .rp-all{display:flex;justify-content:center}
-@media (max-width:1180px){.rp-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}}
 @media (max-width:900px){
   .rp{padding:96px 18px 20px}
-  .rp-grid{grid-template-columns:1fr;row-gap:52px;padding-bottom:40px}
-  .rp-info{grid-template-columns:auto 1fr;padding-top:16px}
-  .rp-k{grid-column:2;justify-self:start;margin-top:2px}
+  .rp-grid{gap:52px;padding-bottom:40px}
+  .rp-row{flex-direction:column;gap:52px}
+  .rp-card.big,.rp-card.small{flex:none;width:100%}
+  .rp-media{height:auto;aspect-ratio:3/2}
+  .rp-info{padding-top:16px}
+  .rp-d{font-size:15px}
   .rp-all{margin-top:8px}
 }
 @media (prefers-reduced-motion:reduce){.rp-card>*,.rp h2 .w>span,.rp .lede{transition:none!important}}
@@ -1120,38 +1127,60 @@ body.lblock{overflow:hidden}
       <p class="lede">Research, product and brand work from the last year.</p>
     </div>
     <div class="rp-grid">
-      <a class="rp-card" href="case-wealth.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:0">
-        <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/wealth.webp" data-src="assets/wealth.mp4" aria-hidden="true"></video></div></div>
-        <div class="rp-info">
-          <span class="rp-n">01</span>
-          <div class="rp-txt"><h3>Wealth platform<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3><p>Helping a Saudi wealth firm decide what to build next.</p></div>
-          <span class="rp-k">UX research &amp; strategy</span>
-        </div>
-      </a>
-      <a class="rp-card" href="case-creo-ux.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:1">
-        <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/creo-ux.webp" data-src="assets/creo-ux.mp4" aria-hidden="true"></video></div></div>
-        <div class="rp-info">
-          <span class="rp-n">02</span>
-          <div class="rp-txt"><h3>Creo<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3><p>Research-led UX for a playground where designers learn together.</p></div>
-          <span class="rp-k">UX case study</span>
-        </div>
-      </a>
-      <a class="rp-card" href="case-kantara.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:2">
-        <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/kantara.webp" data-src="assets/kantara.mp4" aria-hidden="true"></video></div></div>
-        <div class="rp-info">
-          <span class="rp-n">03</span>
-          <div class="rp-txt"><h3>Kantara<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3><p>Guerrilla branding that hides the film’s world in plain sight.</p></div>
-          <span class="rp-k">Movie branding</span>
-        </div>
-      </a>
-      <a class="rp-card" href="case-district.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:3">
-        <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/district.webp" data-src="assets/district.mp4" aria-hidden="true"></video></div></div>
-        <div class="rp-info">
-          <span class="rp-n">04</span>
-          <div class="rp-txt"><h3>District × Arijit Singh<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3><p>A poetic identity for a six-city live music tour.</p></div>
-          <span class="rp-k">Event branding</span>
-        </div>
-      </a>
+      <div class="rp-row">
+        <a class="rp-card big" href="case-wealth.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:0">
+          <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/wealth.webp" data-src="assets/wealth.mp4" aria-hidden="true"></video></div></div>
+          <div class="rp-info">
+            <p class="rp-lab"><span class="rp-n">01</span>UX research &amp; strategy · 2025</p>
+            <h3>Wealth platform<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3>
+            <p class="rp-d">Advisers used five tools to prep one client call. Research led to one screen for their whole working day.</p>
+          </div>
+        </a>
+        <a class="rp-card small" href="case-assist.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:1">
+          <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/assist.webp" data-src="assets/assist.mp4" aria-hidden="true"></video></div></div>
+          <div class="rp-info">
+            <p class="rp-lab"><span class="rp-n">02</span>Conversation &amp; UI design · 2026</p>
+            <h3>Maya<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3>
+            <p class="rp-d">Paying someone new took 11 steps. With Maya you say it in one sentence, and it confirms before money moves.</p>
+          </div>
+        </a>
+      </div>
+      <div class="rp-row">
+        <a class="rp-card small" href="case-arqen.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:0">
+          <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/arqen.webp" data-src="assets/arqen.mp4" aria-hidden="true"></video></div></div>
+          <div class="rp-info">
+            <p class="rp-lab"><span class="rp-n">03</span>Brand identity</p>
+            <h3>Arqen Designs<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3>
+            <p class="rp-d">The identity for my own design studio, built around the arc from a client’s idea to the finished brand.</p>
+          </div>
+        </a>
+        <a class="rp-card big" href="case-kantara.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:1">
+          <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/kantara.webp" data-src="assets/kantara.mp4" aria-hidden="true"></video></div></div>
+          <div class="rp-info">
+            <p class="rp-lab"><span class="rp-n">04</span>Guerrilla branding</p>
+            <h3>Kantara<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3>
+            <p class="rp-d">A campaign that hides the film’s world in plain sight, so curiosity comes first and the film second.</p>
+          </div>
+        </a>
+      </div>
+      <div class="rp-row">
+        <a class="rp-card big" href="case-creo-ux.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:0">
+          <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/creo-ux.webp" data-src="assets/creo-ux.mp4" aria-hidden="true"></video></div></div>
+          <div class="rp-info">
+            <p class="rp-lab"><span class="rp-n">05</span>UX research &amp; design</p>
+            <h3>Creo<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3>
+            <p class="rp-d">Research-led UX for a playground where designers learn, compete and grow together.</p>
+          </div>
+        </a>
+        <a class="rp-card small" href="case-district.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:1">
+          <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/district.webp" data-src="assets/district.mp4" aria-hidden="true"></video></div></div>
+          <div class="rp-info">
+            <p class="rp-lab"><span class="rp-n">06</span>Event branding</p>
+            <h3>District × Arijit Singh<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3>
+            <p class="rp-d">A poetic identity for a six-city live music tour.</p>
+          </div>
+        </a>
+      </div>
     </div>
     <div class="rp-all"><a class="btn btn-secondary" href="work.html" data-go>See all work <span class="ic">→</span></a></div>
   </section>
