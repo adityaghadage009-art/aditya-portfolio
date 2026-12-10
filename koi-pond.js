@@ -65,7 +65,7 @@ frameCamera();
 const hemi = new THREE.HemisphereLight(0xf4efe8, 0xb8b0a4, 1.5);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff4e6, 1.6);
-sun.position.set(-5, 14, -4);
+sun.position.set(-1.2, 14, -0.9);
 sun.castShadow = true;
 sun.shadow.mapSize.set(W < 700 ? 1024 : 2048, W < 700 ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 40 });
@@ -584,7 +584,7 @@ const inRect = (x, z, r, m = 0) => x > r.x0 - m && x < r.x1 + m && z > r.z0 - m 
     return [Wv + r * rand(-0.1, 0.45), rand(-Hv, Hv)];
   };
   const clear = (x, z, r) => !blocks.some(b => inRect(x, z, b, r + 0.15));
-  const clusters = small ? 4 : Math.max(6, Math.round(Wv * Hv * 0.16));
+  const clusters = small ? 2 : 3;
   let cl = 0, tries = 0;
   while (cl < clusters && tries++ < 900) {
     const onEdge = cl < Math.ceil(clusters * 0.6);
@@ -593,7 +593,7 @@ const inRect = (x, z, r, m = 0) => x > r.x0 - m && x < r.x1 + m && z > r.z0 - m 
     if (!clear(cx, cz, r0)) continue;
     if (placed.some(p => Math.hypot(p.x - cx, p.z - cz) < p.r + r0 + 0.05)) continue;
     const mine = [{ x: cx, z: cz, r: r0, cl, layer: 0, cx, cz }];
-    const n = 1 + ((Math.random() * 3) | 0);
+    const n = 1 + ((Math.random() * 2) | 0);
     for (let k = 1, guard = 0; k < n && guard < 30; guard++) {
       const pv = mine[(Math.random() * mine.length) | 0], r = (Math.random() < 0.25 ? rand(0.3, 0.5) : rand(0.55, 1.05)) * SC * (small ? 0.8 : 1);
       const a = rand(0, TAU), d = (pv.r + r) * rand(0.6, 0.85);
@@ -836,10 +836,10 @@ function makeKoi(kind) {
   return { grp, body, tail, dorsal, pecL, pecR, pelL, pelR, eyeL, eyeR, rest: base, pos: geo.attributes.position };
 }
 const allKinds = ['kohaku', 'tancho', 'ogon', 'showa', 'sanke', 'asagi', 'kohaku', 'yamabuki', 'platinum', 'chagoi', 'benigoi'];
-const kinds = view.w < 5 ? ['kohaku', 'ogon', 'showa', 'tancho', 'chagoi', 'sanke'] : allKinds;
+const kinds = view.w < 5 ? ['kohaku', 'ogon', 'showa', 'tancho'] : ['kohaku', 'ogon', 'showa', 'chagoi', 'tancho'];
 const koi = kinds.map((kind, i) => {
   const k = makeKoi(kind);
-  k.x = rand(-view.w + 1.5, view.w - 1.5); k.z = rand(-view.h + 1.5, view.h - 1.5); k.a = rand(-Math.PI, Math.PI);
+  k.x = rand(-view.w + 1.5, view.w - 1.5); k.z = rand(-view.h + 1.2, view.h - 1.2); k.a = rand(-Math.PI, Math.PI);
   k.size = kind === 'chagoi' ? 1.45 : (kind === 'platinum' || kind === 'yamabuki') ? rand(0.62, 0.75) : rand(0.92, 1.25);
   k.size *= SC * (view.w < 5 ? 0.85 : 1);
   k.depth = rand(-1.9, -0.9); k.depthT = k.depth; k.top = WATER_Y - 0.27 * k.size - 0.04;
@@ -853,9 +853,23 @@ const koi = kinds.map((kind, i) => {
   return k;
 });
 
-// keep the heading readable: koi drift around it rather than under it
-let headZone = null;
-const refreshZones = () => { headZone = boxToWorld(textRect(footer.querySelector('h2')), 6); };
+// text stays readable: every piece of footer text is a no-swim zone
+let zones = [];
+function refreshZones() {
+  const rects = [textRect(footer.querySelector('h2')), textRect(footer.querySelector('.flabel'))];
+  footer.querySelectorAll('.note').forEach(n => rects.push(n.getBoundingClientRect()));
+  footer.querySelectorAll('.fbar span').forEach(n => rects.push(textRect(n)));
+  zones = rects.map(r => boxToWorld(r, 10)).filter(Boolean);
+}
+const ZM = 0.16;                                  // clear water kept between a fish and any text
+function zonePush(x, z, m) {                      // shortest way out of a zone, or null when clear
+  for (const r of zones) if (inRect(x, z, r, m)) {
+    const l = x - (r.x0 - m), rr = (r.x1 + m) - x, t = z - (r.z0 - m), b = (r.z1 + m) - z, k = Math.min(l, rr, t, b);
+    return k === l ? [-l, 0] : k === rr ? [rr, 0] : k === t ? [0, -t] : [0, b];
+  }
+  return null;
+}
+const freeAt = (x, z, m) => !zones.some(r => inRect(x, z, r, m));
 
 function updateKoi(dt, t) {
   for (const k of koi) {
@@ -885,12 +899,11 @@ function updateKoi(dt, t) {
       turn += clamp(wrapAngle(Math.atan2(k.z, -k.x) - k.a) * 3, -2.5, 2.5) * clamp(over / 1.2, 0, 1.6);
       if (k.mode === 'rest') want = k.base * 0.4;
     }
-    if (headZone && !k.target) {
-      const hx = k.x + Math.cos(k.a) * k.size * 0.9, hz = k.z - Math.sin(k.a) * k.size * 0.9, m = 0.35 * k.size;
-      if (inRect(hx, hz, headZone, m)) {
-        const zc = (headZone.z0 + headZone.z1) / 2, away = k.z < zc ? Math.PI / 2 : -Math.PI / 2;   // slide out the nearer edge
-        turn += clamp(wrapAngle(away - k.a) * 2.2, -2.2, 2.2); k.depthT = -1.9;
-        if (k.mode === 'rest') { k.mode = 'cruise'; want = k.base * 0.6; }
+    {                                             // look ahead along the body; turn away well before any text
+      const ca = Math.cos(k.a), sa = Math.sin(k.a), body = k.size * 1.05, m = ZM + k.size * 0.25;
+      for (const f of [1.6, 0.9, 0]) {
+        const px = k.x + ca * body * f, pz = k.z - sa * body * f, push = zonePush(px, pz, m + 0.3 * f);
+        if (push) { turn += clamp(wrapAngle(Math.atan2(-push[1], push[0]) - k.a) * 3.2, -3.2, 3.2); if (k.mode === 'rest') { k.mode = 'cruise'; want = k.base * 0.6; } break; }
       }
     }
     let ax = 0, az = 0, cxs = 0, czs = 0, nn = 0;
@@ -922,6 +935,17 @@ function updateKoi(dt, t) {
     k.speed += (want - k.speed) * Math.min(1, dt * (want > k.speed ? 2.2 : 0.55));
     k.x += Math.cos(k.a) * k.speed * dt;
     k.z -= Math.sin(k.a) * k.speed * dt;
+    {
+      const ca = Math.cos(k.a), sa = Math.sin(k.a), m = ZM + k.size * 0.12;
+      for (let pass = 0; pass < 3; pass++) {
+        let moved = false;
+        for (const f of [1.0, 0.45, -0.1, -0.65, -1.25]) {   // nose to tail fin, in body lengths
+          const push = zonePush(k.x + ca * k.size * f, k.z - sa * k.size * f, m);
+          if (push) { k.x += push[0] * 1.02; k.z += push[1] * 1.02; moved = true; }
+        }
+        if (!moved) break;
+      }
+    }
     k.depth += (k.depthT - k.depth) * Math.min(1, dt * 0.55);
     k.grp.position.set(k.x, k.depth, k.z);
     k.grp.rotation.y = k.a;
@@ -976,7 +1000,7 @@ function updateWeather(t) {
   weather.gust = 0.5 + 0.5 * Math.sin(t * 0.13 + Math.sin(t * 0.031) * 2.2);
   weather.wind = 1.0 + 2.6 * weather.gust;
   weather.light = 0.95 + 0.06 * Math.sin(t * 0.045 + 1.0) * Math.sin(t * 0.021);
-  waterMat.uniforms.wind.value = 0.028 + 0.06 * weather.gust;
+  waterMat.uniforms.wind.value = 0.012 + 0.026 * weather.gust;
   lightU.value = skyMat.uniforms.light.value = weather.light; skyMat.uniforms.gust.value = weather.gust;
   hemi.intensity = 1.5 * weather.light; sun.intensity = 1.6 * weather.light;
 }
@@ -1068,7 +1092,7 @@ function updateBubbles(dt, t) {
     if (p.y >= WATER_Y - 0.02) { b.live = false; b.m.visible = false; if (!padAt(p.x, p.z)) disturb(p.x, p.z, 0.3, 0.9); }
   }
 }
-const POLLEN = 200;
+const POLLEN = 70;
 const polPos = new Float32Array(POLLEN * 3);
 {
   const streaks = Array.from({ length: 8 }, () => [rand(-view.w, view.w), rand(-view.h, view.h), rand(0, Math.PI)]);
@@ -1086,7 +1110,7 @@ const leafGeo = (() => {
   s.moveTo(-0.5, 0); s.quadraticCurveTo(-0.15, 0.3, 0.5, 0.02); s.quadraticCurveTo(-0.1, -0.28, -0.5, 0);
   const g = new THREE.ShapeGeometry(s, 8); g.rotateX(-Math.PI / 2); return g;
 })();
-const leaves = [0x8a6a2a, 0x6e4a22, 0x9a8a3a, 0xa8823a, 0x6b6a34].map(c => {
+const leaves = [0x9a8a3a, 0xa8823a].map(c => {
   const m = new THREE.Mesh(leafGeo, new THREE.MeshStandardMaterial({ color: c, roughness: 0.75, side: THREE.DoubleSide, envMapIntensity: 0.4 }));
   const s = rand(0.16, 0.3); m.scale.set(s, 1, s * rand(0.7, 1.1));
   m.position.set(rand(-view.w, view.w), WATER_Y + 0.012, rand(-view.h, view.h)); m.rotation.y = rand(0, TAU);
@@ -1106,7 +1130,10 @@ function updateDrift(dt, t) {
     polPos[i * 3] = tmpP.x; polPos[i * 3 + 2] = tmpP.z;
   }
   polGeo.attributes.position.needsUpdate = true;
-  for (const l of leaves) { drift(l.m.position, dt, t, 0.8); l.m.rotation.y += l.spin * dt; }
+  for (const l of leaves) {
+    drift(l.m.position, dt, t, 0.8); l.m.rotation.y += l.spin * dt;
+    const push = zonePush(l.m.position.x, l.m.position.z, 0.25); if (push) { l.m.position.x += push[0]; l.m.position.z += push[1]; }
+  }
 }
 const striderMat = new THREE.LineBasicMaterial({ color: 0x3a332b });
 const striders = Array.from({ length: 2 }, () => {
@@ -1132,7 +1159,7 @@ function updateStriders(dt, t) {
       disturb(p.x, p.z, -0.1, 0.8);
     }
     const nx = p.x + Math.cos(s.a) * s.v * dt, nz = p.z - Math.sin(s.a) * s.v * dt;
-    if (padAt(nx, nz)) { s.a += Math.PI + rand(-0.6, 0.6); s.v *= 0.5; } else { p.x = nx; p.z = nz; }
+    if (padAt(nx, nz) || !freeAt(nx, nz, 0.15)) { s.a += Math.PI + rand(-0.6, 0.6); s.v *= 0.5; } else { p.x = nx; p.z = nz; }
     s.v *= Math.exp(-4.5 * dt);
     s.m.rotation.y = s.a;
   }
@@ -1147,9 +1174,16 @@ function callKoi(el) {
   if (!p) return;
   hoverKey = el;
   const e2 = screenToWater(r.right, r.top + r.height / 2), half = e2 ? Math.abs(e2.x - p.x) : 0.6;
+  const spots = [];
+  for (let ring = 0; ring < 3 && spots.length < koi.length * 2; ring++) for (let i = 0; i < 18; i++) {
+    const a = i / 18 * TAU + ring * 0.17, rad = half + 0.55 + ring * 0.45, x = p.x + Math.cos(a) * rad, z = p.z + Math.sin(a) * rad * 0.85;
+    if (Math.abs(x) < view.w - 0.6 && Math.abs(z) < view.h - 0.5 && freeAt(x, z, ZM + 0.55)) spots.push([x, z]);
+  }
+  spots.sort((a, b) => Math.hypot(a[0] - p.x, a[1] - p.z) - Math.hypot(b[0] - p.x, b[1] - p.z));
+  const pick = spots.filter((s2, i) => i % 2 === 0).slice(0, koi.length);
   koi.forEach((k, i) => {
-    const a = i / koi.length * TAU + rand(-0.2, 0.2), rad = half + 0.3 + k.size * 0.55 + 0.25 * (i % 3);   // circle the key, where they can be seen
-    k.target = { x: p.x + Math.cos(a) * rad, z: p.z + Math.sin(a) * rad * 0.8, from: now + rand(0, 0.35), until: now + 1e6, hurry: 4.2 };
+    const sp = pick[i % Math.max(pick.length, 1)] || [p.x + (i - 2) * 0.9, p.z + 1.6];
+    k.target = { x: sp[0], z: sp[1], from: now + rand(0, 0.35), until: now + 1e6, hurry: 4.2 };
     if (k.fleeUntil > now) k.fleeUntil = now;
   });
   disturb(p.x, p.z, -0.8, 1.8);
@@ -1202,6 +1236,10 @@ function resize() {
 }
 new ResizeObserver(() => { const r = footer.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) resize(); }).observe(footer);
 refreshZones();
+for (const k of koi) {                            // start every fish in clear water, away from text
+  for (let n = 0; n < 60 && !(freeAt(k.x, k.z, ZM + k.size * 1.3)); n++) { k.x = rand(-view.w + 1.2, view.w - 1.2); k.z = rand(-view.h + 1, view.h - 1); }
+}
+setTimeout(refreshZones, 800); document.fonts && document.fonts.ready.then(refreshZones);
 
 // ---------- loop: only while the footer is on screen ----------
 const clock = new THREE.Clock();
@@ -1253,4 +1291,5 @@ if (reduce) {                       // a still pond: settle the scene for a mome
   updateSimTex(); render();
 }
 requestAnimationFrame(() => host.classList.add('on'));
+if (/koidebug/.test(location.search)) window.__koi = { koi, zones: () => zones, inRect, ZM };
 }
