@@ -1006,57 +1006,6 @@ body.lblock{overflow:hidden}
 .wnote .hd .ava,.hd.in .ava{flex:none;display:grid;place-items:center;width:calc(64*var(--u));height:calc(64*var(--u));border-radius:50%;background:linear-gradient(150deg,#e3a21a,#c45a2e);color:#fff;font:600 calc(22*var(--u))/1 var(--sans);font-style:normal;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
 @media (max-width:900px){.wnote .hd .ava,.hd.in .ava{width:52px;height:52px;font-size:18px}}
 .wfull .bd p{max-height:62vh!important;font-size:clamp(16.5px,1.2vw,19px)!important}
-
-/* ================= Recent projects: four large motion cards ================= */
-.rp{position:relative;max-width:1480px;margin:0 auto;padding:clamp(120px,14vh,170px) 40px 40px}
-.rp-head{text-align:center}
-.rp h2{position:relative;margin:0;font:400 clamp(38px,calc(62*100vw/1728),64px)/1.15 var(--serif);letter-spacing:-.01em;color:var(--text)}
-.rp h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
-.rp h2 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
-.rp h2 .w:nth-child(2)>span{transition-delay:.08s}
-.rp.in h2 .w>span{transform:none}
-.rp .lede{margin:12px auto 0;max-width:560px;font:400 clamp(16px,1.2vw,19px)/1.5 var(--sans);color:var(--text-2,#4f4a43);opacity:0;transform:translateY(10px);transition:opacity 1s var(--ease) .25s,transform 1s var(--ease) .25s}
-.rp.in .lede{opacity:1;transform:none}
-.rp{--g:clamp(20px,2.2vw,36px);--gw:min(100vw - 80px,1400px)}
-.rp-grid{display:flex;flex-direction:column;gap:clamp(64px,7vw,110px);margin-top:clamp(56px,7vh,84px);padding-bottom:80px}
-.rp-row{display:flex;gap:var(--g);align-items:flex-start}
-.rp-card{display:block;min-width:0;color:inherit;text-decoration:none}
-.rp-card.big{flex:7}.rp-card.small{flex:5}
-.rp-card>*{opacity:0;transform:translateY(32px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
-.rp-row.in .rp-card>*{opacity:1;transform:none}
-.rp-row.in .rp-card>.rp-media{transition-delay:calc(var(--i)*.14s)}
-.rp-row.in .rp-card>.rp-info{transition-delay:calc(.15s + var(--i)*.14s)}
-.rp-media{position:relative;height:calc((var(--gw) - var(--g)) * 7 / 12 / 1.48);border-radius:clamp(18px,1.8vw,28px);overflow:hidden;background:#1d1714;
-  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 40px 70px -40px rgba(40,28,18,.5);isolation:isolate;transform:translateZ(0)}
-.rp-media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(29,23,20,.08);pointer-events:none;z-index:3}
-.rp-film{position:absolute;inset:-4% 0;transform:translate3d(0,0,0);will-change:transform}
-.rp-film video,.rp-film .rp-ripple{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
-.rp-film .rp-ripple{opacity:0;transition:opacity .35s ease;z-index:2}
-.rp-card.rippling .rp-ripple{opacity:1}
-.rp-card:hover .rp-film video,.rp-card:hover .rp-ripple{transform:scale(1.03)}
-.rp-info{padding:22px 4px 0;max-width:620px}
-.rp-lab{display:flex;align-items:center;gap:12px;margin:0;font:500 12.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.rp-n{color:var(--ink,#1d1714);font-variant-numeric:tabular-nums}
-.rp-n::after{content:"";display:inline-block;width:22px;height:1px;margin-left:12px;vertical-align:middle;background:currentColor;opacity:.35}
-.rp-info h3{display:flex;align-items:center;gap:12px;margin:12px 0 0;font:400 clamp(26px,2.3vw,36px)/1.12 var(--serif);letter-spacing:-.012em;color:var(--text)}
-.rp-card.small .rp-info h3{font-size:clamp(24px,1.9vw,30px)}
-.rp-ar{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(-8px);transition:opacity .4s,transform .5s var(--ease)}
-.rp-card:hover .rp-ar,.rp-card:focus-visible .rp-ar{opacity:1;transform:none}
-.rp-d{margin:10px 0 0;font:400 16px/1.55 var(--sans);color:var(--text-2,#4f4a43);max-width:52ch}
-.rp-card:focus-visible{outline:none}
-.rp-card:focus-visible .rp-media{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--text)}
-.rp-all{display:flex;justify-content:center}
-@media (max-width:900px){
-  .rp{padding:96px 18px 20px}
-  .rp-grid{gap:52px;padding-bottom:40px}
-  .rp-row{flex-direction:column;gap:52px}
-  .rp-card.big,.rp-card.small{flex:none;width:100%}
-  .rp-media{height:auto;aspect-ratio:3/2}
-  .rp-info{padding-top:16px}
-  .rp-d{font-size:15px}
-  .rp-all{margin-top:8px}
-}
-@media (prefers-reduced-motion:reduce){.rp-card>*,.rp h2 .w>span,.rp .lede{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1121,68 +1070,10 @@ body.lblock{overflow:hidden}
   </section>
 
   <div class="paper-run">
-  <section class="rp" id="projects">
-    <div class="rp-head">
-      <h2 data-eyebrow="Selected work"><span class="w"><span>Recent</span></span> <span class="w"><span>projects</span></span></h2>
-      <p class="lede">Research, product and brand work from the last year.</p>
-    </div>
-    <div class="rp-grid">
-      <div class="rp-row">
-        <a class="rp-card big" href="case-wealth.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:0">
-          <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/wealth.webp" data-src="assets/wealth.mp4" aria-hidden="true"></video></div></div>
-          <div class="rp-info">
-            <p class="rp-lab"><span class="rp-n">01</span>UX research &amp; strategy · 2025</p>
-            <h3>Wealth platform<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3>
-            <p class="rp-d">Advisers used five tools to prep one client call. Research led to one screen for their whole working day.</p>
-          </div>
-        </a>
-        <a class="rp-card small" href="case-assist.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:1">
-          <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/assist.webp" data-src="assets/assist.mp4" aria-hidden="true"></video></div></div>
-          <div class="rp-info">
-            <p class="rp-lab"><span class="rp-n">02</span>Conversation &amp; UI design · 2026</p>
-            <h3>Maya<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3>
-            <p class="rp-d">Paying someone new took 11 steps. With Maya you say it in one sentence, and it confirms before money moves.</p>
-          </div>
-        </a>
-      </div>
-      <div class="rp-row">
-        <a class="rp-card small" href="case-arqen.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:0">
-          <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/arqen.webp" data-src="assets/arqen.mp4" aria-hidden="true"></video></div></div>
-          <div class="rp-info">
-            <p class="rp-lab"><span class="rp-n">03</span>Brand identity</p>
-            <h3>Arqen Designs<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3>
-            <p class="rp-d">The identity for my own design studio, built around the arc from a client’s idea to the finished brand.</p>
-          </div>
-        </a>
-        <a class="rp-card big" href="case-kantara.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:1">
-          <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/kantara.webp" data-src="assets/kantara.mp4" aria-hidden="true"></video></div></div>
-          <div class="rp-info">
-            <p class="rp-lab"><span class="rp-n">04</span>Guerrilla branding</p>
-            <h3>Kantara<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3>
-            <p class="rp-d">A campaign that hides the film’s world in plain sight, so curiosity comes first and the film second.</p>
-          </div>
-        </a>
-      </div>
-      <div class="rp-row">
-        <a class="rp-card big" href="case-creo-ux.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:0">
-          <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/creo-ux.webp" data-src="assets/creo-ux.mp4" aria-hidden="true"></video></div></div>
-          <div class="rp-info">
-            <p class="rp-lab"><span class="rp-n">05</span>UX research &amp; design</p>
-            <h3>Creo<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3>
-            <p class="rp-d">Research-led UX for a playground where designers learn, compete and grow together.</p>
-          </div>
-        </a>
-        <a class="rp-card small" href="case-district.html" data-go data-cursor="view" data-label="VIEW CASE STUDY" style="--i:1">
-          <div class="rp-media"><div class="rp-film"><video muted loop playsinline preload="none" poster="assets/posters/district.webp" data-src="assets/district.mp4" aria-hidden="true"></video></div></div>
-          <div class="rp-info">
-            <p class="rp-lab"><span class="rp-n">06</span>Event branding</p>
-            <h3>District × Arijit Singh<svg class="rp-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></h3>
-            <p class="rp-d">A poetic identity for a six-city live music tour.</p>
-          </div>
-        </a>
-      </div>
-    </div>
-    <div class="rp-all"><a class="btn btn-secondary" href="work.html" data-go>See all work <span class="ic">→</span></a></div>
+  <section class="projects" id="projects">
+    <h2 data-eyebrow="Selected work"><span class="w"><span>Recent</span></span> <span class="w"><span>projects</span></span></h2>
+    <div class="board" aria-hidden="true"></div>
+    <div id="cards"></div>
   </section>
 
   <section class="studio" id="studio">
@@ -1293,7 +1184,6 @@ body.lblock{overflow:hidden}
 </main>
 
 <script src="base.js"></script>
-<script src="projects.js" defer></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
@@ -1372,6 +1262,66 @@ addEventListener('mousemove', e => { tx = e.clientX / innerWidth - .5; ty = e.cl
   requestAnimationFrame(loop);
 })();
 magnet('.ctas .btn', .14);
+
+/* ================= Recent projects: cards hang from push-pins ================= */
+/* positions, sizes and tilt taken from the Figma frame (1725 × 1290) */
+const CARDS = [
+  { x: 210, y: 257, r: -1.17, pin: [390, 230], img: 'cover-creo-ux.webp', t: 'Creo UX Case study', k: 'UX Case study',
+    d: 'Research-led UX for a playground where designers learn together.', href: 'case-creo-ux.html' },
+  { x: 752, y: 252, r: 0.43, pin: [990, 229], img: 'cover-creo-ui.webp', t: 'Creo UI Case study', k: 'UI Case study',
+    d: 'A playful, gamified interface system for a design community.', href: 'case-creo-ui.html' },
+  { x: 210, y: 630, r: -1.17, pin: [391, 598], img: 'cover-kantara.webp', t: 'Kantara Movie Branding', k: 'Movie Branding',
+    d: 'Guerrilla branding that hides the film’s world in plain sight.', href: 'case-kantara.html' },
+  { x: 752, y: 625, r: 0.43, pin: [990, 596], img: 'cover-district.webp', t: 'District X ARIJIT SINGH', k: 'Event Branding',
+    d: 'A poetic event identity for a six-city live music tour.', href: 'case-district.html' }
+];
+const host = $('#cards'), u = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')) || 1;
+host.innerHTML = CARDS.map((c, i) => `
+  <a class="pcard" href="${c.href}" data-cursor="view" data-label="VIEW&#10;PROJECT" data-i="${i}"
+     style="left:calc(${c.x}*var(--u));top:calc(${c.y}*var(--u));--r:${c.r}deg;--px:var(--pxm,calc(${c.pin[0] + 31.5 - c.x}*var(--u)));--py:var(--pym,calc(${c.pin[1] + 29 - c.y}*var(--u)));--d:${.35 + i * .18}s">
+    <div class="paper">
+      <div class="cover"><img src="assets/${c.img}" alt="${c.t} cover" loading="lazy"></div>
+      <div class="meta-row"><span class="t">${c.t}</span><span class="k">${c.k}</span></div>
+      <div class="rule"></div>
+      <p class="d">${c.d}</p>
+    </div>
+  </a>
+  <span class="pin" style="left:calc(${c.pin[0]}*var(--u));top:calc(${c.pin[1]}*var(--u));--d:${.3 + i * .18}s"><img src="assets/pin.png" alt=""></span>`).join('');
+bindCursor(host);
+host.addEventListener('click', e => { const c = e.target.closest('.pcard'); if (!c) return; e.preventDefault(); const h = c.getAttribute('href'); if (h && h !== '#') { document.body.classList.add('leaving'); setTimeout(() => location.href = h, 650); } });
+document.querySelectorAll('.pcard').forEach(a => a.addEventListener('mouseenter', () => { document.querySelector('.cur span').innerHTML = 'VIEW<br>PROJECT'; }));
+
+/* pendulum physics: each card swings about its pin, nudged by how the cursor moves across it */
+const P = [...document.querySelectorAll('.pcard')].map(el => ({ el, a: 0, v: 0, lift: 0, hov: false, target: 0 }));
+let lastX = 0, mvx = 0;
+addEventListener('mousemove', e => { mvx = e.clientX - lastX; lastX = e.clientX; });
+P.forEach(p => {
+  p.el.addEventListener('mouseenter', () => { p.hov = true; p.el.classList.add('hover'); p.v += Math.max(-.45, Math.min(.45, mvx * .025)); });
+  p.el.addEventListener('mousemove', e => {
+    const r = p.el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5;
+    p.target = x * .5;                                     // leans a touch toward the cursor
+    p.v += Math.max(-.06, Math.min(.06, mvx * .004));        // and is brushed by its movement
+  });
+  p.el.addEventListener('mouseleave', () => { p.hov = false; p.target = 0; p.el.classList.remove('hover'); p.v += Math.max(-.35, Math.min(.35, mvx * .02)); });
+});
+/* when the board scrolls into view the cards settle onto their pins with a little swing */
+const sec = $('#projects');
+new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && !sec.classList.contains('in')) {
+    sec.classList.add('in');
+    P.forEach((p, i) => setTimeout(() => { p.v += (i % 2 ? -1 : 1) * .6; }, 450 + i * 180));
+  }
+}), { threshold: .2 }).observe(sec);
+let boardOn = false; new IntersectionObserver(es => es.forEach(e => boardOn = e.isIntersecting)).observe(sec);
+(function swing() {
+  if (boardOn) P.forEach(p => {
+    p.v += (p.target - p.a) * .035; p.v *= .92; p.a += p.v;          // damped pendulum
+    p.lift += ((p.hov ? -4 : 0) - p.lift) * .08;
+    p.el.style.setProperty('--sw', p.a.toFixed(3) + 'deg');
+    p.el.style.setProperty('--lift', p.lift.toFixed(2) + 'px');
+  });
+  requestAnimationFrame(swing);
+})();
 
 /* ================= floating 3D strips (studio + life) and the large photo view ================= */
 const ARQEN_IG = 'https://www.instagram.com/arqen.designs';
