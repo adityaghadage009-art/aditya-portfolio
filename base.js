@@ -204,6 +204,12 @@ document.fonts && document.fonts.ready.then(() => syncNav());
   const ft = f.querySelector('.ftime'), tick = () => { ft.textContent = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }) + ' IST'; };
   tick(); setInterval(tick, 30000);
   if (window.bindCursor) bindCursor(f);
+  /* koi pond under the footer: load it only as the visitor gets close */
+  const okGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+  if (okGL && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); import('/koi-pond.js').catch(() => {}); } }, { rootMargin: '700px 0px' });
+    io.observe(f);
+  }
 })();
 
 /* ---------- phone visitors: one friendly suggestion per visit ---------- */

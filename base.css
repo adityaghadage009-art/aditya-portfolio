@@ -277,3 +277,12 @@ body.shlock{overflow:hidden}
 .nav.scrolled .links a{min-height:0;height:max(38px,calc(46*var(--u)))}
 .nav.scrolled .links a::after{display:none}
 @media (max-width:900px){.nav.scrolled .links{transform:none;top:auto}}
+
+/* ---------- footer koi pond ---------- */
+.foot .koi-pond{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.4s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.foot .koi-pond.on{opacity:1}
+.foot .koi-pond canvas{display:block;width:100%!important;height:100%!important}
+.foot .fst{z-index:1}
+/* text stays crisp when a koi passes underneath: a paper-coloured glow, invisible on plain paper */
+.foot.has-pond h2,.foot.has-pond .note,.foot.has-pond .fbar span,.foot.has-pond .flabel{text-shadow:0 0 4px #eeeae6,0 0 10px #eeeae6,0 0 18px rgba(238,234,230,.92),0 0 30px rgba(238,234,230,.7)}
+@media (max-width:900px){.foot .fst{position:relative;left:auto;top:auto;z-index:1}}
