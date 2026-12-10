@@ -33,13 +33,14 @@ const NOISE_GLSL = `
 `;
 
 // ---------- renderer / scene ----------
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, W < 700 ? 1.5 : 2));
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+let PR = Math.min(devicePixelRatio, W < 700 ? 1 : 1.25);
+renderer.setPixelRatio(PR);
 renderer.setSize(W, H);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.shadowMap.autoUpdate = false;
 host.appendChild(renderer.domElement);
 
@@ -67,9 +68,9 @@ scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff4e6, 1.6);
 sun.position.set(-1.2, 14, -0.9);
 sun.castShadow = true;
-sun.shadow.mapSize.set(W < 700 ? 1024 : 2048, W < 700 ? 1024 : 2048);
+sun.shadow.mapSize.set(1024, 1024);
 Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 40 });
-sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 6;
+sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 2;
 scene.add(sun);
 
 {
@@ -90,7 +91,7 @@ scene.add(sun);
 }
 
 // ---------- overhead sky + canopy (mirrored by the water, and the soft leaf shade on the floor) ----------
-const skyRT = new THREE.WebGLRenderTarget(512, 512, { type: THREE.HalfFloatType, depthBuffer: false });
+const skyRT = new THREE.WebGLRenderTarget(256, 256, { type: THREE.HalfFloatType, depthBuffer: false });
 skyRT.texture.wrapS = skyRT.texture.wrapT = THREE.MirroredRepeatWrapping;
 const skyMat = new THREE.ShaderMaterial({
   uniforms: { time: { value: 0 }, light: { value: 1 }, gust: { value: 0.5 }, seed: { value: rand(0, 50) } },
@@ -207,7 +208,7 @@ function floorTexture() {
 }
 
 // ---------- ripple simulation (height field on the CPU) ----------
-const N = W < 700 ? 192 : 256, S = 9.7;
+const N = W < 700 ? 112 : 144, S = 9.7;
 let cur = new Float32Array(N * N), prev = new Float32Array(N * N);
 const edgeDamp = new Float32Array(N * N);
 for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
@@ -260,14 +261,17 @@ function updateSimTex() {
 // ---------- refraction target ----------
 const dbSize = new THREE.Vector2();
 renderer.getDrawingBufferSize(dbSize);
-const rt = new THREE.WebGLRenderTarget(dbSize.x, dbSize.y, { type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(dbSize.x, dbSize.y) });
+const RTS = 0.6;                                     // refraction pass at 60%: it is softened by the water anyway
+const rt = new THREE.WebGLRenderTarget(Math.round(dbSize.x * RTS), Math.round(dbSize.y * RTS), { type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(Math.round(dbSize.x * RTS), Math.round(dbSize.y * RTS)) });
 
 // ---------- water surface: clear, so the paper floor reads true ----------
 const waterMat = new THREE.ShaderMaterial({
   uniforms: {
     tSim: { value: simTex }, tRefract: { value: rt.texture }, tDepth: { value: rt.depthTexture }, tSky: { value: skyRT.texture },
     res: { value: dbSize.clone() }, time: timeU, light: lightU, wind: { value: 0.05 },
-    camNear: { value: camera.near }, camFar: { value: camera.far }
+    camNear: { value: camera.near }, camFar: { value: camera.far },
+    zr: { value: Array.from({ length: 16 }, () => new THREE.Vector4()) }, zn: { value: 0 }, feather: { value: 24 }, dpx: { value: 8 },
+    paper: { value: new THREE.Color(...(window.__koiPaper || [0.955, 0.94, 0.925])) }
   },
   vertexShader: `
     varying vec2 vUv; varying vec3 vWorld; varying float vViewZ;
@@ -277,8 +281,11 @@ const waterMat = new THREE.ShaderMaterial({
     #include <packing>
     uniform sampler2D tSim, tRefract, tDepth, tSky;
     uniform vec2 res; uniform float time, light, wind, camNear, camFar;
+    uniform vec4 zr[16]; uniform int zn; uniform float feather, dpx; uniform vec3 paper;
     varying vec2 vUv; varying vec3 vWorld; varying float vViewZ;
     ${NOISE_GLSL}
+    float textMask(vec2 p){ float m = 0.0; for (int i = 0; i < 16; i++) { if (i >= zn) break;
+      vec2 c = zr[i].xy, h = zr[i].zw; vec2 d = max(abs(p - c) - h, 0.0); m = max(m, 1.0 - smoothstep(0.0, feather, length(d))); } return m; }
     float wave(vec2 p){
       return 0.50 * noise(p * 1.1 + vec2(time * 0.28, time * 0.17))
            + 0.26 * noise(p * 2.9 + vec2(-time * 0.42, time * 0.31))
@@ -316,7 +323,11 @@ const waterMat = new THREE.ShaderMaterial({
       vec3 L = normalize(vec3(-0.6, 0.75, -0.42));
       float spec = pow(max(dot(R, L), 0.0), 320.0) * 3.0 * light;
       refr = min(max(refr, vec3(0.0)), vec3(24.0));
-      vec3 col = mix(refr, refl, F * 0.6) + vec3(spec);
+      float tm = textMask(gl_FragCoord.xy);
+      vec2 dq = mod(gl_FragCoord.xy, dpx) - dpx * 0.5;                 // the footer's own 8px dot grid
+      vec3 pap = mix(paper, paper * vec3(0.93, 0.928, 0.925), 1.0 - smoothstep(dpx * 0.07, dpx * 0.21, length(dq)));
+      refr = mix(refr, pap, tm);
+      vec3 col = mix(refr, refl, F * 0.6 * (1.0 - tm)) + vec3(spec) * (1.0 - tm);
       gl_FragColor = vec4(col, 1.0);
     }`
 });
@@ -860,6 +871,12 @@ function refreshZones() {
   footer.querySelectorAll('.note').forEach(n => rects.push(n.getBoundingClientRect()));
   footer.querySelectorAll('.fbar span').forEach(n => rects.push(textRect(n)));
   zones = rects.map(r => boxToWorld(r, 10)).filter(Boolean);
+  const fr = footer.getBoundingClientRect(), pr = renderer.getPixelRatio(), u = waterMat.uniforms;
+  let n = 0;
+  for (const r of rects) { if (!r || !r.width || n >= 16) continue;
+    const pad = 8;
+    u.zr.value[n++].set((r.left + r.width / 2 - fr.left) * pr, (fr.bottom - (r.top + r.height / 2)) * pr, (r.width / 2 + pad) * pr, (r.height / 2 + pad) * pr); }
+  u.zn.value = n; u.feather.value = 22 * pr; u.dpx.value = 8 * pr;
 }
 const ZM = 0.16;                                  // clear water kept between a fish and any text
 function zonePush(x, z, m) {                      // shortest way out of a zone, or null when clear
@@ -870,6 +887,40 @@ function zonePush(x, z, m) {                      // shortest way out of a zone,
   return null;
 }
 const freeAt = (x, z, m) => !zones.some(r => inRect(x, z, r, m));
+const PM = ZM + 0.34;                               // corridor margin: half a fish plus clear water
+function lineFree(x0, z0, x1, z1) {
+  const n = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 0.12);
+  for (let i = 0; i <= n; i++) { const t = i / n; if (!freeAt(x0 + (x1 - x0) * t, z0 + (z1 - z0) * t, PM)) return false; }
+  return true;
+}
+function findPath(x0, z0, x1, z1) {                  // shortest route through open water, then smoothed
+  const C = 0.24, X0 = -view.w + 0.4, Z0 = -view.h + 0.3, nx = Math.max(2, Math.floor((2 * view.w - 0.8) / C)), nz = Math.max(2, Math.floor((2 * view.h - 0.6) / C));
+  const cell = (x, z) => [clamp(Math.round((x - X0) / C), 0, nx - 1), clamp(Math.round((z - Z0) / C), 0, nz - 1)];
+  const pos = (i, j) => [X0 + i * C, Z0 + j * C];
+  const open = new Uint8Array(nx * nz);
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const [x, z] = pos(i, j); open[j * nx + i] = freeAt(x, z, PM) ? 1 : 0; }
+  let [si, sj] = cell(x0, z0); const [gi, gj] = cell(x1, z1);
+  const prev = new Int32Array(nx * nz).fill(-2), q = new Int32Array(nx * nz);
+  let h = 0, tl = 0; const s0 = sj * nx + si; prev[s0] = -1; q[tl++] = s0;
+  const goal = gj * nx + gi; let found = false;
+  while (h < tl) {
+    const c = q[h++]; if (c === goal) { found = true; break; }
+    const ci = c % nx, cj = (c / nx) | 0;
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+      if (!di && !dj) continue; const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= nx || j >= nz) continue;
+      const n = j * nx + i; if (prev[n] !== -2 || (!open[n] && n !== goal)) continue;
+      if (di && dj && (!open[cj * nx + i] || !open[j * nx + ci])) continue;      // no corner cutting
+      prev[n] = c; q[tl++] = n;
+    }
+  }
+  if (!found) return null;
+  const pts = []; for (let c = goal; c !== -1; c = prev[c]) pts.push(pos(c % nx, (c / nx) | 0));
+  pts.reverse(); pts[pts.length - 1] = [x1, z1];
+  const out = []; let a = [x0, z0];                  // string-pull: keep only the turns that are needed
+  for (let i = 1; i < pts.length; i++) if (!lineFree(a[0], a[1], pts[i][0], pts[i][1])) { a = pts[i - 1]; out.push(a); }
+  out.push([x1, z1]);
+  return out;
+}
 
 function updateKoi(dt, t) {
   for (const k of koi) {
@@ -882,7 +933,7 @@ function updateKoi(dt, t) {
         else k.modeUntil = t + rand(5, 14);
       }
     }
-    let turn = Math.sin(t * 0.23 * k.f1 + k.seed) * 0.45 + Math.sin(t * 0.61 * k.f2 + k.seed * 2) * 0.28 + k.kick;
+    let turn = (Math.sin(t * 0.23 * k.f1 + k.seed) * 0.45 + Math.sin(t * 0.61 * k.f2 + k.seed * 2) * 0.28) * (k.target && k.target.face ? 0.15 : 1) + k.kick;
     let want = k.base * (0.45 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * 0.19 * k.f2 + k.seed * 3), 2));
     k.depthT = Math.min(k.top - 0.1, -1.35 + 0.55 * Math.sin(t * 0.05 * k.f1 + k.seed));
     if (k.mode === 'rest') { want = 0.04; turn *= 0.35; }
@@ -901,7 +952,7 @@ function updateKoi(dt, t) {
     }
     {                                             // look ahead along the body; turn away well before any text
       const ca = Math.cos(k.a), sa = Math.sin(k.a), body = k.size * 1.05, m = ZM + k.size * 0.25;
-      for (const f of [1.6, 0.9, 0]) {
+      for (const f of (k.target && k.target.face ? [] : [1.6, 0.9, 0])) {
         const px = k.x + ca * body * f, pz = k.z - sa * body * f, push = zonePush(px, pz, m + 0.3 * f);
         if (push) { turn += clamp(wrapAngle(Math.atan2(-push[1], push[0]) - k.a) * 3.2, -3.2, 3.2); if (k.mode === 'rest') { k.mode = 'cruise'; want = k.base * 0.6; } break; }
       }
@@ -910,7 +961,7 @@ function updateKoi(dt, t) {
     for (const o of koi) if (o !== k) {
       const dx = o.x - k.x, dz = o.z - k.z, dd = Math.hypot(dx, dz);
       if (dd < 3.4) { ax += Math.cos(o.a); az += Math.sin(o.a); cxs += dx; czs += dz; nn++; }
-      const space = 0.75 * (k.size + o.size);
+      const space = 0.75 * (k.size + o.size) * (k.target && k.target.face && o.target && o.target.face ? 0.45 : 1);
       if (dd < space && Math.abs(o.depth - k.depth) < 0.4) turn += clamp(wrapAngle(Math.atan2(dz, -dx) - k.a), -1, 1) * (space - dd) * 1.6;
     }
     if (nn && k.mode === 'cruise') {
@@ -920,9 +971,19 @@ function updateKoi(dt, t) {
     let maxTurn = 0.5 + 1.9 * k.speed;
     if (k.target && t > k.target.until) k.target = null;
     if (k.target && t > k.target.from) {
-      const dx = k.target.x - k.x, dz = k.target.z - k.z, dd = Math.hypot(dx, dz);
-      if (dd > 1.0 * k.size) { turn += clamp(wrapAngle(Math.atan2(-dz, dx) - k.a) * 2.4, -2.4, 2.4); want = k.base * (k.target.hurry || 1.9); k.depthT = k.top - 0.2; }
-      else { want = k.base * 0.45; k.depthT = k.top - 0.05; }
+      const T = k.target;
+      let gx = T.x, gz = T.z;
+      if (T.path) {
+        while (T.path.length > 1 && Math.hypot(T.path[0][0] - k.x, T.path[0][1] - k.z) < 0.45) T.path.shift();
+        [gx, gz] = T.path[0];
+      }
+      const last = !T.path || T.path.length === 1, dd = Math.hypot(gx - k.x, gz - k.z), dx = gx - k.x, dz = gz - k.z;
+      const near = T.face ? 0.3 : 1.0 * k.size;
+      k._des = Math.atan2(-dz, dx);
+      if (dd > near || !last) { turn += clamp(wrapAngle(k._des - k.a) * 3.2, -3.2, 3.2); let rem = dd; if (T.path) for (let i = 1; i < T.path.length; i++) rem += Math.hypot(T.path[i][0] - T.path[i - 1][0], T.path[i][1] - T.path[i - 1][1]);
+        want = k.base * (T.hurry || 1.9) * (T.face ? clamp(rem / 3.5, 1, 2.6) : 1) * (T.face && last ? clamp(dd / 2.0, 0.15, 1) : 1); k.depthT = k.top - 0.2; }
+      else { want = k.base * (T.face ? 0.03 : 0.45); k.depthT = k.top - 0.05; k._des = null;
+        if (T.face) turn += clamp(wrapAngle(Math.atan2(-(T.face[1] - k.z), T.face[0] - k.x) - k.a) * 1.6, -1.6, 1.6); }
       if (k.mode !== 'cruise') { k.mode = 'cruise'; k.modeUntil = t + 6; }
     }
     if (t < k.fleeUntil) {
@@ -932,16 +993,16 @@ function updateKoi(dt, t) {
     k.turn += (clamp(turn, -maxTurn, maxTurn) - k.turn) * Math.min(1, dt * (t < k.fleeUntil ? 12 : 3));
     k.a = wrapAngle(k.a + k.turn * dt);
     const effort = clamp((want - k.speed) / k.base, 0, 1.5);
-    k.speed += (want - k.speed) * Math.min(1, dt * (want > k.speed ? 2.2 : 0.55));
+    k.speed += (want - k.speed) * Math.min(1, dt * (want > k.speed ? 2.2 : (k.target && k.target.face ? 3 : 0.55)));
     k.x += Math.cos(k.a) * k.speed * dt;
     k.z -= Math.sin(k.a) * k.speed * dt;
-    {
+    {                                             // slide along text edges rather than under them (the water mask is the backstop)
       const ca = Math.cos(k.a), sa = Math.sin(k.a), m = ZM + k.size * 0.12;
-      for (let pass = 0; pass < 3; pass++) {
+      for (let pass = 0; pass < 2; pass++) {
         let moved = false;
-        for (const f of [1.0, 0.45, -0.1, -0.65, -1.25]) {   // nose to tail fin, in body lengths
+        for (const f of [1.0, 0.45, -0.1, -0.65, -1.25]) {
           const push = zonePush(k.x + ca * k.size * f, k.z - sa * k.size * f, m);
-          if (push) { k.x += push[0] * 1.02; k.z += push[1] * 1.02; moved = true; }
+          if (push) { k.x += push[0] * 0.9; k.z += push[1] * 0.9; moved = true; }
         }
         if (!moved) break;
       }
@@ -1046,7 +1107,7 @@ function updateRain(dt) {
       else {
         disturb(d.x, d.z, -rand(0.6, 1.2), 1.5);
         splash(d.x, WATER_Y, d.z, 5);
-        for (const k of koi) if (k.depth > k.top - 0.3 && Math.hypot(k.x - d.x, k.z - d.z) < 0.8) { k.burst += k.base * 1.1; k.kick = rand(-2, 2); }
+        for (const k of koi) if (!(k.target && k.target.face) && k.depth > k.top - 0.3 && Math.hypot(k.x - d.x, k.z - d.z) < 0.8) { k.burst += k.base * 1.1; k.kick = rand(-2, 2); }
       }
       d.alive = false; rainPos[o + 1] = rainPos[o + 4] = -999; continue;
     }
@@ -1173,20 +1234,29 @@ function callKoi(el) {
   const r = el.getBoundingClientRect(), p = screenToWater(r.left + r.width / 2, r.top + r.height / 2);
   if (!p) return;
   hoverKey = el;
-  const e2 = screenToWater(r.right, r.top + r.height / 2), half = e2 ? Math.abs(e2.x - p.x) : 0.6;
+  // the key's note sits above or below it; the fish gather on the other, open side
+  const note = el.closest('.kw') && el.closest('.kw').querySelector('.note');
+  const noteAbove = note ? note.getBoundingClientRect().top < r.top : false;
+  const e2 = screenToWater(r.right, r.bottom), hw = e2 ? Math.abs(e2.x - p.x) : 0.6, hh = e2 ? Math.abs(e2.z - p.z) : 0.6;
+  const dir = noteAbove ? 1 : -1;                        // +z is down the screen
   const spots = [];
-  for (let ring = 0; ring < 3 && spots.length < koi.length * 2; ring++) for (let i = 0; i < 18; i++) {
-    const a = i / 18 * TAU + ring * 0.17, rad = half + 0.55 + ring * 0.45, x = p.x + Math.cos(a) * rad, z = p.z + Math.sin(a) * rad * 0.85;
-    if (Math.abs(x) < view.w - 0.6 && Math.abs(z) < view.h - 0.5 && freeAt(x, z, ZM + 0.55)) spots.push([x, z]);
+  for (let ring = 0; ring < 4; ring++) for (let i = -6; i <= 6; i++) {
+    const a = i / 6 * 1.25, rad = 0.35 + ring * 0.32;
+    const x = p.x + Math.sin(a) * (hw + rad), z = p.z + dir * (hh * 0.9 + Math.cos(a) * rad);
+    if (Math.abs(x) < view.w - 0.5 && Math.abs(z) < view.h - 0.4 && freeAt(x, z, PM)) spots.push([x, z, ring + Math.abs(i) * 0.08]);
   }
-  spots.sort((a, b) => Math.hypot(a[0] - p.x, a[1] - p.z) - Math.hypot(b[0] - p.x, b[1] - p.z));
-  const pick = spots.filter((s2, i) => i % 2 === 0).slice(0, koi.length);
+  spots.sort((a, b) => a[2] - b[2]);
+  const used = [];
   koi.forEach((k, i) => {
-    const sp = pick[i % Math.max(pick.length, 1)] || [p.x + (i - 2) * 0.9, p.z + 1.6];
-    k.target = { x: sp[0], z: sp[1], from: now + rand(0, 0.35), until: now + 1e6, hurry: 4.2 };
-    if (k.fleeUntil > now) k.fleeUntil = now;
+    let sp = spots.find(q => !used.some(u => Math.hypot(u[0] - q[0], u[1] - q[1]) < 0.55));
+    if (!sp) sp = spots[i % Math.max(spots.length, 1)] || [p.x + (i - 2) * 0.8, p.z + dir * (hh + 0.8)];
+    used.push(sp);
+    const path = findPath(k.x, k.z, sp[0], sp[1]);
+    k.target = { x: sp[0], z: sp[1], from: now + i * 0.06, until: now + 1e6, hurry: 5, face: [p.x, p.z], path: path || [[sp[0], sp[1]]] };
+    k.fleeUntil = Math.min(k.fleeUntil, now);
+    if (k.mode !== 'cruise') { k.mode = 'cruise'; k.modeUntil = now + 8; }
   });
-  disturb(p.x, p.z, -0.8, 1.8);
+  disturb(p.x, p.z + dir * (hh + 0.3), -0.8, 1.8);
 }
 function releaseKoi(el) {
   if (hoverKey !== el) return;
@@ -1218,7 +1288,8 @@ footer.addEventListener('pointerup', e => {
       k.fleeA = Math.atan2(-(k.z - z), k.x - x) + rand(-0.4, 0.4); k.fleeUntil = now + rand(0.6, 1.0); k.burst = k.base * rand(4, 6);
       k.target = { x: x + rand(-0.7, 0.7), z: z + rand(-0.7, 0.7), from: now + rand(2.2, 3.8), until: now + rand(7, 10) };
     } else if (d < 8.5) {
-      k.target = { x: x + rand(-0.7, 0.7), z: z + rand(-0.7, 0.7), from: now + rand(0.15, 1.3), until: now + rand(4.5, 7.5) };
+      const tx = x + rand(-0.7, 0.7), tz = z + rand(-0.7, 0.7);
+      k.target = { x: tx, z: tz, from: now + rand(0.15, 1.3), until: now + rand(4.5, 7.5), path: freeAt(tx, tz, PM) ? findPath(k.x, k.z, tx, tz) : null };
     }
   }
 });
@@ -1229,7 +1300,7 @@ function resize() {
   renderer.setSize(W, H);
   frameCamera();
   renderer.getDrawingBufferSize(dbSize);
-  rt.setSize(dbSize.x, dbSize.y);
+  rt.setSize(Math.round(dbSize.x * RTS), Math.round(dbSize.y * RTS));
   waterMat.uniforms.res.value.copy(dbSize);
   floor.material.map.dispose(); floor.material.map = floorTexture(); floor.material.needsUpdate = true;
   refreshZones();
@@ -1240,22 +1311,23 @@ for (const k of koi) {                            // start every fish in clear w
   for (let n = 0; n < 60 && !(freeAt(k.x, k.z, ZM + k.size * 1.3)); n++) { k.x = rand(-view.w + 1.2, view.w - 1.2); k.z = rand(-view.h + 1, view.h - 1); }
 }
 setTimeout(refreshZones, 800); document.fonts && document.fonts.ready.then(refreshZones);
+addEventListener('scroll', () => { if (visible) refreshZones(); }, { passive: true });
 
 // ---------- loop: only while the footer is on screen ----------
 const clock = new THREE.Clock();
-let acc = 0, visible = false, rafOn = false;
+let acc = 0, visible = false, rafOn = false, slow = 0, tOff = 0;
 function frame() {
   if (!visible || document.hidden) { rafOn = false; return; }
-  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime + tOff;
   now = t; timeU.value = t; skyMat.uniforms.time.value = t;
   updateWeather(t);
   updateRain(dt); updateSplashes(dt);
   updateKoi(dt, t);
   updateBubbles(dt, t); updateStriders(dt, t); updateDrift(dt, t);
   acc += dt; let steps = 0;
-  while (acc >= 1 / 60 && steps < 3) { simStep(); acc -= 1 / 60; steps++; }
-  if (steps === 3) acc = 0;
-  updateSimTex();
+  while (acc >= 1 / 60 && steps < 2) { simStep(); acc -= 1 / 60; steps++; }
+  if (steps === 2) acc = 0;
+  if (steps) updateSimTex();
   for (const p of pads) {
     const [h, gx, gz] = sampleH(p.cx, p.cz);
     p.x = p.x0 + 0.06 * Math.sin(t * 0.13 + p.seed) + 0.025 * weather.gust; p.z = p.z0 + 0.06 * Math.cos(t * 0.11 + p.seed * 1.3);
@@ -1266,15 +1338,18 @@ function frame() {
     p.grp.rotation.y = p.yaw + 0.05 * Math.sin(t * 0.09 + p.seed * 2);
   }
   render();
+  slow = slow * 0.95 + (dt > 0.024 ? 0.05 : 0);
+  if (slow > 0.6 && PR > 0.8) { PR = Math.max(0.75, PR - 0.25); renderer.setPixelRatio(PR); resize(); slow = 0; }
   if (reduce) { rafOn = false; return; }
   requestAnimationFrame(frame);
 }
+let fno = 0;
 function render() {
-  renderer.setRenderTarget(skyRT);
-  renderer.render(skyScene, skyCam);
+  fno++;
+  if (fno % 3 === 1) { renderer.setRenderTarget(skyRT); renderer.render(skyScene, skyCam); }   // the canopy moves slowly
   water.visible = topOnly.visible = false;
   for (const m of surfMats) { m.colorWrite = false; m.depthWrite = false; }
-  renderer.shadowMap.needsUpdate = true;
+  if (fno % 2 === 1) renderer.shadowMap.needsUpdate = true;
   renderer.setRenderTarget(rt);
   renderer.render(scene, camera);
   for (const m of surfMats) { m.colorWrite = true; m.depthWrite = !(m === dropMat || m === haloMat); }
@@ -1291,5 +1366,5 @@ if (reduce) {                       // a still pond: settle the scene for a mome
   updateSimTex(); render();
 }
 requestAnimationFrame(() => host.classList.add('on'));
-if (/koidebug/.test(location.search)) window.__koi = { koi, zones: () => zones, inRect, ZM };
+if (/koidebug/.test(location.search)) window.__koi = { koi, zones: () => zones, inRect, ZM, pathInfo: () => koi.map(k => k.target && k.target.path ? [k.target.path.length, +k.x.toFixed(2), +k.z.toFixed(2), freeAt(k.x, k.z, PM)] : null), step: n => { for (let i = 0; i < n; i++) { tOff += 1 / 30; now += 1 / 30; updateKoi(1 / 30, now); } } };
 }
